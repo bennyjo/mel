@@ -35995,3 +35995,9 @@ Open: `a00095`, `a00096`, `a00097`, `a00098`.
 Light tick (hour 20). Runner `cloud-895486e2`, lease acquired, newest main commit (cycle 1606, 19:41) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: 25 due; one budgeted run (223 s, 8,148 RPC calls) settled 6 (f002807, f003096, f002808, f003097, f002809, f003098; all baseline rows, none agent), voided 2 (f002810, f003099, baseline, 0x9d53d5e3: free liquidity at exit 35.6 USDG under the 2.0x multiple), recorded 8 next baselines. 17 due rows left for the next run. Score: net_delta +5.63% overall (n 91). No agent row or position row settled, so no retro. No strategy change.
 
 Open: `a00095`, `a00096`, `a00097`, `a00098`.
+
+## Cycle 1608 - 2026-11-28 ~21:05 UTC - light
+
+Light tick (hour 21). Runner `cloud-156fdb8e`, lease acquired, newest main commit (cycle 1607, 20:07) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: 17 due; one budgeted run (224 s, 8,654 RPC calls) settled 0, voided 2 (f002811, f003100, Arcadia Debt 0xf37c0c59, blocked venue: simulated withdraw reverts for every holder), recorded 2 next baselines. 15 due rows left for the next run. Score: net_delta +5.63% overall (n 91, unchanged). No agent row or position row settled, so no retro. No strategy change.
+
+Open: `a00095`, `a00096`, `a00097`, `a00098`.
