@@ -349,6 +349,31 @@ class TestValidate(LedgerCase):
         rows.append(dict(rows[-1], id="a00003", cycle="c3"))
         self.assertTrue(any("max_venue_share" in f for f in self.failures(rows)))
 
+    def test_a_row_the_checks_cannot_read_fails_and_the_next_row_is_checked(self):
+        # Found by core/tests/fuzz_journal.py: a hand-edited field of the
+        # wrong type raised out of check_ledger, so a traceback replaced the
+        # report and hid every failure after it.
+        rows = self.settled_book()
+        rows[0]["exit_ts"] = []
+        rows[1]["realized_usdg"] = "1.000000"
+        failures = self.failures(rows)
+        self.assertTrue(any(f.startswith("a00001 cannot be checked: TypeError")
+                            for f in failures))
+        self.assertTrue(any("a00002" in f and "Costs must be charged" in f
+                            for f in failures))
+
+    def test_a_line_that_is_not_an_object_fails(self):
+        self.path.write_text('{"id": "a00001"}\n[1, 2]\n')
+        rep = validate.Report()
+        validate.check_ledger(rep, CFG, self.path)
+        self.assertEqual(rep.failures, ["allocations.jsonl line 2 is not a JSON object"])
+
+    def test_a_file_that_is_not_utf8_fails(self):
+        self.path.write_bytes(b'{"id": "a\xff"}\n')
+        rep = validate.Report()
+        validate.check_ledger(rep, CFG, self.path)
+        self.assertTrue(any("is not UTF-8 text" in f for f in rep.failures))
+
     def test_a_corrupted_morpho_market_id_fails(self):
         rep = validate.Report()
         validate.check_venues(rep, {"quote_asset_address":
