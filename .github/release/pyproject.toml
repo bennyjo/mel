@@ -1,0 +1,30 @@
+# Packaging for Mel's tagged source releases, built by
+# .github/workflows/release.yml. It lives under .github/ so the boundary
+# guards in loop.sh and CI already keep the agent out of it. The workflow
+# copies it to the repository root before it builds.
+#
+# The release is a source distribution of the whole repository at the tag:
+# the engine, the agent's strategy, and the journal. Mel runs from a
+# checkout, not as an installed library, so no wheel is built.
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mel-allocator"
+dynamic = ["version"]
+description = "A self-improving yield allocator that scores its own forecasts against settled on-chain returns"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+
+[project.urls]
+Source = "https://github.com/bennyjo/mel"
+Issues = "https://github.com/bennyjo/mel/issues"
+
+# The version comes from the release tag: release.yml sets MEL_VERSION.
+[tool.hatch.version]
+source = "env"
+variable = "MEL_VERSION"
