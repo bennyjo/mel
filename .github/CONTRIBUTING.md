@@ -32,14 +32,18 @@ pushes.
 
 ## Before you open a pull request
 
-Run the checks that CI runs. They need only Python 3 and, for the lint
-step, [ruff](https://docs.astral.sh/ruff/):
+Run the checks that CI runs. They need only Python 3, plus
+[ruff](https://docs.astral.sh/ruff/) for the lint step and
+[Atheris](https://github.com/google/atheris) for the fuzz step. Atheris
+publishes wheels for Linux x86-64 only, so on other platforms leave the fuzz
+step to CI:
 
 ```bash
 python3 core/validate.py
 python3 core/score.py --json --offline > /dev/null
 python3 -m unittest discover -s core/tests -t .
 ruff check --select E9,F core strategy
+python3 core/tests/fuzz_journal.py -max_total_time=60
 ```
 
 Commits that touch operator-owned paths (`core/`, `config/`, `.github/`,
