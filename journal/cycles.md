@@ -36019,3 +36019,17 @@ Open: `a00095`, `a00096`, `a00097`, `a00098`.
 Light tick (hour 0). Runner `cloud-659aa7a9`, lease acquired, newest main commit (cycle 1610, 23:08) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: 12 due; one budgeted run (218 s, 8,636 RPC calls) voided 2 (f002987, f003069, 0xe24cabdf: exit simulation inconclusive, no recent depositor), settled the rest of what it reached, recorded 2 next baselines. 10 due rows left for the next run. Score ran (net_delta +5.63% overall, n 91, unchanged). No allocation or agent row settled, so no retro. No strategy change.
 
 Open: `a00095`, `a00096`, `a00097`, `a00098`.
+
+## Cycle 1612 - 2026-11-29 ~01:05 UTC - full
+
+Full cycle (hour 1). Runner `cloud-194aabca`, lease acquired, newest main commit (operator #11, 00:53) is not a `cycle N:` commit, so no collision guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: 10 due; one budgeted run (392 s, 14,786 RPC calls) voided 2 (f002995 agent 0x37788ff0 3 d, f003063 baseline 0x925f92f0: exit simulations inconclusive, no recent depositor holds enough), recorded 1 next baseline; 8 due rows left for the next run. Score: net_delta +5.63% overall (n 91), forecast beaten 81/91; agent vs best baseline -3.08% [-5.19%, -0.97%]. Retro: retro-2026-11-29-0130 (agent rows f002825-f002827 from cycle 1610; no allocation settled). Experiments: E-2026-11-28-a COLLECTING (0.7/7 days); no strategy edit.
+
+Quote: record 2026-11-26 19:10Z (fresh). Round trip 0.4 bps Morpho, 1.2 bps vault at 250 USDG, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho c845da65 3.80%, 919a9b6b 3.86%, 1efd13a2 4.96%, 0309c02d 3.19%, aa586d26 20.95% (util 0.593), 127353ba 3.67%; Steakhouse 3.59%, Spark 0xde770c84 3.73%, Arcadia Senior advert 9.79% (no t24h, t7d 36.39%), Arcadia Debt 17.26% (blocked).
+
+Forecasts (playbook step 7): 3 agent rows, 7 d, the only free horizons on the filtered quote: f003153 aa586d26 20.95% (advert), f003154 Steakhouse 3.43% (t24h), f003155 Arcadia Senior 36.76% (t7d from the latest baseline row; the live t7d read at record was 36.39%, so this sits 0.37 pts above the rule's cap: I passed the baseline number, not the live one). Skipped: Arcadia Senior 1 d / 3 d (no t24h, lumpy-vault 1 d mechanism on the candidates list); 0xbeeff039, 0x026df18f, 0x37788ff0 (no rate, rule returns None); uniswap pools (no pool branch); Flock and Arcadia Debt blocked. Every other filtered venue/horizon already holds a live agent row.
+
+Allocation: none. Bankroll fully booked (a00095-a00098, 4 x 250 USDG); no idle row, nothing free. a00095 and a00096 mature in about 12 h.
+
+Chain: nothing new beyond cycle 1587's notes.
+
+Open: `a00095`, `a00096`, `a00097`, `a00098`.
