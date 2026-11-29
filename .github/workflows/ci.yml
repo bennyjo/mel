@@ -65,6 +65,11 @@ jobs:
         run: |
           pip install --quiet --require-hashes -r .github/requirements-lint.txt
           ruff check --select E9,F core strategy
+      - name: Fuzz the ledger and forecast checks for 60 seconds
+        if: ${{ !cancelled() }}
+        run: |
+          pip install --quiet --require-hashes -r .github/requirements-fuzz.txt
+          python3 core/tests/fuzz_journal.py -max_total_time=60
 
       # Main only. A pull request's commits are checked when they reach main.
       - name: Find the last commit an earlier run checked
