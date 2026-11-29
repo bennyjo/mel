@@ -36121,3 +36121,9 @@ Allocation: a00099 Morpho aa586d26, 250 USDG, 3 d, 19.5% gross (14.3 bps net). T
 Chain: nothing new beyond cycle 1587's notes.
 
 Open: `a00097`, `a00098`, `a00099`, `a00100`.
+
+## Cycle 1625 - 2026-11-29 ~14:05 UTC - light
+
+Light tick (hour 14). Runner `cloud-f1dd3a15`, lease acquired, newest main commit (cycle 1624, 13:34) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (200 s, 7,238 RPC calls) settled f003030, f003032, f003120 and f003124 (all 0x9d53d5e3; f003032 realized +21.73% vs agent-free baseline, others +3.86%), voided f003029 (not exitable at the horizon: free liquidity 221 USDG under 2.0 x 250), recorded 4 next baselines. 7 due rows left for the next run (f003033 f003034 f003108 f003109 f003119 f003122 f003123). Score ran (net_delta +5.50% overall, n 93). No allocation settled; no retro owed. No strategy change.
+
+Open: `a00097`, `a00098`, `a00099`, `a00100`.
