@@ -1,10 +1,11 @@
 name: Release
 
-# Runs only when the operator pushes a version tag such as v0.1.0. The cycles
-# never tag, so this never runs on its own. It builds a source distribution of
-# the tagged commit, signs SLSA build provenance for it through Sigstore, and
-# attaches both to a GitHub release. It publishes to PyPI only when the
-# repository variable PUBLISH_TO_PYPI is "true"; publishing is off by default.
+# Runs when a version tag such as v0.1.0 is pushed. Only the operator should
+# tag, and only a repository tag ruleset on refs/tags/v* enforces that, not
+# this file. It builds a source distribution of the tagged commit, signs SLSA
+# build provenance for it through Sigstore, and attaches both to a GitHub
+# release. It publishes to PyPI only when the repository variable
+# PUBLISH_TO_PYPI is "true"; publishing is off by default.
 
 on:
   push:
@@ -27,7 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # The engine tests read the git history, as in ci.yml.
+          # The boundary check and the engine tests read the git history,
+          # and the boundary check needs origin/main.
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -43,6 +45,33 @@ jobs:
             exit 1
           fi
           echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+      # The boundary guards list the paths the agent may not touch, so an
+      # agent commit can add a new root file. Some root files steer the
+      # steps that follow: hatch.toml overrides the packaging config and can
+      # run a hatch_build.py hook, and a root build.py or unittest.py shadows
+      # the module of that name. The release refuses any root entry the
+      # operator has not listed here. Add a new operator-owned root file to
+      # this list in the same commit.
+      - name: The tagged commit's root holds only operator-known entries
+        run: |
+          allowed='\.gitattributes|\.github|\.gitignore|CHAIN\.md|CLAUDE\.md|CYCLE\.md|LICENSE|README\.md|config|core|journal|loop\.sh|strategy'
+          unexpected=$(git ls-tree --name-only HEAD | grep -vxE "$allowed" || true)
+          if [[ -n "$unexpected" ]]; then
+            echo "::error::unexpected entries at the repository root:"
+            echo "$unexpected" | sed 's/^/    /'
+            exit 1
+          fi
+      # ci.yml checks cycle pushes in a daily batch, so main can briefly hold
+      # an agent commit that touches operator-owned paths. The release checks
+      # every commit up to the tag itself. Like ci.yml, this trusts the
+      # "operator:" subject prefix.
+      - name: The tagged commit is on main and no agent commit before it touches operator-owned paths
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::the tagged commit is not on main"
+            exit 1
+          fi
+          bash .github/scripts/boundary.sh "$(git rev-list --max-parents=0 HEAD | tail -1)" HEAD
       - name: The tagged commit passes the integrity tripwires and engine tests
         run: |
           python3 core/validate.py
@@ -117,6 +146,10 @@ jobs:
     timeout-minutes: 10
     # Trusted publishing: PyPI accepts the upload because this job runs in
     # this repository, this workflow and this environment. No token is stored.
+    # PyPI does not check the ref, and anyone who can push can change this
+    # file, so the gate is the pypi environment's settings, not this file:
+    # required reviewer the operator, deployments limited to v* tags. Create
+    # the environment that way before registering the trusted publisher.
     environment:
       name: pypi
       url: https://pypi.org/p/mel-allocator
