@@ -47,7 +47,11 @@ def forecast(snapshot: dict):
             return None
         venue = (snapshot.get("venue") or "").lower()
         if venue in ARCADIA_TRANCHES and t7 is not None:
-            rate = min(rate, t7)
+            horizon = _num(snapshot.get("horizon_min")) or 0
+            # A 7 d window always holds one weekly share-price lump, so the
+            # trailing day (between-lump drift) understates it (a00082,
+            # a00090, a00094): at 7 d use the trailing week itself.
+            rate = t7 if horizon >= 10080 else min(rate, t7)
         return max(rate, 0.0)
 
     if kind == "morpho_market":
