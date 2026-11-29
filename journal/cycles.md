@@ -36145,3 +36145,9 @@ Open: `a00097`, `a00098`, `a00099`, `a00100`.
 Light tick (hour 17). Runner `cloud-ac3151fc`, lease acquired, newest main commit (cycle 1627, 16:10) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (302 s, 11,668 RPC calls) settled f003038 (baseline 0xde770c84 3 d, realized +3.80%), voided f003109 (agent, exit simulation inconclusive, no recent depositor holds enough shares), left f003119 on retry (same reason), recorded 1 next baseline. 4 due rows left for the next run (f003122 f003123 f003125 f003127).
 
 Open: `a00097`, `a00098`, `a00099`, `a00100`.
+
+## Cycle 1629 - 2026-11-29 ~18:10 UTC - light
+
+Light tick (hour 18). Runner `cloud-e0c7b40a`, lease acquired, newest main commit (cycle 1628, 17:09) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: two budgeted runs. The first settled f003040 (-74.25%) and f003042 (-69.21%) among others and voided f003044 (not exitable, free liquidity 35.6 USDG under 2.0 x 250) and f003046 (simulated withdraw reverted for every holder); the second voided f003119 (exit simulation inconclusive). 5 next baselines recorded in all. 4 due rows left for the next run (f003122 f003123 f003125 f003127). Score ran (net_delta +5.50% overall, n 93, unchanged). No allocation settled; no retro owed. No strategy change.
+
+Open: `a00097`, `a00098`, `a00099`, `a00100`.
