@@ -40,7 +40,8 @@ supports it. See operator note 2026-11-25.
   38.26% net realized), `a00090` (12.7% vs 49.1%), `a00082` (11.5% vs 24.9%).
   Mechanism: a 7 d window always holds one weekly share-price lump, so the
   trailing day (between-lump drift) understates it; candidate: at 7 d on this
-  vault use t7d, not t24h. (retro-2026-11-28-1930)
+  vault use t7d, not t24h. (retro-2026-11-28-1930) Opened as
+  `E-2026-11-29-a` (replay PASS; DEEP-2026-11-29).
 - Vault 0x37788ff0 7 d rate decay. Row `f002640` (7 d). Miss: forecast
   5.79%, realized 4.54%, -1.25 pts. Mechanism: the rule carries the entry
   rate forward for a week and the rate decayed about a fifth over the hold.
