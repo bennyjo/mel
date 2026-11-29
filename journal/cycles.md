@@ -36095,3 +36095,9 @@ Open: `a00095`, `a00096`, `a00097`, `a00098`.
 Light tick (hour 10). Runner `cloud-3edd9c17`, lease acquired, newest main commit (cycle 1620, 09:07) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: 7 due; one budgeted run (315 s, 12,329 RPC calls) settled f003020 (baseline 0x69bfaf19 3 d, realized -94.42%) and f003111 (baseline 0x69bfaf19 1 d, realized -97.24%), both on the LP pool whose rate moves with price (the known mechanical -83% pattern from earlier cycles, no capital behind them), left f003107 and f003108 on retry (exit simulation inconclusive, no recent depositor), recorded 2 next baselines. 3 due rows left for the next run (f003109 f003113 f003115). Score ran (net_delta +5.63% overall, n 91, unchanged). No allocation settled; no retro owed. No strategy change.
 
 Open: `a00095`, `a00096`, `a00097`, `a00098`.
+
+## Cycle 1622 - 2026-11-29 ~11:05 UTC - light
+
+Light tick (hour 11). Runner `cloud-4dd4c7a5`, lease acquired, newest main commit (cycle 1621, 10:09) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: two budgeted runs (321 s and a second one); f003107 voided (baseline 0x026df18f, exit simulation inconclusive, no recent depositor holds shares), f003108 left on retry for the same reason, next baselines recorded by the runs. 4 due rows left for the next run (f003108 f003109 f003113 f003115). Score ran (net_delta +5.63% overall, n 91, unchanged). No allocation settled; no retro owed. No strategy change.
+
+Open: `a00095`, `a00096`, `a00097`, `a00098`.
