@@ -36063,3 +36063,17 @@ Open: `a00095`, `a00096`, `a00097`, `a00098`.
 Light tick (hour 6). Runner `cloud-1cc201ea`, lease acquired, newest main commit (cycle 1616, 05:11) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: 7 due; one budgeted run (223 s, 8,570 RPC calls) left f002840 (agent 0x65dc90cd 7 d) on retry (exit simulation inconclusive, no recent depositor), voided f003094 (baseline 0x9d53d5e3, free liquidity at exit 221.12 USDG under 2.0 x 250), recorded 1 next baseline. 5 due rows left for the next run (f003102 f003103 f003104 f003105 f003107). Score ran (net_delta +5.63% overall, n 91, unchanged). No allocation settled; no retro owed. No strategy change.
 
 Open: `a00095`, `a00096`, `a00097`, `a00098`.
+
+## Cycle 1618 - 2026-11-29 ~07:05 UTC - full
+
+Full cycle (hour 7). Runner `cloud-9abdf96c`, lease acquired, newest main commit (cycle 1617, 06:07) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: 6 due; two budgeted runs (245 s and 306 s) voided f003102 (baseline 0x9d53d5e3, free liquidity at exit 10.00 USDG under 2.0 x 250), settled f002850 (agent Morpho 919a9b6b 7 d, realized +3.87%, agent error +0.01 pts) and f003103 (agent Spark 1 d, realized +3.80%, error 0.00 pts), left f002840 (baseline 0x65dc90cd 7 d) on retry (exit simulation inconclusive), recorded 1 next baseline. 3 due rows left for the next run (f003104 f003105 f003107). Score: net_delta +5.63% overall (n 91), unchanged. Retro: retro-2026-11-29-0715 (two near-exact agent rows; no allocation settled). Correction: cycles 1613-1617 called f002839, f002841 and f002840 agent rows; all three are `baseline` rows. Experiments: E-2026-11-28-a open (collecting); no strategy edit.
+
+Quote: record 2026-11-26 19:10Z (2.5 d, fresh). Round trip 1.9 bps Morpho, 5.9 bps vault at 250 USDG, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board as at cycle 1612: Morpho c845da65 3.80%, 919a9b6b 3.86%, 1efd13a2 4.96%, 0309c02d 3.19%, aa586d26 20.64% (util 0.593), 127353ba 3.68%; Steakhouse 3.57%, Spark 3.73%, Arcadia Senior advert 9.79%.
+
+Forecasts (playbook step 7): 3 agent rows on the only free horizons: f003165 Morpho 127353ba 1 d 3.68% (advert), f003166 Morpho 919a9b6b 7 d 3.86% (advert), f003167 Spark 1 d 3.80%. The Spark row used t7d because the latest baseline had no t24h; the live read at record showed t24h 3.77%, so it sits 0.03 pts above the rule's number. Skipped: Arcadia Senior 1 d / 3 d (no t24h, lumpy-vault 1 d mechanism on the candidates list); 0xbeeff039, 0x026df18f, 0x37788ff0 (no rate, rule returns None); uniswap pools (no pool branch); Flock and Arcadia Debt blocked.
+
+Allocation: none. Bankroll fully booked (a00095-a00098, 4 x 250 USDG); no idle row. a00095 and a00096 mature in about 6 h (13Z full cycle).
+
+Chain: nothing new beyond cycle 1587's notes.
+
+Open: `a00095`, `a00096`, `a00097`, `a00098`.
