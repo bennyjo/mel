@@ -8,8 +8,8 @@ updates:
       interval: monthly
     commit-message:
       prefix: "operator:"
-  # Keeps the hash-pinned lint tool and fuzzer in .github/requirements-*.txt
-  # current.
+  # Keeps the hash-pinned lint tool, fuzzer, and release build tools in
+  # .github/requirements-*.txt current.
   - package-ecosystem: pip
     directory: /.github
     schedule:

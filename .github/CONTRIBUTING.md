@@ -32,6 +32,9 @@ pushes.
 
 ## Before you open a pull request
 
+An engine change that adds or changes behavior comes with tests in
+`core/tests/` that cover it.
+
 Run the checks that CI runs. They need only Python 3, plus
 [ruff](https://docs.astral.sh/ruff/) for the lint step and
 [Atheris](https://github.com/google/atheris) for the fuzz step. Atheris
