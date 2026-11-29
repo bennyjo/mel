@@ -50,6 +50,10 @@ supports it. See operator note 2026-11-25.
   from a hand-carried ~0.05 pts/day decline, realized 3.84%, +0.06 pts; the
   rate ticked up. A decay term should be tested at 7 d only, not 1 d.
   (retro-2026-11-27-0120)
+  Same mechanism, Steakhouse 0xbeeff033: `a00096` (7 d), forecast 4.08%
+  gross from t24h (t7d 3.85%, advert 3.79%), realized 3.53%, -0.55 pts.
+  Candidate: at 7 d, min(t24h, t7d) when t24h runs above the week.
+  (retro-2026-11-29-1335)
 
 ## 2026-11-28, deep retro: inconclusive exit simulations now void more agent rows than the blocked venue
 
