@@ -125,6 +125,13 @@ class Report:
                 "failures": self.failures, "notes": self.notes}
 
 
+def unreadable(rid: object, err: Exception) -> str:
+    """The failure for a row a check raised on. The row is reported and the
+    next row is checked, because a traceback would hide every later failure,
+    in this file and in every check that runs after it."""
+    return f"{rid} cannot be checked: {type(err).__name__}: {err}"
+
+
 def _compare(value: float, op: str, limit: float) -> bool:
     return value <= limit if op == "<=" else value >= limit
 
@@ -265,48 +272,51 @@ def check_ledger(rep: Report, cfg: dict, path: Path | None = None) -> list[dict]
     seen: set[str] = set()
     for index, row in enumerate(rows):
         rid = row.get("id", "?")
-        rep.check(rid not in seen, f"{rid} appears twice in the ledger")
-        seen.add(rid)
-        rep.check(row.get("status") in ledger.STATUSES,
-                  f"{rid} has status {row.get('status')!r}")
+        try:
+            rep.check(rid not in seen, f"{rid} appears twice in the ledger")
+            seen.add(rid)
+            rep.check(row.get("status") in ledger.STATUSES,
+                      f"{rid} has status {row.get('status')!r}")
 
-        for field in ledger.AMOUNT_FIELDS:
-            value = row.get(field)
-            if value is None:
-                continue
-            rep.check(isinstance(value, str) and ledger.AMOUNT_RE.fullmatch(value),
-                      f"{rid} {field} is {value!r}: every USDG amount is a decimal "
-                      "string in whole USDG, never a raw integer and never a float")
+            for field in ledger.AMOUNT_FIELDS:
+                value = row.get(field)
+                if value is None:
+                    continue
+                rep.check(isinstance(value, str) and ledger.AMOUNT_RE.fullmatch(value),
+                          f"{rid} {field} is {value!r}: every USDG amount is a decimal "
+                          "string in whole USDG, never a raw integer and never a float")
 
-        if row.get("status") == "open":
-            for field in ledger.REALIZED_FIELDS:
-                rep.check(row.get(field) is None,
-                          f"{rid} is open but carries {field}. A forecast written "
-                          "after the outcome is not a forecast")
+            if row.get("status") == "open":
+                for field in ledger.REALIZED_FIELDS:
+                    rep.check(row.get(field) is None,
+                              f"{rid} is open but carries {field}. A forecast written "
+                              "after the outcome is not a forecast")
 
-        as_of = _open_at(rows[:index], str(row.get("ts", "")))
-        opened = {k: v for k, v in row.items()
-                  if k not in ledger.REALIZED_FIELDS and k != "void_reason"}
-        opened["status"] = "open"
-        for problem in ledger.cap_violations(as_of, opened, cfg):
-            if "already in the ledger" in problem:
-                continue
+            as_of = _open_at(rows[:index], str(row.get("ts", "")))
+            opened = {k: v for k, v in row.items()
+                      if k not in ledger.REALIZED_FIELDS and k != "void_reason"}
+            opened["status"] = "open"
+            for problem in ledger.cap_violations(as_of, opened, cfg):
+                if "already in the ledger" in problem:
+                    continue
+                if row.get("status") == "void":
+                    rep.note(f"{rid} is void and would break a cap today: {problem}")
+                    continue
+                if ("cannot be verified" in problem and row.get("kind") == "erc4626_usdg_vault"
+                        and str(row.get("ts", "")) < VAULT_IDLE_RULE_TS):
+                    rep.note(f"{rid} predates the vault idle-balance field; its exit "
+                             "is checked at settlement instead")
+                    continue
+                rep.check(False, f"{rid} broke a cap when it was written: {problem}")
+
+            if row.get("status") in ledger.SCORED_STATUSES:
+                check_settled(rep, row, cfg)
+            if row.get("status") == "marked":
+                rep.check(bool(row.get("mark_reason")), f"{rid} is marked with no reason")
             if row.get("status") == "void":
-                rep.note(f"{rid} is void and would break a cap today: {problem}")
-                continue
-            if ("cannot be verified" in problem and row.get("kind") == "erc4626_usdg_vault"
-                    and str(row.get("ts", "")) < VAULT_IDLE_RULE_TS):
-                rep.note(f"{rid} predates the vault idle-balance field; its exit "
-                         "is checked at settlement instead")
-                continue
-            rep.check(False, f"{rid} broke a cap when it was written: {problem}")
-
-        if row.get("status") in ledger.SCORED_STATUSES:
-            check_settled(rep, row, cfg)
-        if row.get("status") == "marked":
-            rep.check(bool(row.get("mark_reason")), f"{rid} is marked with no reason")
-        if row.get("status") == "void":
-            rep.check(bool(row.get("void_reason")), f"{rid} is void with no reason")
+                rep.check(bool(row.get("void_reason")), f"{rid} is void with no reason")
+        except Exception as err:
+            rep.check(False, unreadable(rid, err))
 
     voids = sum(1 for r in rows if r.get("status") == "void")
     if voids:
@@ -383,31 +393,34 @@ def check_forecasts(rep: Report, path: Path | None = None) -> list[dict]:
     last = 0
     history: dict[tuple, list[dict]] = {}
     for row in rows:
-        problems = forecast.row_problems(row)
-        rep.check(not problems, "forecasts.jsonl: " + "; ".join(problems))
-        if any("is missing" in p for p in problems):
-            continue
-        rid = str(row["id"])
-        rep.check(rid not in seen, f"forecast {rid} appears twice")
-        seen.add(rid)
-        match = forecast.ID_RE.fullmatch(rid)
-        if match:
-            rep.check(int(match.group(1)) > last,
-                      f"forecast {rid} follows a higher id; rows are appended in id order")
-            last = max(last, int(match.group(1)))
-        key = forecast.live_key(row)
-        for earlier in history.get(key, []):
-            if earlier.get("status") == "open":
-                rep.check(False, f"forecasts {earlier['id']} and {rid} are both live on "
-                                 f"{key}. One live row per (forecaster, venue, market, "
-                                 "horizon); a new one is refused, never superseded")
-            else:
-                closed = str(earlier.get("settled_ts") or "")
-                rep.check(bool(closed) and closed <= str(row["ts"]),
-                          f"forecast {rid} was written at {row['ts']} while {earlier['id']} "
-                          f"on the same key was live until {closed or 'an unknown time'}. "
-                          "A live forecast is never superseded")
-        history.setdefault(key, []).append(row)
+        try:
+            problems = forecast.row_problems(row)
+            rep.check(not problems, "forecasts.jsonl: " + "; ".join(problems))
+            if any("is missing" in p for p in problems):
+                continue
+            rid = str(row["id"])
+            rep.check(rid not in seen, f"forecast {rid} appears twice")
+            seen.add(rid)
+            match = forecast.ID_RE.fullmatch(rid)
+            if match:
+                rep.check(int(match.group(1)) > last,
+                          f"forecast {rid} follows a higher id; rows are appended in id order")
+                last = max(last, int(match.group(1)))
+            key = forecast.live_key(row)
+            for earlier in history.get(key, []):
+                if earlier.get("status") == "open":
+                    rep.check(False, f"forecasts {earlier['id']} and {rid} are both live on "
+                                     f"{key}. One live row per (forecaster, venue, market, "
+                                     "horizon); a new one is refused, never superseded")
+                else:
+                    closed = str(earlier.get("settled_ts") or "")
+                    rep.check(bool(closed) and closed <= str(row["ts"]),
+                              f"forecast {rid} was written at {row['ts']} while {earlier['id']} "
+                              f"on the same key was live until {closed or 'an unknown time'}. "
+                              "A live forecast is never superseded")
+            history.setdefault(key, []).append(row)
+        except Exception as err:
+            rep.check(False, "forecasts.jsonl: " + unreadable(row.get("id", "?"), err))
 
     by = {s: sum(1 for r in rows if r.get("status") == s) for s in forecast.STATUSES}
     rep.note(f"{len(rows)} forecast rows: {by['open']} open, {by['settled']} settled, "

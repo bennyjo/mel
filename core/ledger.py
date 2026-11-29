@@ -139,15 +139,22 @@ def load(path: Path = LEDGER_PATH) -> list[dict]:
     """Every row, oldest first."""
     if not path.exists():
         return []
+    try:
+        text = path.read_text()
+    except UnicodeDecodeError as err:
+        raise LedgerError(f"{path.name} is not UTF-8 text: {err}") from err
     rows = []
-    for n, line in enumerate(path.read_text().splitlines(), 1):
+    for n, line in enumerate(text.splitlines(), 1):
         line = line.strip()
         if not line:
             continue
         try:
-            rows.append(json.loads(line))
+            row = json.loads(line)
         except json.JSONDecodeError as err:
             raise LedgerError(f"{path.name} line {n} is not JSON: {err}") from err
+        if not isinstance(row, dict):
+            raise LedgerError(f"{path.name} line {n} is not a JSON object")
+        rows.append(row)
     return rows
 
 
