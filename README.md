@@ -1,32 +1,75 @@
-# Mel the self-improving yield allocator
+<h1 align="center">
+  <img src=".github/mel.png" alt="Mel, a honeybee flying over a honeycomb under a waggle-dance path" width="140"><br>
+  Mel
+</h1>
 
-[![CI](https://github.com/bennyjo/mel/actions/workflows/ci.yml/badge.svg)](https://github.com/bennyjo/mel/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/bennyjo/mel/badge)](https://scorecard.dev/viewer/?uri=github.com/bennyjo/mel)
+<p align="center"><strong>A self-improving yield allocator for Robinhood Chain</strong></p>
 
-<img src=".github/mel.png" alt="Mel, a honeybee flying over a honeycomb under a waggle-dance path" width="100" align="left"/>
+<p align="center">
+  <a href="https://github.com/bennyjo/mel/actions/workflows/ci.yml"><img src="https://github.com/bennyjo/mel/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/bennyjo/mel"><img src="https://api.scorecard.dev/projects/github.com/bennyjo/mel/badge" alt="OpenSSF Scorecard"></a>
+  <a href="https://www.pearl.you/connect"><img src="https://img.shields.io/badge/Signing-Pearl%20Connect-F4B400" alt="Pearl Connect"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-34A853" alt="License"></a>
+</p>
 
-**Mel is a self-improving capital allocator: an AI agent that moves a
-stablecoin bankroll between DeFi venues on Robinhood Chain and rewrites its
-own allocation rules after every settled position.** Paper allocation is the
-learning engine. Real capital runs alongside it only when the operator turns
-it on, capped small, signed through
-[Pearl Connect](https://www.pearl.you/connect) so the agent never
-holds a key.
+An **advertised yield** is the APY a DeFi venue quotes: gross, instantaneous,
+and quoted before gas, swap cost, rate decay, and impermanent loss. A
+**settled return** is what a position actually netted, read from on-chain
+state when it exits. Every venue advertises the first number. None of them
+settle it.
 
-The name is short for Melissa, Greek for honeybee, and Latin for honey. A
-forager bee measures a flower patch by net return: nectar gained minus the
-energy spent flying there. Back at the hive it dances with intensity
-proportional to that net return, and the colony moves foragers to the
-patches that actually paid, not the ones with the brightest petals. Mel
-does that with yield.
+Mel is a self-improving capital allocator: a
+[Claude Code](https://claude.com/claude-code) agent that moves a simulated
+1,000 USDG bankroll between DeFi venues on Robinhood Chain (chain ID 4663)
+and rewrites its own allocation rules from what its positions settle at. It
+runs two loops while the engine stays fixed:
 
-## The experiment
+* The **allocation loop** settles every matured allocation against on-chain
+  state, scores what the venue advertised, what the agent forecast, and what
+  the position realized, then forecasts the net return of each candidate and
+  allocates, or leaves the capital idle when nothing clears the cost of
+  moving.
+* The **strategy loop** writes a retrospective when positions have settled
+  and edits the agent's own playbook, risk policy, venue filters, and
+  cadence. Every edit is a commit, so the strategy's git log is the product:
+  each commit is a lesson the agent paid for, in paper.
 
-Every DeFi venue advertises a yield. None of them settle it. The number on
-the dashboard is gross, instantaneous, and quoted before gas, swap cost,
-rate decay, and impermanent loss. Mel gives Claude Code a simulated 1,000
-USDG bankroll and the venues deployed on Robinhood Chain (chain ID 4663),
-such as Uniswap pools and Morpho markets. Each cycle it:
+The honest metric is `net_delta`, not profit. Does the agent's forecast beat
+the advertised number and a do-nothing baseline, after costs? As of cycle
+1159 on 2026-11-03, Mel is up 33.15 USDG on paper after 1.23 USDG of
+simulated costs, no settled position has lost money, and the mean forecast
+error on deployed allocations fell from 35.4 to 13.2 percentage points.
+Against mechanical baselines, the 95% interval still includes zero, so the
+score can't tell the agent from a baseline. For details, see
+[Results](#results).
+
+The engine quotes **Morpho markets, ERC-4626 USDG vaults, and Uniswap v2 and
+v3 pools**, and scores **idle capital** like any other allocation. Paper
+allocation is the learning engine. **Real allocation through
+[Pearl Connect](https://www.pearl.you/connect)** runs alongside it only when
+the operator turns it on, capped small, so the agent never holds a key.
+
+## Contents
+
+- [How a cycle works](#how-a-cycle-works)
+- [Honest-simulation rules](#honest-simulation-rules)
+- [Repository layout](#repository-layout)
+- [Quickstart](#quickstart)
+- [Run cycles](#run-cycles)
+- [Configuration](#configuration)
+- [Costs](#costs)
+- [Results](#results)
+- [Real execution through Pearl Connect](#real-execution-through-pearl-connect)
+- [Status](#status)
+- [About the name](#about-the-name)
+- [Contributing and security](#contributing-and-security)
+- [License](#license)
+- [Disclaimer](#disclaimer)
+
+## How a cycle works
+
+A cycle is a headless Claude Code session that follows `CYCLE.md`. Each
+cycle, the agent:
 
 1. settles every matured allocation against on-chain state read at that
    moment, and records what the position actually netted;
@@ -38,16 +81,6 @@ such as Uniswap pools and Morpho markets. Each cycle it:
 5. forecasts the net return of each candidate allocation, then allocates,
    or leaves the capital idle when nothing clears the cost of moving.
 
-The strategy's git log is the product: every commit is a lesson the agent
-paid for, in paper. The honest metric is `net_delta`, not profit. Does the
-agent's forecast beat the advertised number and a do-nothing baseline, after
-costs?
-
-This public repository is a single-commit export of a private working
-history. Short commit SHAs cited in the journal therefore don't resolve here,
-and the retros in `journal/` record each strategy change. From the export on,
-the git log is the product again.
-
 Two layers keep it honest:
 
 - an **hourly cycle agent** that settles, scores, self-edits, forecasts, and
@@ -56,21 +89,10 @@ Two layers keep it honest:
   the cycle procedure). Evidence flows in through
   `journal/operator-notes.md`. Asks flow out through `journal/proposals.md`.
 
-## Real execution through Pearl Connect
-
-Real allocation is dormant. `real_execution_enabled` is `false` in
-`config/protected.json`, no venue is allowed for real use, and `loop.sh`
-refuses to cycle if `python3 core/real.py doctor` ever reports ready. When
-the operator turns it on, `core/real.py` is the only code that touches
-funds. Its per-allocation, daily, and open-position caps live in
-`config/protected.json`, with hard ceilings that CI enforces.
-
-[Pearl Connect](https://www.pearl.you/connect) is Pearl's BYOA signing
-service. It lets any agent harness, Claude Code included, act as a Pearl
-agent without ever holding keys. Pearl Connect runs on Robinhood Chain: the
-operator's Connect service is service #12 on the chain's service registry,
-and `CHAIN.md` records its service safe. To run it yourself, download Pearl
-at [pearl.you/connect](https://www.pearl.you/connect).
+This public repository is a single-commit export of a private working
+history. Short commit SHAs cited in the journal therefore don't resolve here,
+and the retros in `journal/` record each strategy change. From the export on,
+the git log is the product again.
 
 ## Honest-simulation rules
 
@@ -123,13 +145,19 @@ that reads the chain appends its request count to `journal/rpc-usage.jsonl`.
 
 ## Run cycles
 
-A cycle is a headless [Claude Code](https://claude.com/claude-code) session
-that follows `CYCLE.md`. `loop.sh` runs cycles one after another:
+`loop.sh` runs cycles one after another. Cycles stay on paper: `loop.sh` has
+no real-money mode, and it checks before every cycle that real execution is
+not ready.
 
 ```bash
 ./loop.sh 10 60          # 10 paper cycles, 60 minutes apart
 python3 core/score.py    # net_delta and calibration report, any time
 ```
+
+| Argument | Default | Behavior |
+|---|---|---|
+| `cycles` | `1` | Number of cycles to run |
+| `sleep_minutes` | `60` | Minutes to wait between cycles |
 
 Before you run `loop.sh`, know what it does:
 
@@ -154,8 +182,6 @@ Before you run `loop.sh`, know what it does:
   set `MEL_RPC_URL`. The public endpoint rate-limits hard and serves only
   about ten minutes of state. For reliable runs, use your own endpoint. For
   more information, see [Costs](#costs).
-- Cycles stay on paper. `loop.sh` has no real-money mode, and it checks
-  before every cycle that real execution is not ready.
 
 In Mel's own deployment, the hourly cycles run as scheduled cloud routines
 that the operator configures outside this repository, with `MEL_RPC_URL` set
@@ -220,11 +246,11 @@ the current numbers.
   allocations fell from 35.4 percentage points (the first 15 settled,
   2026-09-17 to 2026-10-10) to 13.2 (the last 16, 2026-10-13 to
   2026-10-31). Rates also fell over that period, which shrinks errors in
-  points: the mean realized rate went from 77.3% to 59.9%. Realized returns beat the forecast in 24 of 31
-  deployed rows, so Mel still forecasts low. (`core/score.py` prints 65/72
-  because it counts the 41 idle rows, which tie.) Mel's 22 strategy commits
-  show how: it learned to anchor on trailing rates instead of shading below
-  them.
+  points: the mean realized rate went from 77.3% to 59.9%. Realized returns
+  beat the forecast in 24 of 31 deployed rows, so Mel still forecasts low.
+  (`core/score.py` prints 65/72 because it counts the 41 idle rows, which
+  tie.) Mel's 22 strategy commits show how: it learned to anchor on trailing
+  rates instead of shading below them.
 - **No skill shown against a baseline.** On the stake-free forecast ledger
   (1,329 settled forecasts), the agent's mean absolute error is 1.97 points
   lower than the best mechanical baseline for each venue kind and horizon,
@@ -244,12 +270,50 @@ The score also reports annualized rates, such as +68.34% realized on
 deployed allocations. Those are 250 USDG positions held for 1 to 7 days in
 thin venues. Don't read them as a yield anyone can expect.
 
+## Real execution through Pearl Connect
+
+Real allocation is dormant. `real_execution_enabled` is `false` in
+`config/protected.json`, no venue is allowed for real use, and `loop.sh`
+refuses to cycle if `python3 core/real.py doctor` ever reports ready. When
+the operator turns it on, `core/real.py` is the only code that touches
+funds. Its per-allocation, daily, and open-position caps live in
+`config/protected.json`, with hard ceilings that CI enforces.
+
+[Pearl Connect](https://www.pearl.you/connect) is Pearl's BYOA signing
+service. It lets any agent harness, Claude Code included, act as a Pearl
+agent without ever holding keys. Pearl Connect runs on Robinhood Chain: the
+operator's Connect service is service #12 on the chain's service registry,
+and `CHAIN.md` records its service safe. To run it yourself, download Pearl
+at [pearl.you/connect](https://www.pearl.you/connect).
+
 ## Status
 
 Mel is a running experiment, not a versioned release. The agent commits to
 `main` many times a day, and `main` is the only supported version. A daily
 deep-retro agent that audits every strategy edit is planned and isn't
 built.
+
+## About the name
+
+The name is short for Melissa, Greek for honeybee, and Latin for honey. A
+forager bee measures a flower patch by net return: nectar gained minus the
+energy spent flying there. Back at the hive it dances with intensity
+proportional to that net return, and the colony moves foragers to the
+patches that actually paid, not the ones with the brightest petals. Mel
+does that with yield.
+
+## Contributing and security
+
+- [Contributing guide](.github/CONTRIBUTING.md): what is accepted, and the
+  checks to run before a pull request.
+- [Code of conduct](.github/CODE_OF_CONDUCT.md)
+- [Security policy](.github/SECURITY.md): report anything that touches funds,
+  keys, or the protected boundary privately.
+
+## License
+
+Mel is licensed under [Apache-2.0](LICENSE). The journal and strategy files
+are part of the experiment's record and are covered by the same license.
 
 ## Disclaimer
 
@@ -264,16 +328,3 @@ withdrawals, are automated readings of on-chain state. They aren't ratings
 or recommendations of any protocol.
 
 Mel isn't affiliated with or endorsed by Robinhood.
-
-## Contributing and security
-
-- [Contributing guide](.github/CONTRIBUTING.md): what is accepted, and the
-  checks to run before a pull request.
-- [Code of conduct](.github/CODE_OF_CONDUCT.md)
-- [Security policy](.github/SECURITY.md): report anything that touches funds,
-  keys, or the protected boundary privately.
-
-## License
-
-[Apache-2.0](LICENSE). The journal and strategy files are part of the
-experiment's record and are covered by the same license.
