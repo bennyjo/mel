@@ -451,6 +451,51 @@ def recent_depositors(vault: str, head: int, lookback: int = VAULT_RATE_LOOKBACK
     return [o for o, _ in sorted(best.items(), key=lambda kv: -kv[1])[:limit]]
 
 
+ZERO_ADDRESS = "0x" + "0" * 40
+
+
+def share_recipients(vault: str, lo: int, hi: int) -> list[str]:
+    """Addresses the vault's own share `Transfer` logs credited in blocks
+    `lo`..`hi`, the most recent credit first. Vault shares are an ERC-20 and
+    a mint logs a `Transfer` from the zero address, so this holds every
+    depositor in the window and every address shares were moved to after a
+    deposit. Like `recent_depositors`, these are candidates, not proven
+    holders."""
+    topics = [[abi.TOPICS["Transfer(address,address,uint256)"]]]
+    out: dict[str, None] = {}
+    for lg in reversed(rpc.scan_logs(lo, hi, [vault], topics)):
+        tops = lg.get("topics") or []
+        if len(tops) >= 3 and "0x" + tops[2][-40:] != ZERO_ADDRESS:
+            out.setdefault("0x" + tops[2][-40:], None)
+    return list(out)
+
+
+def _older_holders(vault: str, assets_raw: int, block: int, totals: dict | None,
+                   asked: set[str]) -> tuple[list[str], int]:
+    """Holders whose shares cover `assets_raw`, among the addresses the
+    vault's shares were ever credited to and not in `asked`. It reads back
+    from `block` a week of logs at a time and stops once EXIT_SIM_CALLERS
+    such holders are found or EXIT_WIDE_RECIPIENTS addresses were priced.
+    A vault whose shares change hands often can log hundreds of thousands
+    of transfers: read whole, that took 454 s on the public endpoint, and
+    `block` fell out of the state it serves before the withdraw was
+    simulated. Returns the holders and how many addresses were priced."""
+    asked = set(asked)
+    backed: list[str] = []
+    priced = 0
+    hi = block
+    while hi >= 1 and len(backed) < EXIT_SIM_CALLERS and priced < EXIT_WIDE_RECIPIENTS:
+        lo = max(1, hi - VAULT_RATE_LOOKBACK_BLOCKS + 1)
+        new = [h for h in share_recipients(vault, lo, hi) if h not in asked]
+        new = new[:EXIT_WIDE_RECIPIENTS - priced]
+        asked.update(new)
+        priced += len(new)
+        if new:
+            backed += _holders_backing(vault, assets_raw, new, block, totals)
+        hi = lo - 1
+    return backed, priced
+
+
 def simulate_withdraw(vault: str, assets_raw: int, holders: list[str],
                       block: int | str = "latest") -> dict:
     """Whether a withdraw of `assets_raw` executes right now, by `eth_call`
@@ -473,6 +518,9 @@ def simulate_withdraw(vault: str, assets_raw: int, holders: list[str],
 
 EXIT_SCAN_DEPOSITORS = 50
 EXIT_SIM_CALLERS = 3
+# The wider scan, `_older_holders`, prices at most this many addresses' shares:
+# ten balance batches.
+EXIT_WIDE_RECIPIENTS = 500
 
 
 def exit_simulation(vault: str, assets_raw: int, block: int | str,
@@ -494,6 +542,12 @@ def exit_simulation(vault: str, assets_raw: int, block: int | str,
     success, and a revert from them is the vault refusing, not the holder
     lacking shares. So the scan runs only when no known holder succeeds or
     holds enough, and it keeps only the depositors that still hold enough.
+    When none of them does, a wider scan reads back through every share
+    `Transfer` the vault logged (`_older_holders`), because a depositor from
+    before the seven days, or an address the shares were moved to, is as
+    good a caller. In the seven days to 2026-11-28 the narrow scan alone left 6
+    agent rows and 28 baseline rows inconclusive, and every one of them
+    voided.
     `totals` is the vault's `total_assets` and `total_shares` at `block`,
     which price a holder's shares; `convertToAssets` reverts on some vaults
     (Flock Credit Vault, cycle 216)."""
@@ -507,21 +561,26 @@ def exit_simulation(vault: str, assets_raw: int, block: int | str,
             sim["note"] = (f"{backed[0]} holds shares worth at least the withdraw, so "
                            "the revert is the vault's, not the holder's")
             return sim
+    priced = bool((totals or {}).get("total_assets") and (totals or {}).get("total_shares"))
     found = recent_depositors(vault, block, limit=EXIT_SCAN_DEPOSITORS)
     backed = _holders_backing(vault, assets_raw, found, block, totals) if found else []
+    wide = 0
+    if not backed and priced:
+        backed, wide = _older_holders(vault, assets_raw, block, totals, set(found))
     if backed:
         sim = simulate_withdraw(vault, assets_raw, backed[:EXIT_SIM_CALLERS], block)
         if not sim["ok"]:
             sim["note"] = (f"{backed[0]} holds shares worth at least the withdraw, so "
                            "the revert is the vault's, not the holder's")
         return sim
-    if not found:
-        why = "no recent depositor found to simulate with"
-    elif not (totals or {}).get("total_assets") or not (totals or {}).get("total_shares"):
+    if not priced:
         why = "the vault's totals were not read, so no holder's shares could be priced"
+    elif not found and not wide:
+        why = "no address was ever credited the vault's shares"
     else:
-        why = (f"none of the {len(found)} largest recent depositors still holds shares "
-               "worth the withdraw")
+        why = (f"none of the {len(found)} largest recent depositors or the "
+               f"{wide} other addresses most recently credited its shares "
+               "still holds shares worth the withdraw")
     return {"ok": None, "assets": str(assets_raw), "holder": None, "errors": [],
             "note": f"inconclusive: {why}, so no caller could show whether the vault pays it"}
 
