@@ -13,20 +13,26 @@ the recent depositors holds shares worth the withdraw, `core/venues.py
 exit_simulation` will also read the vault's share `Transfer` logs back from
 the head, a week at a time, and ask the addresses whose shares still cover
 the withdraw. It stops at 3 such holders or 500 addresses priced. A withdraw
-that reverts from one of them is the vault refusing, as before. A live run
-of the change on 2026-11-30 gave a definite answer on all 7 vaults whose
-rows voided as inconclusive: `0x65dc90cd`, `0x026df18f` and
-`0x37788ff0` paid the 500 USDG withdraw, and `0xd42174d3`, `0x925f92f0`,
-`0x0053333f` and `0xe24cabdf` reverted from a holder whose shares cover it.
+that reverts from one of them is the vault refusing, as before. An endpoint
+error that isn't a revert, such as state that expired during the scan, will
+be inconclusive instead of a refusal. A live run of the change on 2026-11-30
+gave a definite answer on all 8 vaults whose rows voided as inconclusive:
+`0x65dc90cd`, `0x026df18f`, `0x37788ff0` and `0xbeeff039` paid the 500 USDG
+withdraw, and `0xd42174d3`, `0x925f92f0`, `0x0053333f` and `0xe24cabdf`
+reverted from a holder whose shares cover it.
 
 **When.** It merges no earlier than 2026-12-05T08:50Z, after `E-2026-11-28-a`
 grades. Fewer voids raise `graded_rows_per_day` by themselves, so merging
 inside that window would credit this fix to the playbook change. Until it
 merges, inconclusive rows keep voiding as they do now, and there is nothing
 to ask for: don't repeat the ask in `journal/proposals.md`. The merge commit
-starts with `operator: widen the vault exit-simulation holder set`. After it merges,
-expect fewer inconclusive voids and more refusals at entry on vaults that
-can't pay. Judge both from the rows recorded after the merge commit.
+starts with `operator: widen the vault exit-simulation holder set`.
+
+After it merges, expect fewer inconclusive voids. Forecast rows are still
+recorded whatever the exit simulation says. Rows on vaults that pay will
+settle, and rows on vaults that can't pay will void at their first settle as
+not exitable, instead of after 6 hours of retries. Judge both from the rows
+recorded after the merge commit.
 
 ## 2026-11-27: `graded_rows_per_day` now counts only rows that began in the window; `E-2026-11-25-a` is withdrawn
 
