@@ -59,22 +59,29 @@ class FakeVault:
     TOTALS = {"total_assets": 1_000_000_000, "total_shares": 10_000_000_000}
 
     def __init__(self, idle: int, shares: dict[str, int], depositors: list[str],
-                 recipients: list[str] | None = None, older: list[list[str]] = ()):
+                 recipients: list[str] | None = None, older: list[list[str]] = (),
+                 expired: bool = False):
         """`recipients` are the addresses its share logs credited in the
         newest window the wide scan reads, and `older` the windows before."""
         self.idle, self.shares, self.depositors = idle, shares, depositors
         self.windows = [recipients or [], *older]
+        self.expired = expired
         self.scans = 0
         self.wide_scans = 0
         self.callers: list[str] = []
 
     def eth_call(self, to, data, block="latest", from_=None):
         self.callers.append(from_)
+        if self.expired:
+            raise rpc.RpcError("eth_call[...]: {'code': -32000, 'message': "
+                               "'historical state 6b84 is not available'}")
         assets = abi.decode_uint("0x" + data[10:], 0)
         if self.shares.get(from_, 0) // 10 < assets:
-            raise rpc.RpcError("eth_call[...]: {'data': '0xe450d38c'}")
+            raise rpc.RpcError("eth_call[...]: {'code': 3, 'message': "
+                               "'execution reverted', 'data': '0xe450d38c'}")
         if assets > self.idle:
-            raise rpc.RpcError("eth_call[...]: {'data': '0x96d80433'}")
+            raise rpc.RpcError("eth_call[...]: {'code': 3, 'message': "
+                               "'execution reverted', 'data': '0x96d80433'}")
         return "0x" + "0" * 64
 
     def eth_call_batch(self, calls, block="latest", allow_errors=True):
@@ -235,6 +242,26 @@ class TestExitSimulation(unittest.TestCase):
         self.assertIsNone(sim["ok"])
         self.assertEqual(vault.wide_scans, 1)
         self.assertIn("no address was ever credited", sim["note"])
+
+    def test_an_expired_state_error_is_inconclusive_not_the_vault_refusing(self):
+        """A long scan can outlast the ten minutes of state the endpoint
+        serves. Every simulated withdraw at `block` then fails with
+        "historical state ... is not available", which says nothing about
+        the vault, so it must not read as a refusal."""
+        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[GONE], recipients=[OLD],
+                          expired=True)
+        sim = vault.simulate(500, [])
+        self.assertIsNone(sim["ok"])
+        self.assertEqual(vault.callers, [OLD])
+        self.assertIn("historical state", sim["errors"][0])
+        self.assertNotIn("the revert is the vault's", sim["note"])
+        self.assertIn("inconclusive", sim["note"])
+
+    def test_an_expired_state_error_from_a_known_holder_ends_without_a_scan(self):
+        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[OTHER], expired=True)
+        sim = vault.simulate(500, [RICH])
+        self.assertIsNone(sim["ok"])
+        self.assertEqual(vault.scans, 0)
 
     def test_a_revert_from_a_depositor_who_covers_the_withdraw_is_still_not_exitable(self):
         """The rule stays as strict: a depositor whose shares cover the

@@ -502,8 +502,14 @@ def simulate_withdraw(vault: str, assets_raw: int, holders: list[str],
     from each holder in turn. A wrapper vault such as an Arcadia tranche holds
     no USDG itself, so its own balance says nothing; only a simulated withdraw
     does. A holder with too few shares reverts for the wrong reason, which is
-    why `exit_simulation` asks only holders whose shares cover the withdraw."""
+    why `exit_simulation` asks only holders whose shares cover the withdraw.
+
+    Only a revert says no. An endpoint error is not one: once `block` is
+    older than the state the endpoint serves (about ten minutes, CHAIN.md),
+    every call fails with "historical state ... is not available". When no
+    call reverted, `ok` is None, inconclusive, and never False."""
     errors: list[str] = []
+    reverted = False
     for h in holders:
         data = abi.encode_call("withdraw(uint256,address,address)", assets_raw, h, h)
         try:
@@ -511,6 +517,11 @@ def simulate_withdraw(vault: str, assets_raw: int, holders: list[str],
             return {"ok": True, "assets": str(assets_raw), "holder": h}
         except rpc.RpcError as exc:
             errors.append(f"{h[:10]}: {_revert_text(exc)}")
+            reverted = reverted or "execution reverted" in str(exc)
+    if errors and not reverted:
+        return {"ok": None, "assets": str(assets_raw), "holder": None, "errors": errors,
+                "note": ("inconclusive: the endpoint failed every simulated withdraw "
+                         "without a revert, so no caller could show whether the vault pays it")}
     return {"ok": False, "assets": str(assets_raw), "holder": None, "errors": errors,
             "note": ("no recent depositor could withdraw this amount" if holders
                      else "no recent depositor found to simulate with")}
@@ -531,7 +542,8 @@ def exit_simulation(vault: str, assets_raw: int, block: int | str,
     `ok` is True when a holder's withdraw executes and False when it reverts
     from a holder whose shares are worth at least the withdraw: that revert
     is the vault refusing. It is None, inconclusive, when no holder that
-    still has the shares could be found to ask. A depositor who has since
+    still has the shares could be found to ask, or when the endpoint failed
+    every simulated withdraw without a revert. A depositor who has since
     redeemed reverts on its own balance, which says nothing about the vault
     (Spark `insufficient-balance`, Purinta underflow, E-2026-11-21-a).
 
@@ -554,26 +566,26 @@ def exit_simulation(vault: str, assets_raw: int, block: int | str,
     known = list(dict.fromkeys(h.lower() for h in known if h))
     if known:
         sim = simulate_withdraw(vault, assets_raw, known, block)
-        if sim["ok"]:
+        if sim["ok"] is not False:
             return sim
         backed = _holders_backing(vault, assets_raw, known, block, totals)
         if backed:
             sim["note"] = (f"{backed[0]} holds shares worth at least the withdraw, so "
                            "the revert is the vault's, not the holder's")
             return sim
-    priced = bool((totals or {}).get("total_assets") and (totals or {}).get("total_shares"))
+    has_totals = bool((totals or {}).get("total_assets") and (totals or {}).get("total_shares"))
     found = recent_depositors(vault, block, limit=EXIT_SCAN_DEPOSITORS)
     backed = _holders_backing(vault, assets_raw, found, block, totals) if found else []
     wide = 0
-    if not backed and priced:
+    if not backed and has_totals:
         backed, wide = _older_holders(vault, assets_raw, block, totals, set(found))
     if backed:
         sim = simulate_withdraw(vault, assets_raw, backed[:EXIT_SIM_CALLERS], block)
-        if not sim["ok"]:
+        if sim["ok"] is False:
             sim["note"] = (f"{backed[0]} holds shares worth at least the withdraw, so "
                            "the revert is the vault's, not the holder's")
         return sim
-    if not priced:
+    if not has_totals:
         why = "the vault's totals were not read, so no holder's shares could be priced"
     elif not found and not wide:
         why = "no address was ever credited the vault's shares"
