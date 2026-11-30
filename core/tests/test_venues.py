@@ -1,9 +1,10 @@
 """The pure part of `core/venues.py`: which recorded rows a cycle quotes,
-and whom a vault exit is simulated from.
+whom a vault exit is simulated from, and what a Morpho quote records.
 
 Offline. The chain-reading half of the module is exercised by the cycle
 itself; this covers the ranking that decides where the quote budget goes,
-and, against a fake vault, the order `exit_simulation` asks holders in.
+against a fake vault, the order `exit_simulation` asks holders in, and,
+against a fake Morpho market, the state a Morpho quote keeps.
 """
 from __future__ import annotations
 
@@ -169,6 +170,80 @@ class TestExitSimulation(unittest.TestCase):
         self.assertEqual(vault.callers, [OTHER])
         self.assertIn("0x96d80433", sim["errors"][0])
         self.assertIn("the revert is the vault's", sim["note"])
+
+
+ADAPTIVE = "0x" + "a" * 40     # an IRM that answers rateAtTarget
+FIXED = "0x" + "f" * 40        # an IRM without it, which reverts
+
+
+def morpho_row(market_id: str, irm: str) -> dict:
+    return {"address": "0xmorpho", "kind": "morpho_market", "market_id": market_id,
+            "collateral_token": "0x" + "c" * 40, "oracle": "0x" + "d" * 40,
+            "irm": irm, "lltv": "0.86"}
+
+
+class FakeMorpho:
+    """One Morpho Blue contract and two IRMs. Every market holds 1,000 USDG of
+    supply against 900 of borrow. The adaptive IRM's rate at target is the
+    curve's floor, 0.1% APR, read on 4663 on 2026-11-30."""
+
+    STATE = [1_000_000_000, 1_000_000_000_000_000, 900_000_000, 900_000_000_000_000,
+             1_796_000_000, 0]
+    BORROW_RATE = 15_835_006_943
+    RATE_AT_TARGET = 31_709_791
+
+    def __init__(self):
+        self.batches: list[list[tuple[str, str]]] = []
+
+    def eth_call_batch(self, calls, block="latest", allow_errors=True):
+        self.batches.append(list(calls))
+        out = []
+        for to, data in calls:
+            sel = data[:10]
+            if sel == abi.SELECTORS["market(bytes32)"]:
+                out.append("0x" + b"".join(abi.encode_uint(x) for x in self.STATE).hex())
+            elif sel == abi.SELECTORS[venues.BORROW_RATE_VIEW]:
+                out.append("0x" + abi.encode_uint(self.BORROW_RATE).hex())
+            elif sel == abi.SELECTORS[venues.RATE_AT_TARGET] and to == ADAPTIVE:
+                out.append("0x" + abi.encode_int(self.RATE_AT_TARGET).hex())
+            else:
+                out.append(rpc.RpcError("eth_call[...]: {'code': 3, 'data': '0x'}"))
+        return out
+
+    def quote(self, rows: list[dict]) -> list[dict]:
+        with mock.patch.object(rpc, "eth_call_batch", self.eth_call_batch):
+            return venues._quote_morpho(rows, 100, 1_796_000_100)
+
+
+class TestMorphoQuote(unittest.TestCase):
+    def test_the_rate_at_target_is_recorded_with_the_borrow_rate(self):
+        """The forecast replay sees `entry_state` and nothing else the chain
+        held, so a rule on the IRM's decay toward its target needs the target
+        in the recorded state (2026-11-29 loop check)."""
+        q, = FakeMorpho().quote([morpho_row("0x" + "1" * 64, ADAPTIVE)])
+        self.assertEqual(q["settle_state"]["rate_at_target_wad"], "31709791")
+        self.assertEqual(q["settle_state"]["borrow_rate_wad"], "15835006943")
+        self.assertGreater(q["advertised_apy"], 0)
+
+    def test_an_irm_without_a_target_leaves_the_field_out_and_still_quotes(self):
+        q, = FakeMorpho().quote([morpho_row("0x" + "2" * 64, FIXED)])
+        self.assertNotIn("rate_at_target_wad", q["settle_state"])
+        self.assertEqual(q["settle_state"]["borrow_rate_wad"], "15835006943")
+        self.assertNotIn("rate_error", q)
+
+    def test_each_target_is_read_from_its_own_market_in_the_rate_batch(self):
+        """No extra request: the targets ride in the borrow-rate batch, one
+        call per market to that market's IRM, keyed by its id."""
+        fake = FakeMorpho()
+        ids = ["0x" + "1" * 64, "0x" + "2" * 64]
+        quotes = fake.quote([morpho_row(ids[0], ADAPTIVE), morpho_row(ids[1], FIXED)])
+        self.assertEqual(len(fake.batches), 2)
+        targets = [(to, data) for to, data in fake.batches[1]
+                   if data.startswith(abi.SELECTORS[venues.RATE_AT_TARGET])]
+        self.assertEqual(targets, [(ADAPTIVE, abi.encode_call(venues.RATE_AT_TARGET, ids[0])),
+                                   (FIXED, abi.encode_call(venues.RATE_AT_TARGET, ids[1]))])
+        self.assertEqual([("rate_at_target_wad" in q["settle_state"]) for q in quotes],
+                         [True, False])
 
 
 if __name__ == "__main__":

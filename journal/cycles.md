@@ -36189,3 +36189,73 @@ Open: `a00097`, `a00098`, `a00099`, `a00100`.
 Light tick (hour 00). Runner `cloud-8d853b91`, lease acquired, newest main commit (cycle 1633, 22:10) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one run (148 s, 5,514 RPC calls) settled f003149 (baseline 0xa5e1e1f9 1 d, +9.36%), 0 voided, 1 next baseline recorded. Score ran (net_delta +5.50% overall, n 93, unchanged). No allocation settled; no retro owed. No strategy change.
 
 Open: `a00097`, `a00098`, `a00099`, `a00100`.
+
+## Cycle 1635 - 2026-11-30 ~01:05 UTC - full
+
+Full cycle (hour 01). Runner `cloud-986d053e`, lease acquired, newest main commit (cycle 1634, 00:06) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one run (336 s, 12,298 RPC calls) settled 0 and voided 0; f003054 (Flock 0xd42174d3 3 d) and f003150 (0xe24cabdf 1 d) left due, exit simulation inconclusive (no recent depositor to simulate with), retried next run. Score: net_delta +5.50% overall, n 93, unchanged. Retro: retro-2026-11-30-0110 (agent-row paragraph only: f002859 -0.10 pts, f003133 -1.85 pts, the known aa586d26 IRM decay already on the candidates list). Experiments: E-2026-11-28-a and E-2026-11-29-a open (collecting); no strategy edit.
+
+Quote: record 12 h old (cycle 1624 refresh), not refreshed. Round trip 1.9 bps Morpho, 6.0 bps vault, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board flat to cycle 1630: Morpho aa586d26 19.83% (util 0.594, was 20.09%), 1efd13a2 4.96%, others 3.2-3.9%; Arcadia Senior 17.38%; Steakhouse 3.54%, Spark 3.73%.
+
+Forecasts (playbook step 7): 5 agent rows. f003208/f003209 Morpho c845da65 1 d / 7 d at the rule's IRM advert 3.79%; f003210 aa586d26 1 d at 19.40%, shaded 0.43 pts under the rule's 19.83% advert for the rate-at-target decay seen over f003133's day (borrow rate 9.69e9 to 9.23e9 wad/s at flat util); f003211 Steakhouse 1 d at its t24h 3.39%; f003212 0x65dc90cd 1 d at its t7d 0.19% (the rule now has a t7d for it). Skipped as before: Arcadia Senior 1 d / 3 d (no t24h, rule falls to t7d 41.9% which carries the weekly lump), 0xbeeff039 / 0x026df18f / 0x37788ff0 (no rate), uniswap pools (no pool branch), Flock and Arcadia Debt (blocked). Every other filtered horizon already live.
+
+Allocation: none. Bankroll fully booked (a00097-a00100, 4 x 250 USDG over sim_bankroll 1000); no idle row. a00100 (idle) matures ~13:05Z.
+
+Chain: nothing new beyond cycle 1587's notes.
+
+Open: `a00097`, `a00098`, `a00099`, `a00100`.
+
+## Cycle 1636 - 2026-11-30 ~02:05 UTC - light
+
+Light tick (hour 02). Runner `cloud-98defdd7`, lease acquired, newest main commit (cycle 1635, 01:20) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (223 s, 8,597 RPC calls) settled f002877 (agent, 0x9d53d5e3 7 d, +3.18%, err -0.01 pts) and f003056 (baseline 0x9d53d5e3 3 d, +0.00%), 0 voided, 1 next baseline recorded. f003054 (Flock 0xd42174d3) retried again, exit simulation inconclusive (no recent depositor). 4 due rows left for the next run (f003058 f003059 f003150 f003152). Score ran (net_delta +5.50% overall, n 93, unchanged). No allocation settled; no retro owed. No strategy change.
+
+Open: `a00097`, `a00098`, `a00099`, `a00100`.
+
+## Cycle 1637 - 2026-11-30 ~03:05 UTC - light
+
+Light tick (hour 03). Runner `cloud-c76a06a2`, lease acquired, newest main commit (cycle 1636, 02:07) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (312 s, 11,660 RPC calls) settled f003058 (baseline 0x37788ff0 3 d, +3.91%), 0 voided, 1 next baseline recorded. f003054 (Flock 0xd42174d3) retried again, exit simulation inconclusive (no recent depositor). 7 due rows left for the next run (f003059 f003061 f003158 f003062 f003150 f003152 f003157). Score ran (net_delta +5.50% overall, n 93, unchanged). No allocation settled; no retro owed. No strategy change.
+
+Open: `a00097`, `a00098`, `a00099`, `a00100`.
+
+## Cycle 1638 - 2026-11-30 ~04:05 UTC - light
+
+Light tick (hour 04). Runner `cloud-99f51fdf`, lease acquired, newest main commit (cycle 1637, 03:09) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (218 s, 8,592 RPC calls) settled f002880 (baseline 0x9d53d5e3 7 d, +0.00%), 0 voided, 1 next baseline recorded. f003054 (Flock 0xd42174d3) retried again, exit simulation inconclusive (no recent depositor). 8 due rows left for the next run (f003059 f003061 f003158 f003062 f003150 f003152 f003157 f003160). Score ran (net_delta +5.50% overall, n 93, unchanged). No allocation settled; no retro owed. No strategy change.
+
+Open: `a00097`, `a00098`, `a00099`, `a00100`.
+
+## Cycle 1639 - 2026-11-30 ~05:05 UTC - light
+
+Light tick (hour 05). Runner `cloud-189383e4`, lease acquired, newest main commit (cycle 1638, 04:07) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (220 s, 8,594 RPC calls) settled f003059 (agent, 0x9d53d5e3 3 d, +3.67%, err -0.01 pts) and f003161 (baseline 0x9d53d5e3 1 d, +3.67%), 0 voided, 1 next baseline recorded. f003054 (Flock 0xd42174d3) retried again, exit simulation inconclusive (no recent depositor). 8 due rows left for the next run (f003061 f003158 f003062 f003064 f003152 f003150 f003157 f003160). Score ran (net_delta +5.50% overall, n 93, unchanged). No allocation settled; no retro owed. No strategy change.
+
+Open: `a00097`, `a00098`, `a00099`, `a00100`.
+
+## Cycle 1640 - 2026-11-30 ~06:05 UTC - light
+
+Light tick (hour 06). Runner `cloud-36714c72`, lease acquired, newest main commit (cycle 1639, 05:07) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (294 s, 11,660 RPC calls) settled f003061 (baseline 0xbeeff039 3 d, +0.00%) and f003158 (baseline 0xbeeff039 1 d, +0.00%), 0 voided, 2 next baselines recorded. f003054 (Flock 0xd42174d3) retried again, exit simulation inconclusive (no recent depositor). 7 due rows left for the next run (f003062 f003064 f003152 f003150 f003157 f003160 f003162). Score ran (net_delta +5.50% overall, n 93, unchanged). No allocation settled; no retro owed. No strategy change.
+
+Open: `a00097`, `a00098`, `a00099`, `a00100`.
+
+## Cycle 1641 - 2026-11-30 ~07:05 UTC - full
+
+Full cycle (hour 07). Runner `cloud-70f3f34e`, lease acquired, newest main commit (cycle 1640, 06:09) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (221 s, 8,571 RPC calls) settled 0, voided 0; f003054 (Flock 0xd42174d3) retried again, exit simulation inconclusive (no recent depositor); 1 next baseline recorded; 9 due rows left for the next run (f003062 f003064 f003152 f003066 f003150 f003157 f003160 f003162 f003163). Score: net_delta +5.50% overall, n 93, unchanged. Retro: retro-2026-11-30-0710 (agent-row paragraph only: f002877 and f003059, both Morpho at the IRM advert, -0.01 pts each). Experiments: E-2026-11-28-a and E-2026-11-29-a open (collecting); no strategy edit.
+
+Quote: record 18 h old (cycle 1624 refresh), not refreshed. Round trip 1.9 bps Morpho, 6.0 bps vault, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board flat to cycle 1635: Morpho aa586d26 19.59% (util 0.594, was 19.83%), 1efd13a2 4.96%, others 3.2-3.9%; Arcadia Senior 17.38%; Steakhouse 3.53%, Spark 3.73%.
+
+Forecasts: 2 agent rows, the only free filtered horizons. f003220 Morpho 0309c02d 7 d at the rule's IRM advert 3.19%; f003221 Morpho 127353ba 3 d at 3.67%. Every other filtered horizon already live; skipped as before: Arcadia Senior 1 d / 3 d, no-rate vaults, uniswap pools, Flock and Arcadia Debt (blocked).
+
+Allocation: none. Bankroll fully booked (a00097-a00100, 4 x 250 USDG over sim_bankroll 1000); no idle row. a00100 (idle) matures ~13:05Z, so cycle 1647 (13Z full) can redeploy.
+
+Chain: nothing new beyond cycle 1587's notes.
+
+Open: `a00097`, `a00098`, `a00099`, `a00100`.
+
+## Cycle 1642 - 2026-11-30 ~08:15 UTC - light
+
+Light tick (hour 08). Runner `cloud-ba4faeff`, lease acquired, newest main commit (cycle 1641, 07:13) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: two budgeted runs (368 s, 14,728 RPC calls in the first); 0 settled, 1 voided (f003152, baseline 0x925f92f0 1 d: exit simulation inconclusive, no recent depositor), 1 next baseline recorded (f003222). f003054 (Flock 0xd42174d3) and the 0x026df18f / 0x925f92f0 3 d rows still retry on the same inconclusive exit simulation. 10 due rows left for the next run (f003066 f003068 f003157 f003150 f003160 f003162 f003163 f003164 f003165 f003167). Score ran (net_delta +5.50% overall, n 93, unchanged). No allocation settled; no retro owed. No strategy change.
+
+Open: `a00097`, `a00098`, `a00099`, `a00100`.
+
+## Cycle 1643 - 2026-11-30 ~09:05 UTC - light
+
+Light tick (hour 09). Runner `cloud-835e12de`, lease acquired, newest main commit (deep-retro, 08:42) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (220 s, 8,579 RPC calls) settled 0, voided 1 (f003062, baseline 0x026df18f 3 d: exit simulation inconclusive, no recent depositor), 1 next baseline recorded. 12 due rows left for the next run (f003064 f003066 f003068 f003157 f003150 f003160 f003162 f003163 f003164 f003165 f003167 f003169). Score ran (net_delta +5.50% overall, n 93, unchanged). No allocation settled; no retro owed. No strategy change.
+
+Open: `a00097`, `a00098`, `a00099`, `a00100`.
