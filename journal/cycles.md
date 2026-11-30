@@ -36309,3 +36309,17 @@ Open: `a00097`, `a00098`, `a00099`, `a00101`.
 Light tick (hour 18). Runner `cloud-0880cf7c`, lease acquired, newest cycle commit (1649, 16:08) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (250 s, 8,769 RPC calls) voided f003173 (0x026df18f, exit simulation inconclusive: no recent depositor holds shares), settled 0, recorded 1 next baseline; f003188 left for the next run past the budget. Score ran (net_delta +5.44% overall, n 94, unchanged). No allocation settled; no retro owed. No strategy change.
 
 Open: `a00097`, `a00098`, `a00099`, `a00101`.
+
+## Cycle 1651 - 2026-11-30 ~19:03 UTC - full
+
+Full cycle (hour 19). Runner `cloud-34c9e2d1`, lease acquired, newest main commit (cycle 1650, 18:08) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: two budgeted runs. First (219 s) settled 0, retried f003188 (Flock 0xd42174d3, exit sim inconclusive, no recent depositor). Second (231 s) settled agent f002910 (Morpho 127353ba 7 d, realized 3.67%, err -0.02 pts) and baseline f002907, retried f003188 again, recorded 1 next baseline; f003194-f003199 left for the next run past the budget. Score: net_delta +5.44% overall, n 94, unchanged; forecast skill still not distinguishable from the best baseline. Retro: retro-2026-11-30-1930 (f002910 only). Experiments E-2026-11-28-a and E-2026-11-29-a open (collecting); no strategy edit.
+
+Quote: record about 1.5 d old (cycle 1624 refresh), not refreshed. Round trip 0.4 bps Morpho, 1.2 bps vault, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 26.95% at util 0.718 (still rising under target: 19.59% at 0.594 cycle 1641, 25.88% at 0.699 cycle 1646), 1efd13a2 4.96%, others 3.2-3.9% at ~0.90; Arcadia Senior 17.38% advert; Steakhouse 3.51%, Spark 3.73% advert.
+
+Forecasts: 9 agent rows, all at the rule's number. Morpho 3 d on c845da65 3.82% (f003241), 919a9b6b 3.86% (f003242), 1efd13a2 4.96% (f003243), 0309c02d 3.18% (f003244), aa586d26 26.95% (f003245); Morpho 127353ba 1 d 3.67% (f003246); Spark 1 d and 3 d 3.80% (f003247, f003248: live t24h read none this time, so the rule's fallback is t7d 3.80%, same number; the note says t24h, which is wrong in source, not value); Steakhouse 3 d 3.46% (f003249: taken from the cycle 1649 t24h read, the live quote read 3.49%, so 0.03 pts under the rule's live number). Skipped as before: Arcadia Senior 1 d / 3 d (no t24h), no-rate vaults, uniswap pools, Flock and Arcadia Debt (blocked).
+
+Allocation: none. Bankroll fully booked (a00097, a00098, a00099, a00101 = 1,000 USDG); no idle row.
+
+Chain: nothing new beyond cycle 1587's notes.
+
+Open: `a00097`, `a00098`, `a00099`, `a00101`.
