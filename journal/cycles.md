@@ -36189,3 +36189,17 @@ Open: `a00097`, `a00098`, `a00099`, `a00100`.
 Light tick (hour 00). Runner `cloud-8d853b91`, lease acquired, newest main commit (cycle 1633, 22:10) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one run (148 s, 5,514 RPC calls) settled f003149 (baseline 0xa5e1e1f9 1 d, +9.36%), 0 voided, 1 next baseline recorded. Score ran (net_delta +5.50% overall, n 93, unchanged). No allocation settled; no retro owed. No strategy change.
 
 Open: `a00097`, `a00098`, `a00099`, `a00100`.
+
+## Cycle 1635 - 2026-11-30 ~01:05 UTC - full
+
+Full cycle (hour 01). Runner `cloud-986d053e`, lease acquired, newest main commit (cycle 1634, 00:06) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one run (336 s, 12,298 RPC calls) settled 0 and voided 0; f003054 (Flock 0xd42174d3 3 d) and f003150 (0xe24cabdf 1 d) left due, exit simulation inconclusive (no recent depositor to simulate with), retried next run. Score: net_delta +5.50% overall, n 93, unchanged. Retro: retro-2026-11-30-0110 (agent-row paragraph only: f002859 -0.10 pts, f003133 -1.85 pts, the known aa586d26 IRM decay already on the candidates list). Experiments: E-2026-11-28-a and E-2026-11-29-a open (collecting); no strategy edit.
+
+Quote: record 12 h old (cycle 1624 refresh), not refreshed. Round trip 1.9 bps Morpho, 6.0 bps vault, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board flat to cycle 1630: Morpho aa586d26 19.83% (util 0.594, was 20.09%), 1efd13a2 4.96%, others 3.2-3.9%; Arcadia Senior 17.38%; Steakhouse 3.54%, Spark 3.73%.
+
+Forecasts (playbook step 7): 5 agent rows. f003208/f003209 Morpho c845da65 1 d / 7 d at the rule's IRM advert 3.79%; f003210 aa586d26 1 d at 19.40%, shaded 0.43 pts under the rule's 19.83% advert for the rate-at-target decay seen over f003133's day (borrow rate 9.69e9 to 9.23e9 wad/s at flat util); f003211 Steakhouse 1 d at its t24h 3.39%; f003212 0x65dc90cd 1 d at its t7d 0.19% (the rule now has a t7d for it). Skipped as before: Arcadia Senior 1 d / 3 d (no t24h, rule falls to t7d 41.9% which carries the weekly lump), 0xbeeff039 / 0x026df18f / 0x37788ff0 (no rate), uniswap pools (no pool branch), Flock and Arcadia Debt (blocked). Every other filtered horizon already live.
+
+Allocation: none. Bankroll fully booked (a00097-a00100, 4 x 250 USDG over sim_bankroll 1000); no idle row. a00100 (idle) matures ~13:05Z.
+
+Chain: nothing new beyond cycle 1587's notes.
+
+Open: `a00097`, `a00098`, `a00099`, `a00100`.
