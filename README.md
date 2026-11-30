@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://github.com/bennyjo/mel/actions/workflows/ci.yml"><img src="https://github.com/bennyjo/mel/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/bennyjo/mel"><img src="https://api.scorecard.dev/projects/github.com/bennyjo/mel/badge" alt="OpenSSF Scorecard"></a>
-  <a href="https://www.pearl.you/connect"><img src="https://img.shields.io/badge/Signing-Pearl%20Connect-F4B400" alt="Pearl Connect"></a>
+  <a href="#real-execution-through-pearl-connect"><img src="https://img.shields.io/badge/Real%20execution-Pearl%20Connect%20(dormant)-F4B400" alt="Real execution: Pearl Connect (dormant)"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-34A853" alt="License"></a>
 </p>
 
@@ -35,19 +35,18 @@ runs two loops while the engine stays fixed:
   each commit is a lesson the agent paid for, in paper.
 
 The honest metric is `net_delta`, not profit. Does the agent's forecast beat
-the advertised number and a do-nothing baseline, after costs? As of cycle
-1159 on 2026-11-03, Mel is up 33.15 USDG on paper after 1.23 USDG of
-simulated costs, no settled position has lost money, and the mean forecast
-error on deployed allocations fell from 35.4 to 13.2 percentage points.
-Against mechanical baselines, the 95% interval still includes zero, so the
-score can't tell the agent from a baseline. For details, see
-[Results](#results).
+the advertised number and a do-nothing baseline, after costs? Profit on a
+rising market proves nothing; beating its own prior does. `core/score.py`
+reports the realized result, forecast error, and the agent's error against
+mechanical baselines with a confidence interval. For a dated snapshot of
+those numbers, see [Results](#results).
 
 The engine quotes **Morpho markets, ERC-4626 USDG vaults, and Uniswap v2 and
 v3 pools**, and scores **idle capital** like any other allocation. Paper
-allocation is the learning engine. **Real allocation through
-[Pearl Connect](https://www.pearl.you/connect)** runs alongside it only when
-the operator turns it on, capped small, so the agent never holds a key.
+allocation is the learning engine. **Real allocation** runs alongside it only
+when the operator turns it on, capped small and signed through
+[Pearl Connect](https://www.pearl.you/connect), so the agent never holds a
+key.
 
 ## Contents
 
@@ -68,23 +67,22 @@ the operator turns it on, capped small, so the agent never holds a key.
 
 ## How a cycle works
 
-A cycle is a headless Claude Code session that follows `CYCLE.md`. Each
-cycle, the agent:
+A cycle is a headless Claude Code session that follows `CYCLE.md`. Cycles
+run hourly and come in two kinds:
 
-1. settles every matured allocation against on-chain state read at that
-   moment, and records what the position actually netted;
-2. scores three numbers against each other: what the venue advertised, what
-   the agent forecast, and what the position realized;
-3. writes a retrospective when positions have settled;
-4. edits its own playbook, risk policy, venue filters, and cadence, and
-   commits the diff;
-5. forecasts the net return of each candidate allocation, then allocates,
-   or leaves the capital idle when nothing clears the cost of moving.
+| Cycle | When | What it does |
+|---|---|---|
+| Full cycle | The four full-cycle hours a day in `strategy/schedule.json` | Both loops: settle and score, write a retro if anything settled, edit the strategy, quote venues, forecast, then allocate or stay idle |
+| Light tick | Every other hour | Settles what is due, scores, logs one line, and stops |
+
+A light tick that settles nothing and changes nothing is a no-op: it writes
+no log line. Quoting the board only at full cycles keeps RPC cost down;
+positions are held for one to seven days, so quoting more often adds churn,
+not information.
 
 Two layers keep it honest:
 
-- an **hourly cycle agent** that settles, scores, self-edits, forecasts, and
-  allocates;
+- the **cycle agent**, which runs both loops;
 - the **human operator**, who owns the protected engine (`core/`, the caps,
   the cycle procedure). Evidence flows in through
   `journal/operator-notes.md`. Asks flow out through `journal/proposals.md`.
@@ -157,7 +155,7 @@ python3 core/score.py    # net_delta and calibration report, any time
 | Argument | Default | Behavior |
 |---|---|---|
 | `cycles` | `1` | Number of cycles to run |
-| `sleep_minutes` | `60` | Minutes to wait between cycles |
+| `sleep_minutes` | `60` | Cycle period in minutes. Each later cycle starts 2 minutes past the next multiple of this period on the clock. |
 
 Before you run `loop.sh`, know what it does:
 
