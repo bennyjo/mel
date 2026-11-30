@@ -176,6 +176,7 @@ SELECTORS: dict[str, str] = {
     # MetaMorpho / Morpho IRM
     "borrowRateView((address,address,address,address,uint256),(uint128,uint128,uint128,uint128,uint128,uint128))":
         "0x8c00bf6b",
+    "rateAtTarget(bytes32)": "0x01977b57",
 }
 
 TOPICS: dict[str, str] = {
