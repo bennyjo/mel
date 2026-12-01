@@ -36347,3 +36347,17 @@ Open: `a00097`, `a00098`, `a00099`, `a00101`.
 Light tick (hour 00). Runner `cloud-d1fda380`, lease acquired, newest main commit (cycle 1654, 23:07) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (231 s, 8,791 RPC calls) settled 1 (f003196, baseline 0x9d53d5e3, realized +3.80%), voided 0, recorded 1 next baseline; retried f003194 (0x65dc90cd, exit sim inconclusive, no recent depositor). f003197-f003199, f003201, f003203-f003206 left for the next run past the budget. Score ran (net_delta +5.44% overall, n 94, unchanged). No allocation settled; no retro owed. No strategy change.
 
 Open: `a00097`, `a00098`, `a00099`, `a00101`.
+
+## Cycle 1656 - 2026-12-01 ~01:05 UTC - full
+
+Full cycle (hour 01). Runner `cloud-7f721d3b`, lease acquired, newest main commit (cycle 1655, 00:07) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: two budgeted runs. First (234 s, 8,768 RPC calls) voided baseline f003194 (0x65dc90cd, exit sim inconclusive, no recent depositor holds the withdraw) and recorded 1 next baseline. Second (224 s) settled agent f003197 (Morpho 0309c02d 1 d, 3.18%, err -0.01 pts), f003198 (919a9b6b, 3.86%, -0.01), f003199 (1efd13a2, 4.98%, +0.02), baselines f003201 (Spark 3.79%), f003203 and f003204 (uniswap pools 612% and 571%, price-driven), voided baseline f003205 (Morpho market with 36.8 USDG free at the horizon, under 2x 250), recorded 4 next baselines; f003206 and f003207 left past the budget. Score: net_delta +5.44% overall, n 94, unchanged. Retro: retro-2026-12-01-0115 (the three agent rows, all within 0.02 pts at the at-target IRM spot). Experiments E-2026-11-28-a and E-2026-11-29-a open (collecting); no strategy edit.
+
+Quote: record about 1.5 d old (cycle 1624 refresh), not refreshed. Round trip 1.9 bps Morpho, 6.0 bps vault, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 26.72% at util 0.718 (flat to cycle 1651's 26.95% at 0.718), 1efd13a2 4.96%, others 3.2-3.9% at ~0.90, 127353ba 2.87% at 0.897 on the board read; Arcadia Senior 17.38% advert; Steakhouse 3.50%, Spark 3.73% advert.
+
+Forecasts: 4 agent rows. Morpho 1 d at the rule's number on 919a9b6b 3.86% (f003259), 1efd13a2 4.96% (f003260), 0309c02d 3.18% (f003261). Morpho 127353ba 7 d at 2.87% (f003262): slip. I took 2.87% from the board quote, but the live read at record time showed the advert at 3.67% (t7d 3.67%), and the rule's number is the live advert, so this row sits 0.80 pts under the rule with no state change named. It stands as recorded; the score will carry it. Every other free horizon refused as live (c845da65, aa586d26, Spark, Steakhouse, 0x65dc90cd all fully covered). Skipped as before: Arcadia Senior 1 d / 3 d (no trailing read this quote), no-rate vaults (Purinta, Grove, 0x026df18f), uniswap pools, Flock and Arcadia Debt (blocked).
+
+Allocation: none. Bankroll fully booked (a00097, a00098, a00099, a00101 = 1,000 USDG); no idle row. a00097 matures in about 18 h.
+
+Chain: Morpho 127353ba read 2.87% advert on the board quote and 3.67% a few minutes later on the record's live read; worth a look whether the board read and the record read take the IRM rate from different blocks or paths.
+
+Open: `a00097`, `a00098`, `a00099`, `a00101`.
