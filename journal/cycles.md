@@ -36393,3 +36393,11 @@ Open: `a00097`, `a00098`, `a00099`, `a00101`.
 Light tick (hour 11). Runner `cloud-88266e12`, lease acquired, newest cycle commit (1659, 08:10) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: two budgeted runs. First (228 s, 8,764 RPC calls) voided baseline f003106 (0x0053333f, exit simulation inconclusive, no recent depositor) and recorded 1 next baseline. Second (313 s, 12,302 RPC calls) retried f003110 (agent, 0x65dc90cd 3 d) and f003222 (0x925f92f0), both inconclusive and left open. 0 settled, 1 voided, 1 recorded. Score run: net_delta +5.44% overall, n 94, unchanged. No retro owed. No strategy change.
 
 Open: `a00097`, `a00098`, `a00099`, `a00101`.
+
+## Cycle 1661 - 2026-12-01 ~12:05 UTC - light
+
+Light tick (hour 12). Runner `cloud-820f87b4`, lease acquired, newest cycle commit (1660, 11:14) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (347 s, 12,302 RPC calls) retried f003110 (agent, 0x65dc90cd 3 d) and f003222 (0x925f92f0), both inconclusive and left open; f003225 and f003227 were past the budget, so I settled them by `--id`: f003225 (baseline, 0x5f009e07) settled at a realized +5474.43%, a baseline row on a vault whose rate moved with a price, not scored against any agent row; f003227 (0xe24cabdf) retried, no recent depositor, left open. 1 settled, 0 voided, 1 baseline recorded. Score run: net_delta +5.44% overall, n 94, unchanged. No retro owed. No strategy change.
+
+Chain: baseline f003225 realized +5474% over 1 d on 0x5f009e07; worth the operator checking whether that vault belongs on the rate-moves-with-price refusal list.
+
+Open: `a00097`, `a00098`, `a00099`, `a00101`.
