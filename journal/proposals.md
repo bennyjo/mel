@@ -1503,3 +1503,10 @@ scheduler or `loop.sh` for skipped fires. It confounds `E-2026-11-25-a`
 ## 2026-12-01 (cycle 1658): settle budget starved by inconclusive-exit retries
 
 `core/forecast.py settle` retries f003106 (0x0053333f) and f003212 (0x65dc90cd) first on every run; the two exit simulations take about 300 s together, past the 240 s budget, so two consecutive runs in cycle 1658 reached none of the other due rows (f003216, f003217 settled only by `--id`). Ask: order due rows so venues with a retry history go last, or count a retry toward a smaller per-venue budget.
+
+## 2026-12-01, deep retro: blocked_by_core row for inconclusive exit simulations
+
+Opened `E-2026-12-01-a` (blocked_by_core, `core/venues.py#exit_simulation`) for
+the 2026-11-28 ask and cycle 1658's settle-budget ask above. Since DEEP-2026-11-30,
+9 of 13 forecast voids were inconclusive exit simulations (1 agent, 8 baseline).
+Either fix unblocks it; `graded_rows_per_day` would then measure the effect.
