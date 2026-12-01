@@ -36443,3 +36443,9 @@ Forecasts: none recorded. Every horizon on the six Morpho markets, Arcadia Senio
 Allocation: opened `a00102`, Morpho 1efd13a2, 250 USDG, 7 d, gross 4.96% (rule = IRM advert at target utilisation), ~8.9 bps net; 3 d nets 3.6 bps, under the 5 bps floor. Refills a00097. Morpho contract share 500/1000 with a00099; aa586d26 already at its 250 market cap. Bankroll fully booked (a00098, a00099, a00101, a00102 = 1,000 USDG); no idle row.
 
 Open: `a00098`, `a00099`, `a00101`, `a00102`.
+
+## Cycle 1667 - 2026-12-01 ~20:10 UTC - light
+
+Light tick (hour 20). Runner `cloud-61e1f4ed`, lease acquired, newest cycle commit (1666, 19:25) 37 min old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: two budgeted runs (about 270 s each); voided f002959 (0x925f92f0 7 d) and f003227 (0xe24cabdf 1 d), both exit simulation inconclusive, no recent depositor; 2 next baselines recorded, 0 settled. 4 due rows (f003230, f003240, f003246, f003247) left past the budget for the next tick. Score run: no change to the picture, forecast skill still not distinguishable from the best baseline at most cuts.
+
+Open: `a00098`, `a00099`, `a00101`, `a00102`.
