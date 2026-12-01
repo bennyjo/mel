@@ -36449,3 +36449,9 @@ Open: `a00098`, `a00099`, `a00101`, `a00102`.
 Light tick (hour 20). Runner `cloud-61e1f4ed`, lease acquired, newest cycle commit (1666, 19:25) 37 min old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: two budgeted runs (about 270 s each); voided f002959 (0x925f92f0 7 d) and f003227 (0xe24cabdf 1 d), both exit simulation inconclusive, no recent depositor; 2 next baselines recorded, 0 settled. 4 due rows (f003230, f003240, f003246, f003247) left past the budget for the next tick. Score run: no change to the picture, forecast skill still not distinguishable from the best baseline at most cuts.
 
 Open: `a00098`, `a00099`, `a00101`, `a00102`.
+
+## Cycle 1668 - 2026-12-01 ~21:05 UTC - light
+
+Light tick (hour 21). Runner `cloud-f368a406`, lease acquired, newest cycle commit (1667, 20:12) 50 min old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (259 s, 8,826 RPC calls); voided f003230 (0x0053333f 1 d, exit simulation inconclusive, no recent depositor), 1 next baseline recorded, 0 settled. 3 due rows (f003240, f003246, f003247) left past the budget for the next tick. Score run: net_delta +5.39% overall, n 95. No retro owed. No strategy change.
+
+Open: `a00098`, `a00099`, `a00101`, `a00102`.
