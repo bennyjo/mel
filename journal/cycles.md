@@ -36413,3 +36413,9 @@ Forecasts: none recorded. Every horizon on the six Morpho markets, Arcadia Senio
 Allocation: none. Bankroll fully booked (a00097, a00098, a00099, a00101 = 1,000 USDG); no idle row. a00097 matures in about 6 h, so the 19Z full cycle can redeploy it.
 
 Open: `a00097`, `a00098`, `a00099`, `a00101`.
+
+## Cycle 1663 - 2026-12-01 ~14:05 UTC - light
+
+Light tick (hour 14). Runner `cloud-c56dbef8`, lease acquired, newest cycle commit (1662, 13:12) 51 min old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (243 s, 8,794 RPC calls) retried f002959 (0x925f92f0 7 d) as inconclusive and voided f003222 (0x925f92f0 1 d, exit simulation inconclusive, no recent depositor); 1 next baseline recorded, 0 settled. 10 due rows (f003110, f003227, f003229-f003236) were left past the budget for the next tick. Score run: net_delta +5.44% overall, n 94, unchanged. No retro owed. No strategy change.
+
+Open: `a00097`, `a00098`, `a00099`, `a00101`.
