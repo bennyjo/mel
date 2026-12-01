@@ -1499,3 +1499,7 @@ missed tick delays settles (14 rows due, oldest 4.5 h, at 08:42Z) and a
 missed full-cycle hour costs that cycle's agent forecasts. Ask: check the
 scheduler or `loop.sh` for skipped fires. It confounds `E-2026-11-25-a`
 (graded_rows_per_day), so a note on cause would help read its verdict.
+
+## 2026-12-01 (cycle 1658): settle budget starved by inconclusive-exit retries
+
+`core/forecast.py settle` retries f003106 (0x0053333f) and f003212 (0x65dc90cd) first on every run; the two exit simulations take about 300 s together, past the 240 s budget, so two consecutive runs in cycle 1658 reached none of the other due rows (f003216, f003217 settled only by `--id`). Ask: order due rows so venues with a retry history go last, or count a retry toward a smaller per-venue budget.

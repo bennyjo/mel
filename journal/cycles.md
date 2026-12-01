@@ -36367,3 +36367,17 @@ Open: `a00097`, `a00098`, `a00099`, `a00101`.
 Light tick (hour 02). Runner `cloud-846313cf`, lease acquired, newest main commit (cycle 1656, 01:20) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: two budgeted runs. First (242 s, 8,785 RPC calls) voided f003206 (Arcadia Debt 0xf37c0c59, every simulated withdraw reverts, blocked venue) and recorded 1 next baseline. Second settled 4 more: agent f003207 (0xa5e1e1f9, realized +12.36%), f003208 (0x9d53d5e3, +3.80%, err +0.01), f003210 (0x9d53d5e3, +22.43%, err +3.03), f003211 (0xbeeff033, +3.52%, err +0.14); recorded 1 more baseline. f003212 (0x65dc90cd) left for the next run past the budget. Score run; no retro on a light tick, the next full cycle owes one for these agent rows.
 
 Open: `a00097`, `a00098`, `a00099`, `a00101`.
+
+## Cycle 1658 - 2026-12-01 ~07:03 UTC - full
+
+Full cycle (hour 07). Runner `cloud-a5a8b360`, lease acquired, newest main commit (no-op usage line, 06:15) not a cycle commit. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: two budgeted runs (each ~305 s, 12,302 RPC calls) spent their whole budget retrying f003106 (0x0053333f, no recent depositor) and f003212 (0x65dc90cd, none of 4 largest depositors holds the withdraw), both left open as inconclusive; due rows f003216 and f003217 never reached, so I settled them by `--id`: f003216 (baseline Morpho 127353ba, realized 3.66%) and f003217 (baseline 0xbeeff039, realized 0.00%); 2 next baselines recorded. Score: net_delta +5.44% overall, n 94, unchanged. Retro: retro-2026-12-01-0720 for the cycle 1657 agent rows (f003210 missed +3.03 pts on a down-shade I added against the rule; f003208, f003211 within 0.14). Cycle 1657's log called f003207 agent; it is a baseline. Experiments E-2026-11-28-a and E-2026-11-29-a open (collecting); no strategy edit.
+
+Quote: record about 1.75 d old (2026-11-29 13:08Z), not refreshed. Round trip 1.9 bps Morpho, 6.1 bps vault at 50 USDG, under the 25 bps cap. `quote --rank-by rate --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 26.50% at util 0.718, 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.81%, 127353ba 3.67%, 0309c02d 3.18%; Arcadia Senior 17.38% advert (stale 0.1 d event window), Spark 3.73%, Steakhouse 3.49%.
+
+Forecasts: 5 agent rows, all at the rule's number. Morpho aa586d26 1 d 26.50% (f003267), c845da65 1 d 3.815% (f003268), Steakhouse 1 d 3.486% trailing 24h (f003269), Arcadia Senior 1 d and 3 d at its trailing week 37.16% (f003270, f003271; first agent rows on it in a while, per playbook step 7 and the tranche rule). Every other horizon refused as live or had no rule number (Grove, Purinta, two unnamed no-rate vaults, uniswap pools); Arcadia Debt and Flock blocked.
+
+Allocation: none. Bankroll fully booked (a00097, a00098, a00099, a00101 = 1,000 USDG); no idle row. a00097 matures in about 12 h.
+
+Chain: `forecast.py settle`'s budget is eaten by the two inconclusive-exit vault retries (each ~150 s), so in two runs it reached no other due row; due rows behind them only settle by `--id`. Noted for the operator in proposals.
+
+Open: `a00097`, `a00098`, `a00099`, `a00101`.
