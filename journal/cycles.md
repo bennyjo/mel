@@ -36401,3 +36401,15 @@ Light tick (hour 12). Runner `cloud-820f87b4`, lease acquired, newest cycle comm
 Chain: baseline f003225 realized +5474% over 1 d on 0x5f009e07; worth the operator checking whether that vault belongs on the rate-moves-with-price refusal list.
 
 Open: `a00097`, `a00098`, `a00099`, `a00101`.
+
+## Cycle 1662 - 2026-12-01 ~13:05 UTC - full
+
+Full cycle (hour 13). Runner `cloud-f8b9523c`, lease acquired, newest cycle commit (1661, 12:13) 50 min old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (319 s, 12,302 RPC calls) retried f003110 (agent, 0x65dc90cd 3 d, none of the 4 largest recent depositors holds the withdraw) and f003222 (0x925f92f0, no recent depositor), both inconclusive and left open; f003227 (0xe24cabdf) left past the budget, not retried by `--id` (it retried inconclusive last tick, no recent depositor, and the quote needed the time). 0 settled, 0 voided, 0 baselines recorded. Score: net_delta +5.44% overall, n 94, unchanged; agent vs best baseline -2.98% [-5.25%, -0.71%] overall. No retro owed (nothing settled since retro-2026-12-01-0720). Experiments E-2026-11-28-a and E-2026-11-29-a open (collecting); no strategy edit.
+
+Quote: record 2026-11-29 13:08Z, about 2 d old, not refreshed. Round trip 0.4 bps Morpho, 1.2 bps vault at 250 USDG, under the 25 bps cap. `quote --rank-by rate --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board unchanged from cycle 1658: Morpho aa586d26 26.36% at util 0.719, 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.83%, 127353ba 3.67%, 0309c02d 3.18%; Arcadia Senior 17.38% advert (rate window 6,581 s), Spark 3.73%, Steakhouse 3.48%.
+
+Forecasts: none recorded. Every horizon on the six Morpho markets, Arcadia Senior, Spark and Steakhouse still has a live agent row; Grove, Purinta and the two unnamed vaults (0x026df18f, 0x65dc90cd) have no advertised rate, so they fail `require_advertised_rate` and the rule has no number for most of them; Arcadia Debt and Flock blocked; uniswap pools have no rule number.
+
+Allocation: none. Bankroll fully booked (a00097, a00098, a00099, a00101 = 1,000 USDG); no idle row. a00097 matures in about 6 h, so the 19Z full cycle can redeploy it.
+
+Open: `a00097`, `a00098`, `a00099`, `a00101`.
