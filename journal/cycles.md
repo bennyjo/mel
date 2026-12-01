@@ -36381,3 +36381,9 @@ Allocation: none. Bankroll fully booked (a00097, a00098, a00099, a00101 = 1,000 
 Chain: `forecast.py settle`'s budget is eaten by the two inconclusive-exit vault retries (each ~150 s), so in two runs it reached no other due row; due rows behind them only settle by `--id`. Noted for the operator in proposals.
 
 Open: `a00097`, `a00098`, `a00099`, `a00101`.
+
+## Cycle 1659 - 2026-12-01 ~08:05 UTC - light
+
+Light tick (hour 08). Runner `cloud-e0b4be1b`, lease acquired, newest main commit (cycle 1658, 07:31) 32 min old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (321 s, 12,302 RPC calls) voided f003212 (agent, 0x65dc90cd 1 d, exit simulation inconclusive, none of the 4 largest recent depositors holds the withdraw); f003106 (0x0053333f, no recent depositor) and f003110 (agent, 0x65dc90cd 3 d) retried and left open as inconclusive; 0 settled, 0 baselines recorded. Score run: net_delta +5.44% overall, n 94, unchanged. No retro owed (no position or agent row settled). No strategy change.
+
+Open: `a00097`, `a00098`, `a00099`, `a00101`.
