@@ -36387,3 +36387,9 @@ Open: `a00097`, `a00098`, `a00099`, `a00101`.
 Light tick (hour 08). Runner `cloud-e0b4be1b`, lease acquired, newest main commit (cycle 1658, 07:31) 32 min old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (321 s, 12,302 RPC calls) voided f003212 (agent, 0x65dc90cd 1 d, exit simulation inconclusive, none of the 4 largest recent depositors holds the withdraw); f003106 (0x0053333f, no recent depositor) and f003110 (agent, 0x65dc90cd 3 d) retried and left open as inconclusive; 0 settled, 0 baselines recorded. Score run: net_delta +5.44% overall, n 94, unchanged. No retro owed (no position or agent row settled). No strategy change.
 
 Open: `a00097`, `a00098`, `a00099`, `a00101`.
+
+## Cycle 1660 - 2026-12-01 ~11:05 UTC - light
+
+Light tick (hour 11). Runner `cloud-88266e12`, lease acquired, newest cycle commit (1659, 08:10) over 20 min old. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: two budgeted runs. First (228 s, 8,764 RPC calls) voided baseline f003106 (0x0053333f, exit simulation inconclusive, no recent depositor) and recorded 1 next baseline. Second (313 s, 12,302 RPC calls) retried f003110 (agent, 0x65dc90cd 3 d) and f003222 (0x925f92f0), both inconclusive and left open. 0 settled, 1 voided, 1 recorded. Score run: net_delta +5.44% overall, n 94, unchanged. No retro owed. No strategy change.
+
+Open: `a00097`, `a00098`, `a00099`, `a00101`.
