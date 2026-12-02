@@ -36503,3 +36503,21 @@ Open: `a00098`, `a00099`, `a00101`, `a00102`.
 Light tick (hour 6). Runner `cloud-5cbfd692`, lease acquired, newest cycle commit (1674, 05:07) about 56 min old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (355 s, 14,529 RPC calls); settled f002975 (0xbeeff039 7 d, realized +0.00%); voided f003151 (0xe24cabdf 3 d, exit simulation inconclusive, no recent depositor); 2 next baselines recorded. 11 due rows (f003253 to f003264) left past the budget for the next tick. Score run: net_delta +5.39% overall, n 95, unchanged. No retro owed unless f002975 was an agent row (the 07Z full cycle checks). No strategy change.
 
 Open: `a00098`, `a00099`, `a00101`, `a00102`.
+
+## Cycle 1676 - 2026-12-02 ~07:05 UTC - full
+
+Full cycle (hour 7). Runner `cloud-d3a19963`, lease acquired, newest cycle commit (1675, 06:11) 52 min old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch).
+
+Settle: position ledger nothing due. Forecast ledger: three budgeted runs; 9 settled (baselines f003253 +3.80%, f003254 0x65dc90cd +0.61%, f003255 Spark +3.80%, f003256 LP 0x52e65b17 +3.14%, f003257 LP 0xa9188730 +96.60%; agent f003259 +3.86% err +0.00, f003260 +4.94% err -0.02, f003261 +3.18% err -0.00); 2 voided (f003258 Morpho market not exitable, 36.8 USDG free under 2 x 250; f003263 blocked ArcadiaV2 Debt, withdraw reverted for every holder); 7 next baselines recorded. f003264 (Arcadia Senior 1 d) left past the budget for the next tick. f002975 (settled at 06Z) was a baseline row, so nothing extra owed.
+
+Score: net_delta +5.39% overall, n 95, unchanged. Forecast section: agent against best baseline -2.96% [-5.22%, -0.71%] all, Morpho -3.85% [-7.03%, -0.67%], vault interval spans zero.
+
+Retro: `journal/retro-2026-12-02-0720.md` (three Morpho 1 d agent rows, all within 0.02 pts; no rule fault). No `strategy/` edit; `E-2026-11-28-a` and `E-2026-11-29-a` collecting.
+
+Quote: record 2026-11-29 13:08Z, about 2.75 d old, not refreshed (under three days). Round trip at 250 USDG 0.4 bps Morpho, 1.2 bps vault, 2.2 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board unchanged in shape: Morpho aa586d26 21.55% at util 0.654, 1efd13a2 4.96% at 0.900, 919a9b6b 3.86%, c845da65 3.82% at 0.891, 127353ba 3.67% at 0.908, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.46%, 0x65dc90cd 0.37%, Arcadia Debt 12.51% (blocked); Arcadia Senior, Grove, Purinta, 0x026df18f, Flock no advertised rate.
+
+Forecasts recorded (5 agent rows): Morpho 1efd13a2 4.96%, 919a9b6b 3.86%, 0309c02d 3.18% at 1 d (rule: IRM advert at target utilisation; 3 d and 7 d already live); 0x65dc90cd 0.61% at 1 d and 3 d (rule: trailing day from this cycle's settled baseline f003254, no t24h in the quote). Purinta, Grove, 0x026df18f and Flock not recorded: no rate in the quote and their recent agent rows voided on inconclusive exit simulations; the operator's wider holder set lands no earlier than 2026-12-05.
+
+Allocation: none. Bankroll fully booked (a00098, a00099, a00101, a00102 = 1,000 USDG), so no new row and no idle row. a00099 (Morpho aa586d26) matures in about 6 h and frees 250 USDG for the 13Z full cycle.
+
+Open: `a00098`, `a00099`, `a00101`, `a00102`.
