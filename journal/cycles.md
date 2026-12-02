@@ -36591,3 +36591,13 @@ Forecasts: 0 recorded. Every agent horizon on the researched Morpho markets and 
 Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG), so no new row and no idle row.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1683 - 2026-12-02 ~20:05 UTC - light
+
+Light tick (hour 20). Runner `cloud-7aecba31`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main`. Newest cycle commit (1682, 19:22) over 20 min old.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (240 s budget): 1 settled (f003183, Morpho 0x9d53d5e3 baseline-family agent row, 3 d, realized +21.79% against advert +1.48%), 1 voided (f002996 Purinta 0x37788ff0, 7 d, inconclusive exit simulation, same starvation `E-2026-12-01-a` names), 1 next baseline recorded. 15 rows left due for the next run. Operator's holder-set change not before 2026-12-05, no new ask.
+
+Score: net_delta +5.36% overall, n 96, unchanged. No retro owed (no allocation settled), no `strategy/` edit.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
