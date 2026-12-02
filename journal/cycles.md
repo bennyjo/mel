@@ -36479,3 +36479,9 @@ Forecasts: 2 recorded, the only free horizons. `f003289` Morpho 127353ba 1 d at 
 Allocation: none. Bankroll fully booked (a00098, a00099, a00101, a00102 = 1,000 USDG), so no new row and no idle row. a00099 (Morpho aa586d26) matures in about 12 h and frees 250 USDG for the 13Z or 19Z full cycle.
 
 Open: `a00098`, `a00099`, `a00101`, `a00102`.
+
+## Cycle 1672 - 2026-12-02 ~03:05 UTC - light
+
+Light tick (hour 3). Runner `cloud-62621ce5`, lease acquired, newest cycle commit (1671, 01:19) about 1 h 45 min old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (261 s, 8,816 RPC calls); voided f002972 (Morpho 0x9d53d5e3 7 d, not exitable at the horizon: free liquidity 10.0 USDG under 2.0 x 250), 1 next baseline recorded, 0 settled; f003151 (0xe24cabdf 3 d) retried inconclusive. 13 due rows (f003251 to f003264) left past the budget for the next tick. Score run: net_delta +5.39% overall, n 95, unchanged. No retro owed. No strategy change.
+
+Open: `a00098`, `a00099`, `a00101`, `a00102`.
