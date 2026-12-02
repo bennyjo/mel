@@ -36531,3 +36531,11 @@ Settle: position ledger nothing due. Forecast ledger: 3 settled (baselines f0029
 Score: net_delta +5.39% overall, n 95, unchanged. No strategy change.
 
 Open: `a00098`, `a00099`, `a00101`, `a00102`.
+
+## Cycle 1678 - 2026-12-02 ~09:15 UTC - light
+
+Light tick (hour 9). Runner `cloud-6c6b77ae`, lease acquired, newest cycle commit (1677, 08:09) about 54 min old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch).
+
+Settle: position ledger nothing due. Forecast ledger: two budgeted runs; 5 settled (baselines f003265 +3.66%, f003266 +0.00%; agent f003267 Morpho 0x9d53d5e3 1 d realized +22.42%, err -4.08 pts, f003268 +3.80% err -0.01, f003269 0xbeeff033 +3.41% err -0.07), 0 voided, 2 next baselines recorded. Nothing left due. f003267 is a rate miss on a spiking utilisation row (realized +22% against the advertised ~18%); owed to the next full cycle's retro paragraph with f003270. Score: net_delta +5.39% overall, n 95, unchanged. No strategy change.
+
+Open: `a00098`, `a00099`, `a00101`, `a00102`.
