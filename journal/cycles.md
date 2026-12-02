@@ -36555,3 +36555,21 @@ Light tick (hour 12). Runner `cloud-7136f5cc`, lease acquired, newest cycle comm
 Settle: position ledger nothing due. Forecast ledger: 2 settled (baselines f003175 0x9b050cb1 3 d +199.59%, f003177 0x9d53d5e3 3 d +3.18%; no agent rows), 0 voided, 2 next baselines recorded. Score: net_delta +5.39% overall, n 95, unchanged. No strategy change.
 
 Open: `a00098`, `a00099`, `a00101`, `a00102`.
+
+## Cycle 1681 - 2026-12-02 ~13:05 UTC - full
+
+Full cycle (hour 13). Runner `cloud-f7f1fd96`, lease acquired, newest cycle commit (1680, 12:05) about 1 h old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch).
+
+Settle: a00099 (Morpho aa586d26, 250 USDG, 3 d) was not yet due at the first `run` (matured 13:33Z); waited and settled it at 13:34Z: realized 21.37% net (0.398288 USDG, exit 0.003955) against 18.96% forecast. Forecast ledger: 2 settled (baselines f003178 Morpho 1efd13a2 3 d +4.96%, f003273 LP 0x5f009e07 1 d -90.26%), 0 voided, 2 next baselines recorded.
+
+Score (before a00099 settled): net_delta +5.39% overall, n 95. Forecast section unchanged in shape: agent beats advert on Morpho and vaults, t7d still the best baseline overall at 3 d.
+
+Retro: `journal/retro-2026-12-02-1335.md` (a00099 a small rate miss from a mid-hold utilisation spike; f003270 Arcadia Senior -22.83 pts is the rule falling back to a lump-bearing trailing week when the quote has no trailing day; left for the deep retro since `E-2026-11-29-a` holds `forecast_rule.py`). No `strategy/` edit.
+
+Quote: venue record was 3.0 d old, refreshed (329 rows, 122 s). Round trip at 250 USDG 0.4 bps Morpho, 1.2 bps vault, 2.2 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 21.37% at util 0.654, 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.84%, 127353ba 3.63%, 0309c02d 3.18%; Steakhouse 3.45%, Spark 3.73%, 0x65dc90cd 0.37%, Arcadia Debt 12.51% (blocked); Arcadia Senior, Grove, Purinta, 0x026df18f no advertised rate.
+
+Forecasts recorded (5 agent rows, all from the rule): f003316 Morpho aa586d26 1 d 21.37%, f003317 c845da65 1 d 3.84%, f003318 Steakhouse 1 d 3.41% (trailing day from f003269), f003319 Spark 7 d 3.80% (trailing day from f003255), f003320 Arcadia Senior 1 d 14.33% (min of trailing day from f003270 and the 33.18% trailing week). Every other Morpho and vault horizon was already live. Purinta, Grove, 0x026df18f not recorded: no advertised rate (the filter requires one) and their recent rows voided on inconclusive exit simulations until the operator's holder-set change (no earlier than 2026-12-05). LP pools not recorded: the rule has no LP number.
+
+Allocation: opened a00103, Morpho aa586d26, 250 USDG, 3 d, gross 21.37% (rule: advert), net forecast 20.81% / 15.6 bps. Dry run clean. Morpho contract share back at 500 of 1,000 (a00102 + a00103), at the 0.5 cap; one position per market. Bankroll fully booked again, so no idle row.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
