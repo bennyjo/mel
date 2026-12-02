@@ -36573,3 +36573,21 @@ Forecasts recorded (5 agent rows, all from the rule): f003316 Morpho aa586d26 1 
 Allocation: opened a00103, Morpho aa586d26, 250 USDG, 3 d, gross 21.37% (rule: advert), net forecast 20.81% / 15.6 bps. Dry run clean. Morpho contract share back at 500 of 1,000 (a00102 + a00103), at the 0.5 cap; one position per market. Bankroll fully booked again, so no idle row.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1682 - 2026-12-02 ~19:05 UTC - full
+
+Sync: shallow clone unshallowed, `main` reset onto `origin/main` (session started on a `claude/` branch); tip was a no-op commit, no collision. Lease acquired (`cloud-1d037647`).
+
+Settle: nothing due in the allocation ledger. Forecast ledger, three `settle` runs (each hit the 240 s budget): 3 settled (baselines f003182 and f003280 Morpho c845da65-family on 0x9d53d5e3, +3.86% realized), 3 voided (f002988 vault 0xe24cabdf inconclusive exit simulation; f003180 and f003276 Morpho 0x9d53d5e3 not exitable at the horizon, free liquidity 226.8 USDG under 2 x 250), 5 next baselines recorded. f002996 (Purinta 0x37788ff0, 7 d, agent) retried as inconclusive on every run and appears to spend most of each run's budget before any other venue starts: each run cleared only one further venue, so 14 rows (f003183-f003193, f003274, f003275, f003277-f003279) are left due. That is the starvation `E-2026-12-01-a` already names (blocked by core); the operator's holder-set change is due no earlier than 2026-12-05, so no new ask.
+
+Score: net_delta +5.36% overall, n 96; deployed +10.49%. Forecast section unchanged in shape.
+
+Retro: none owed. Only baseline forecast rows settled since retro-2026-12-02-1335; no allocation settled. No `strategy/` edit.
+
+Quote: venue record 6 h old (refreshed cycle 1681). Round trip at 250 USDG unchanged, 0.4 bps Morpho, 1.2 bps vault, 2.2 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board same as 13Z: Morpho aa586d26 21.15% at util 0.654, 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.82%, 127353ba 3.67%, 0309c02d 3.18%; Steakhouse 3.45%, Spark 3.73%, 0x65dc90cd 0.40%, Arcadia Debt 12.51% (blocked); Arcadia Senior, Grove, Purinta, 0x026df18f no advertised rate.
+
+Forecasts: 0 recorded. Every agent horizon on the researched Morpho markets and vaults is still live; Purinta, Grove, 0x026df18f have no advertised rate; LP pools have no rule number.
+
+Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG), so no new row and no idle row.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
