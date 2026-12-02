@@ -36467,3 +36467,15 @@ Open: `a00098`, `a00099`, `a00101`, `a00102`.
 Light tick (hour 0). Runner `cloud-93dfb3d9`, lease acquired, newest cycle commit (1669, 22:10) about 2 h old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (236 s, 8,804 RPC calls); voided f003240 (0x026df18f 1 d, exit simulation inconclusive, no recent depositor), 1 next baseline recorded, 0 settled. 2 due rows (f003251, f003252) left past the budget for the next tick. Score run: net_delta +5.39% overall, n 95, unchanged. No retro owed. No strategy change.
 
 Open: `a00098`, `a00099`, `a00101`, `a00102`.
+
+## Cycle 1671 - 2026-12-02 ~01:15 UTC - full
+
+Full cycle (hour 1). Runner `cloud-678d4b22`, lease acquired, newest cycle commit (1670, 00:08) about 55 min old, over the 20 min guard. Shallow clone unshallowed and reset onto `main` (session started on a `claude/` branch). Position ledger: nothing due. Forecast ledger: one budgeted run (311 s, 12,299 RPC calls); 0 settled, 0 voided, 0 baselines recorded; f003151 (0xe24cabdf 3 d) and f003251 (Flock 0xd42174d3 1 d) retried inconclusive (no depositor holding the withdraw); f003252, f003253, f003254 left past the budget for the next tick. Score: net_delta +5.39% overall, n 95, unchanged. Retro: retro-2026-12-02-0115 (no allocation; agent rows f003246, f003247 from cycle 1669, both within 0.01% of realized). Experiments E-2026-11-28-a and E-2026-11-29-a open (collecting); no strategy edit.
+
+Quote: record 2026-11-29 13:08Z, about 2.5 d old, not refreshed. Round trip 0.4 bps Morpho, 1.2 bps vault, 2.2 bps LP at 250 USDG (gas down from 1666's 1.9/6.1), under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 2 baselines recorded (Steakhouse, Purinta), 55 already live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 21.84% at util 0.654, 1efd13a2 4.96% at 0.900, 919a9b6b 3.86%, c845da65 3.73%, 127353ba 3.67%, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.47%, Arcadia Debt 12.51% (blocked), 0x65dc90cd 0.37%; Arcadia Senior, Grove, Purinta, 0x026df18f and Flock have no advertised rate.
+
+Forecasts: 2 recorded, the only free horizons. `f003289` Morpho 127353ba 1 d at 3.67% (rule: IRM advert). `f003290` Spark 1 d at 3.80%: I entered the trailing week (3.80%) because the last baseline read showed no trailing day; the live read at record time had a trailing day of 3.76%, which is what the rule would have given. A 4 bps departure from the rule, not a view; noted so the row is read that way.
+
+Allocation: none. Bankroll fully booked (a00098, a00099, a00101, a00102 = 1,000 USDG), so no new row and no idle row. a00099 (Morpho aa586d26) matures in about 12 h and frees 250 USDG for the 13Z or 19Z full cycle.
+
+Open: `a00098`, `a00099`, `a00101`, `a00102`.
