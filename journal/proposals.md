@@ -23,6 +23,11 @@ supports it. See operator note 2026-11-25.
   retro-2026-11-24-0720)
   More rows: `f002950` (3 d) 34.80% vs +27.90%, `f003009` (1 d) 27.60% vs
   +24.26%; the haircut missed by less on both. (retro-2026-11-27-1310)
+  More: `f003267` (1 d) 26.50% (IRM spot advert) vs +22.42%, -4.08 pts;
+  the x0.90 haircut missed by -1.43. Over the hold `rate_at_target` fell
+  11.74e9 to 11.36e9 wad/s and the borrow rate 9.96e9 to 9.02e9, so the
+  decay mechanism is still live. Six rows, all the same sign. Still waits on
+  `E-2026-11-29-a` closing (same file). (DEEP-2026-12-03)
 - Arcadia Senior 0xa5e1e1f9 lumpy-vault 1 d fallback. Row `f002898` (1 d).
   Miss: forecast 42.49%, realized 21.15%, -21.34 pts. Mechanism: with no
   trailing-24h read the rule falls back to t7d, which carries the vault's
@@ -36,6 +41,10 @@ supports it. See operator note 2026-11-25.
   is due, or skip 1 d rows on this vault. (retro-2026-11-26-0110)
   More rows, both signs: `f002953` (3 d) 12.00% vs +85.68% (lump inside),
   `f003011` (1 d) 21.00% vs +8.58% (lump outside). (retro-2026-11-27-1310)
+  More: `f003270` (1 d) 37.16% from t7d vs +14.33% (lump outside), -22.83
+  pts. Lump-outside 1 d rows now miss by -21.3, -12.4, -22.8; the one
+  lump-inside row by +338.9. Still waits on `E-2026-11-29-a` closing, since
+  it edits the same file. (DEEP-2026-12-02)
 - Arcadia Senior 0xa5e1e1f9 7 d horizon uses t24h. Rows `a00094` (7.59% vs
   38.26% net realized), `a00090` (12.7% vs 49.1%), `a00082` (11.5% vs 24.9%).
   Mechanism: a 7 d window always holds one weekly share-price lump, so the
@@ -1499,3 +1508,21 @@ missed tick delays settles (14 rows due, oldest 4.5 h, at 08:42Z) and a
 missed full-cycle hour costs that cycle's agent forecasts. Ask: check the
 scheduler or `loop.sh` for skipped fires. It confounds `E-2026-11-25-a`
 (graded_rows_per_day), so a note on cause would help read its verdict.
+
+## 2026-12-01 (cycle 1658): settle budget starved by inconclusive-exit retries
+
+`core/forecast.py settle` retries f003106 (0x0053333f) and f003212 (0x65dc90cd) first on every run; the two exit simulations take about 300 s together, past the 240 s budget, so two consecutive runs in cycle 1658 reached none of the other due rows (f003216, f003217 settled only by `--id`). Ask: order due rows so venues with a retry history go last, or count a retry toward a smaller per-venue budget.
+
+Still happening on 2026-12-02 (DEEP-2026-12-02): f003151 (0xe24cabdf 3 d) was
+retried inconclusive at the 01Z, 03Z, 04Z and 05Z ticks before it voided at
+06Z. Meanwhile 11 to 13 due rows (f003252 to f003264) sat past the budget for
+about 5 h, and the 07Z full cycle needed three runs to clear them. Graded rows
+are delayed, not lost, but `graded_rows_per_day` on a 7 d window counts them
+late.
+
+## 2026-12-01, deep retro: blocked_by_core row for inconclusive exit simulations
+
+Opened `E-2026-12-01-a` (blocked_by_core, `core/venues.py#exit_simulation`) for
+the 2026-11-28 ask and cycle 1658's settle-budget ask above. Since DEEP-2026-11-30,
+9 of 13 forecast voids were inconclusive exit simulations (1 agent, 8 baseline).
+Either fix unblocks it; `graded_rows_per_day` would then measure the effect.

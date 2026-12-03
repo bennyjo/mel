@@ -87,6 +87,10 @@ VAULT_RATE_MIN_SECONDS = 3_600
 
 BORROW_RATE_VIEW = ("borrowRateView((address,address,address,address,uint256),"
                     "(uint128,uint128,uint128,uint128,uint128,uint128))")
+# AdaptiveCurveIrm's stored rate at target utilization, per second in WAD, as
+# of the market's `last_update`. Not every IRM has it: one deployed on 4663
+# reverts (verified 2026-11-30), so the field is recorded only when it answers.
+RATE_AT_TARGET = "rateAtTarget(bytes32)"
 
 QUOTABLE = ("morpho_market", "erc4626_usdg_vault", "uniswap_v3_pool",
             "uniswap_v2_pool", "idle")
@@ -709,8 +713,17 @@ def _quote_morpho(rows: list[dict], block: int, ts: int) -> list[dict]:
                     + abi.encode_uint(abi.str_to_fixed(row["lltv"], 18))
                     + b"".join(abi.encode_uint(x) for x in w))
             calls.append((row["irm"], "0x" + sel + body.hex()))
+        calls += [(row["irm"], abi.encode_call(RATE_AT_TARGET, row["market_id"]))
+                  for _, row, _w in rateable]
         outs = rpc.eth_call_batch(calls, block=block, allow_errors=True)
-        for (q, _row, w), out in zip(rateable, outs):
+        rates, targets = outs[:len(rateable)], outs[len(rateable):]
+        for (q, _row, w), out, target in zip(rateable, rates, targets):
+            # Recorded for the forecast replay only; settlement does not read
+            # it. The IRM moves its rate at target with the utilization gap
+            # since `last_update`, so a rule that wants today's value projects
+            # it from the totals and `last_update` beside it.
+            if isinstance(target, str) and len(target) >= 66:
+                q["settle_state"]["rate_at_target_wad"] = str(abi.decode_int(target))
             if not isinstance(out, str) or len(out) < 66:
                 q["rate_error"] = str(out)[:100]
                 continue

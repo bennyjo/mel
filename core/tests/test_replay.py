@@ -111,6 +111,13 @@ class TestForecastTimeOnly(unittest.TestCase):
         b["entry_state"]["market_fee"] = "5"
         self.assertNotEqual(replay.predict(peek, [a]), replay.predict(peek, [b]))
 
+    def test_a_morpho_rate_at_target_reaches_the_rule(self):
+        """`core/venues.py` records the IRM's rate at target in `entry_state`,
+        so a decay rule can be replayed with no change to the allowlist."""
+        r = row(0, 0.1)
+        r["entry_state"]["rate_at_target_wad"] = "31709791"
+        self.assertEqual(replay.snapshot(r)["entry_state"]["rate_at_target_wad"], "31709791")
+
     def test_a_rule_is_called_oldest_entry_first_whatever_the_file_order(self):
         seen = []
 
