@@ -36709,3 +36709,21 @@ Settle: no allocation due. Forecast ledger, one `settle` run (240 s budget, 231 
 Score: net_delta +5.36% overall, n 96; deployed +10.49%. No allocation settled, so no retro owed and no `strategy/` edit.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1694 - 2026-12-03 ~07:05 UTC - full
+
+Full cycle (hour 07). Runner `cloud-584e219d`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main`. Newest cycle commit (1693, 06:08) over 20 min old.
+
+Settle: nothing due in the allocation ledger. Forecast ledger, two `settle` runs (each hit the 240 s budget, ~310 s wall): 4 settled (f003218 Grove 0xbeeff039 3 d baseline +0.00%; agent f003289 Morpho 127353ba 1 d realized +3.66% vs forecast 3.67%; agent f003290 Spark 0xde770c84 1 d realized +3.81% vs 3.80%; f003298 Spark baseline +3.79%), 0 voided, 2 next baselines recorded. f003219 and f003292 (vault 0xd42174d3) retried twice as inconclusive exit simulations (no recent depositor); f003293, f003296, f003297 left due past the budget. Operator's holder-set change not before 2026-12-05T08:50Z, no new ask.
+
+Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged; no allocation settled.
+
+Retro: `journal/retro-2026-12-03-0720.md`, the two agent rows only (both within 0.01 pt). No `strategy/` edit; `E-2026-11-28-a` and `E-2026-11-29-a` collecting.
+
+Quote: venue record from cycle 1681 (~18 h). Round trip at 250 USDG 1.8 bps Morpho, 5.7 bps vault, 6.8 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 20.65% at util 0.653 (down from 22.87% at 0.688 at 01Z), 1efd13a2 4.96% at 0.900, 919a9b6b 3.86%, c845da65 3.83%, 127353ba 3.67% at 0.908, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.43%, 0x65dc90cd 0.40%, Arcadia Debt 12.51% (blocked); Grove, Purinta, Arcadia Senior, 0x026df18f no advertised rate; LP 0x69bfaf19 31.23%, 0x52e65b17 28.02%, 0xa9188730 27.20%.
+
+Forecasts: 2 recorded, the only free agent horizons: f003353 Morpho 127353ba 1 d 3.67% (IRM advert), f003354 Spark 1 d 3.79% (trailing 24 h from f003298's settle read). Every other agent horizon on the quoted lending venues is still live.
+
+Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG), so no new row and no idle row.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
