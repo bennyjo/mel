@@ -36805,3 +36805,19 @@ Settle: no allocation due. Forecast ledger, two `settle` runs (208 s and a short
 Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged; no `strategy/` edit; no allocation settled so no retro.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1702 - 2026-12-03 ~19:05 UTC - full
+
+Full cycle (hour 19). Runner `cloud-40b73f23`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main`. Newest cycle commit (1701, 18:14) over 20 min old.
+
+Settle: no allocation due. Forecast ledger, two `settle` runs (281 s and 304 s): 10 rows settled, 0 voided, 3 next baselines recorded. Agent rows: f003303-f003305, f003317 (Morpho at target, errors within 0.02 pts), f003318 Steakhouse (+0.07), f003316 Morpho aa586d26 (realized 20.09%, err -1.28), f003320 Arcadia Senior (realized 10.38%, err -3.95). Nothing left due.
+
+Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged. Forecast section: agent vs best baseline -2.77% [-4.98%, -0.56%] overall, Morpho -3.77% [-6.90%, -0.65%], vault interval spans zero. Retro `retro-2026-12-03-1915.md` covers the 8 agent rows settled since the 07Z retro; both misses were on the rate, no `strategy/` edit (E-2026-11-29-a still collecting on `strategy/forecast_rule.py`).
+
+Quote: venue record from 2026-12-02T13:05Z (~30 h). Round trip at 250 USDG 1.8 bps Morpho, 5.7 bps vault, 6.8 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 22.21% at util 0.689 (up from 18.94% at 0.626 at 13Z), 1efd13a2 4.96% at 0.900, 919a9b6b 3.86%, c845da65 3.79% at 0.888, 127353ba 3.67% at 0.907, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.42%, Purinta 3.82%, Arcadia Senior 7.99% (advert; trailing week 30.2%), 0x65dc90cd 0.63%, Arcadia Debt 14.63% (blocked); Grove, 0x026df18f no advertised rate; LP 0x69bfaf19 92%, 0xa9188730 49%, 0x52e65b17 42% (down from 13Z spike; LP not forecast by the rule).
+
+Forecasts: 8 recorded, all 1 d (the only free agent horizons), all the rule's number: f003373 c845da65 3.79%, f003374 919a9b6b 3.86%, f003375 1efd13a2 4.96%, f003376 0309c02d 3.18%, f003377 aa586d26 22.21%, f003378 Arcadia Senior 10.38% (min of trailing day and week), f003379 0x65dc90cd 0.66%, f003380 Steakhouse 3.48%. The record calls on the three vaults took over 10 minutes together (exit simulation), not a failure.
+
+Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG); the ledger's dry run refuses even 1 USDG over sim_bankroll_usdg 1000, so no new row and no idle row.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
