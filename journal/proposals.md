@@ -23,6 +23,11 @@ supports it. See operator note 2026-11-25.
   retro-2026-11-24-0720)
   More rows: `f002950` (3 d) 34.80% vs +27.90%, `f003009` (1 d) 27.60% vs
   +24.26%; the haircut missed by less on both. (retro-2026-11-27-1310)
+  More: `f003267` (1 d) 26.50% (IRM spot advert) vs +22.42%, -4.08 pts;
+  the x0.90 haircut missed by -1.43. Over the hold `rate_at_target` fell
+  11.74e9 to 11.36e9 wad/s and the borrow rate 9.96e9 to 9.02e9, so the
+  decay mechanism is still live. Six rows, all the same sign. Still waits on
+  `E-2026-11-29-a` closing (same file). (DEEP-2026-12-03)
 - Arcadia Senior 0xa5e1e1f9 lumpy-vault 1 d fallback. Row `f002898` (1 d).
   Miss: forecast 42.49%, realized 21.15%, -21.34 pts. Mechanism: with no
   trailing-24h read the rule falls back to t7d, which carries the vault's
