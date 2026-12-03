@@ -36821,3 +36821,13 @@ Forecasts: 8 recorded, all 1 d (the only free agent horizons), all the rule's nu
 Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG); the ledger's dry run refuses even 1 USDG over sim_bankroll_usdg 1000, so no new row and no idle row.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1703 - 2026-12-03 ~20:05 UTC - light
+
+Light tick (hour 20). Runner `cloud-03f661db`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1702, 19:38) over 20 min old.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (309 s wall): 7 forecast rows settled (f003241-f003245, f003248, f003324; f003245 on Morpho realized +21.83%, agent err -5.12), 0 voided, 1 next baseline recorded. 2 rows left past the budget (f003249, f003322). Operator's holder-set change not before 2026-12-05T08:50Z, no new ask.
+
+Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged; no `strategy/` edit; no allocation settled so no retro.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
