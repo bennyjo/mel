@@ -36757,3 +36757,21 @@ Settle: no allocation due. Forecast ledger, two `settle` runs (each ~315 s wall,
 Score: net_delta +5.36% overall, n 96. Unchanged; no allocation settled, no `strategy/` edit.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1698 - 2026-12-03 ~13:05 UTC - full
+
+Full cycle (hour 13). Runner `cloud-73d14a89`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main`. Newest commit was a 12:16 no-op RPC line; newest cycle commit (1697, 10:14) over 20 min old.
+
+Settle: nothing due in the allocation ledger. Forecast ledger, two `settle` runs (231 s and 333 s wall, 240 s budget): 0 settled, 1 voided (f003219, vault 0xd42174d3, retried-out inconclusive exit simulation), 1 next baseline recorded. f003223 (0x026df18f, 12 recent depositors none covering) and f003224 (0x925f92f0, no recent depositor) retried as inconclusive; 15 rows left due past the budget, including agent rows f003303-f003306, which keep queueing behind the inconclusive vault retries. Operator's holder-set change not before 2026-12-05T08:50Z, no new ask.
+
+Correction to cycles 1695 and 1696: f003293 (Morpho aa586d26, +20.26%) and f003296 (Morpho c845da65, +3.81%) are `baseline` rows, not agent rows. No agent row and no allocation settled since `retro-2026-12-03-0720`, so no retro this cycle.
+
+Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged. No `strategy/` edit; `E-2026-11-28-a` and `E-2026-11-29-a` collecting.
+
+Quote: venue record from 2026-12-02T13:05Z (~24 h). Round trip at 250 USDG 0.4 bps Morpho, 1.1 bps vault, 2.2 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 18.94% at util 0.626 (down from 20.65% at 0.653 at 07Z), 1efd13a2 4.96% at 0.900, 919a9b6b 3.86%, c845da65 3.84%, 127353ba 3.67% at 0.907, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.42%, 0x65dc90cd 0.40%, Arcadia Debt 18.08% (blocked); Grove, Purinta, Arcadia Senior, 0x026df18f no advertised rate; LP 0x69bfaf19 226%, 0xa9188730 158%, 0x5f009e07 139%, 0x52e65b17 121% (fee rates up 4-8x from 07Z, LP not forecast by the rule).
+
+Forecasts: 1 recorded, the only free agent horizon: f003359 Morpho 127353ba 3 d 3.67% (IRM advert). Every other agent horizon on the quoted lending venues is still live.
+
+Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG), so no new row and no idle row.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
