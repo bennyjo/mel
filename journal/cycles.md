@@ -36641,3 +36641,21 @@ Settle: no allocation due. Forecast ledger, one `settle` run (240 s budget): 1 s
 Score: net_delta +5.36% overall, n 96, unchanged. No allocation settled, so no retro owed and no `strategy/` edit.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1688 - 2026-12-03 ~01:05 UTC - full
+
+Full cycle (hour 01). Runner `cloud-d09859b6`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main`. Newest cycle commit (1687, 00:10) over 20 min old.
+
+Settle: nothing due in the allocation ledger. Forecast ledger, two `settle` runs (each hit the 240 s budget): 5 settled (f003275 and f003278 Morpho 0x9d53d5e3 1 d, realized +4.94% and +3.18% vs advert -0.01%; f003279 +0.00%; f003281 LP 0x69bfaf19 -93.04% vs advert -109.60%; f003282 LP 0x9b050cb1 -83.51%), 0 voided, 5 next baselines recorded. f003284 (vault 0xe24cabdf) and f003285 (vault 0x0053333f) retried as inconclusive exit simulations (no recent depositor); f003286 left due past the budget. Same starvation `E-2026-12-01-a` names; operator's holder-set change not before 2026-12-05, no new ask.
+
+Score: net_delta +5.36% overall, n 96; deployed +10.49%. Agent vs best baseline -2.78% [-5.02%, -0.54%] overall, unchanged in shape.
+
+Retro: none owed. No allocation and no agent forecast row settled since retro-2026-12-02-1335 (one agent row voided, f002996 Purinta 7 d, already logged). No `strategy/` edit.
+
+Quote: venue record 12 h old (refreshed cycle 1681). Round trip at 250 USDG 0.4 bps Morpho, 1.2 bps vault, 2.2 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 22.87% at util 0.688 (up from 21.15% at 0.654 at 19Z), 1efd13a2 4.96% at 0.900, 919a9b6b 3.86%, c845da65 3.84% at 0.894, 127353ba 3.67%, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.44%, 0x65dc90cd 0.40%, Arcadia Debt 12.51% (blocked); Arcadia Senior, Grove, Purinta, 0x026df18f no advertised rate; LP 0x52e65b17 21.61%, 0x69bfaf19 25.21%.
+
+Forecasts: 0 recorded. Every agent horizon on the six Morpho markets, Steakhouse, Spark, Arcadia Senior and 0x65dc90cd is still live; Grove, Purinta and 0x026df18f have no advertised rate and the LP pools have no rule number.
+
+Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG), so no new row and no idle row.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
