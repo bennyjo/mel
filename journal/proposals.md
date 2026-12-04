@@ -28,6 +28,12 @@ supports it. See operator note 2026-11-25.
   11.74e9 to 11.36e9 wad/s and the borrow rate 9.96e9 to 9.02e9, so the
   decay mechanism is still live. Six rows, all the same sign. Still waits on
   `E-2026-11-29-a` closing (same file). (DEEP-2026-12-03)
+  More: `f003245` (3 d) 26.95% spot vs +21.83%, -5.12 pts (haircut -2.42,
+  t7d -3.03); `f003316` (1 d) 21.37% spot vs +20.09%, -1.28 pts (haircut
+  overshot +0.86, t24h -0.54). Eight rows, all spot-high; at 1 d the x0.90
+  haircut now over-corrects, so a fixed factor is not the rule; try spot
+  scaled by the rate_at_target trend. Still waits on `E-2026-11-29-a`.
+  (DEEP-2026-12-04)
 - Arcadia Senior 0xa5e1e1f9 lumpy-vault 1 d fallback. Row `f002898` (1 d).
   Miss: forecast 42.49%, realized 21.15%, -21.34 pts. Mechanism: with no
   trailing-24h read the rule falls back to t7d, which carries the vault's
@@ -45,6 +51,11 @@ supports it. See operator note 2026-11-25.
   pts. Lump-outside 1 d rows now miss by -21.3, -12.4, -22.8; the one
   lump-inside row by +338.9. Still waits on `E-2026-11-29-a` closing, since
   it edits the same file. (DEEP-2026-12-02)
+  More: `f003271` (3 d) 37.16% from t7d vs +14.24%, -22.92 pts (advert
+  17.38% and haircut 14.78% far closer): even 3 d can miss the lump.
+  `f003320` (1 d) 14.33% vs +10.38%, -3.95 pts, no t24h read. Lump-outside
+  rows are now 5 of 6 Arcadia misses, all with the t7d anchor high.
+  (DEEP-2026-12-04)
 - Arcadia Senior 0xa5e1e1f9 7 d horizon uses t24h. Rows `a00094` (7.59% vs
   38.26% net realized), `a00090` (12.7% vs 49.1%), `a00082` (11.5% vs 24.9%).
   Mechanism: a 7 d window always holds one weekly share-price lump, so the
