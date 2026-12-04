@@ -37057,3 +37057,13 @@ Settle: no allocation due. Forecast ledger, two `settle` runs (228 s, 236 s): 10
 Score: net_delta +5.36% overall, n 96. Unchanged. No `strategy/` edit.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1724 - 2026-12-04 ~22:05 UTC - light
+
+Light tick (hour 22). Runner `cloud-e639f06c`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1723, 21:12) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (217 s wall): 1 settled (f003380 agent, Morpho/vault `0xbeeff033` realized +3.58%, agent err +0.10%), 1 voided (f003382 baseline `0x9d53d5e3`: free liquidity at exit 279.78 USDG, under 2 x 250), 1 next baseline recorded. Agent-row retro owed to the next full cycle (with f003378, f003377, f003380).
+
+Score: net_delta unchanged, no allocation settled. No `strategy/` edit.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
