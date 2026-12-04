@@ -36923,3 +36923,13 @@ Forecasts: 0 recorded. Every agent horizon on the quoted lending venues is still
 Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG = sim_bankroll_usdg 1000), so no new row and no idle row.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1712 - 2026-12-04 ~08:05 UTC - light
+
+Light tick (hour 08). Runner `cloud-d51de7f3`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1711, 07:15) over 20 min old.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (291 s wall): 1 settled (f003271 vault `0xa5e1e1f9`, 3 d, realized +14.24%; agent error -22.92% vs t7d -22.40%, retro owed to the next full cycle), 0 voided, 1 retried (f003345 `0xe24cabdf`: exit simulation inconclusive, no recent depositor; the operator's holder-set change lands no earlier than 2026-12-05T08:50Z, no new ask), 0 next baselines recorded. 6 rows left past the budget (f003348, f003349, f003350, f003352, f003354, f003353).
+
+Score: net_delta +5.36% overall, n 96; deployed unchanged. No `strategy/` edit.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
