@@ -36973,3 +36973,19 @@ Settle: no allocation due. Forecast ledger, one `settle` run (365 s wall): 0 set
 Score: net_delta +5.36% overall, n 96. Unchanged. No `strategy/` edit.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1717 - 2026-12-04 ~13:05 UTC - full
+
+Full cycle (hour 13). Runner `cloud-f8ec7640`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1716, 12:10) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, two `settle` runs (298 s, 223 s): 4 settled (f003352 baseline Spark 3.79%; f003354 agent Spark forecast 3.79% realized 3.81%; f003353 agent Morpho 127353ba forecast 3.67% realized 3.64%; f003355 baseline Morpho aa586d26 realized 21.04%), 0 voided, f003272 `0x0053333f` retried (exit simulation inconclusive, no recent depositor; operator's holder-set change lands no earlier than 2026-12-05T08:50Z, no new ask), 2 next baselines recorded. 2 rows left past the budget (f003356, f003357).
+
+Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged. Retro `retro-2026-12-04-1330.md` covers the two agent 1 d rows (both within 0.03 pts). No `strategy/` edit (E-2026-11-28-a and E-2026-11-29-a collecting).
+
+Quote: venue record from 2026-12-02T13:05Z (~48 h). Round trip at 250 USDG 1.8 bps Morpho, ~5.7 bps vault, ~6.7 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 21.25% at util 0.681 (from 22.96% at 0.708 at 07Z), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.85%, 127353ba 3.66%, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.41%, Purinta 3.82%, Arcadia Senior 11.63%, 0x65dc90cd 0.63%, Arcadia Debt 14.63% (blocked); Grove, 0x026df18f no advertised rate; LP 0xa9188730 67%, 0x69bfaf19 36%, 0x52e65b17 26%.
+
+Forecasts: 2 recorded, the only free agent slots on quoted lending venues with a rule input: f003403 Spark 1 d 3.78% (trailing day from baseline f003402), f003404 Arcadia Senior 3 d 10.38% (rule min of trailing day from f003320/f003308 and trailing week 30.16%). The live record read for f003404 showed a trailing 24h of 25.25%, which says the weekly share-price lump landed inside the last day; that supports between-lump drift for the next 3 d, but the input was the older settled day, not the live read (the rule's inputs were taken before the record call; recorded forecasts are never revised). Purinta, Grove, 0x026df18f: rule returns none.
+
+Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG = sim_bankroll_usdg 1000), so no new row and no idle row.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
