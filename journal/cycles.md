@@ -37037,3 +37037,13 @@ Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250
 Chain: Morpho market `0xaba3ac50` drained to 38.66 USDG free liquidity at the 1 d horizon of baseline f003368 (near-full utilization).
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1722 - 2026-12-04 ~20:05 UTC - light
+
+Light tick (hour 20). Runner `cloud-fe5dd79f`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1721, 19:17) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (232 s wall): 2 settled (f003370 baseline Morpho `0xa5e1e1f9` realized +26.65%; f003378 agent, same market, realized +26.45% against forecast, agent err +16.07%), 1 next baseline recorded. 9 rows left past the budget (f003371-f003377, f003379, f003380) for the next tick. The agent row's retro is owed to the next full cycle.
+
+Score: net_delta +5.36% overall, n 96. Unchanged. No `strategy/` edit.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
