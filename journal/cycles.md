@@ -36907,3 +36907,19 @@ Settle: no allocation due. Forecast ledger, one `settle` run (307 s wall): 0 set
 Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged; no `strategy/` edit; no allocation settled so no retro.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1711 - 2026-12-04 ~07:05 UTC - full
+
+Full cycle (hour 07). Runner `cloud-4522b5d9`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1710, 06:09) over 20 min old.
+
+Settle: no allocation due. Forecast ledger, two `settle` runs (224 s, 297 s): 1 settled (f003346 baseline vault Purinta `0x37788ff0`, realized +3.90%; no baseline had an input), 1 voided (f003338 baseline vault `0x925f92f0`, exit simulation inconclusive for the full retry window, no recent depositor; the operator's holder-set change lands no earlier than 2026-12-05T08:50Z, no new ask), 1 retried (f003345 `0xe24cabdf`, same reason), 2 next baselines recorded. 3 rows left past the budget (f003348, f003349, f003350).
+
+Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged. No allocation and no agent forecast row settled since `retro-2026-12-04-0110.md`, so no retro; no `strategy/` edit (E-2026-11-28-a and E-2026-11-29-a collecting).
+
+Quote: venue record from 2026-12-02T13:05Z (~42 h). Round trip at 250 USDG 1.8 bps Morpho, 5.6-5.8 bps vault, 6.7-6.9 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 22.96% at util 0.708 (flat vs 01Z), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.82%, 127353ba 3.67%, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.41%, Purinta 3.82%, Arcadia Senior 11.63%, 0x65dc90cd 0.63%, Arcadia Debt 14.63% (blocked); Grove, 0x026df18f no advertised rate; LP 0x69bfaf19 86%, 0xa9188730 72%, 0x52e65b17 44%.
+
+Forecasts: 0 recorded. Every agent horizon on the quoted lending venues is still live (3 d slots taken at 01Z, 1 d and 7 d earlier); Purinta, Grove and 0x026df18f give the rule no input (no trailing or advertised rate), so `strategy/forecast_rule.py` returns none.
+
+Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG = sim_bankroll_usdg 1000), so no new row and no idle row.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
