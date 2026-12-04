@@ -37019,3 +37019,21 @@ Settle: no allocation due. Forecast ledger, one `settle` run (287 s wall): 0 set
 Score: net_delta +5.36% overall, n 96. Unchanged. No `strategy/` edit.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1721 - 2026-12-04 ~19:05 UTC - full
+
+Full cycle (hour 19). Runner `cloud-485bc326`, lease acquired; `main` reset onto `origin/main` (was on a `claude/` branch), shallow clone unshallowed. Newest cycle commit (1720, 18:08) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, two `settle` runs (235 s, 224 s): 4 settled, all baselines (f003362 LP `0x5f009e07` -99.89%, f003364 vault `0x65dc90cd` +0.73%, f003366 LP `0x52e65b17` -99.34%, f003367 LP `0xa9188730` -99.56%; the LP days are annualized price moves, fees nil against them), 2 voided (f003368 Morpho `0xaba3ac50`: free liquidity at exit 38.66 USDG, under 2 x 250; f003369 Arcadia Debt `0xf37c0c59`: simulated 500 USDG withdraw reverted for every holder tried, consistent with its block), 6 next baselines recorded. 2 rows left past the budget (f003370, f003371).
+
+Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged. No allocation and no agent forecast row settled since `retro-2026-12-04-1330.md`, so no retro. No `strategy/` edit (E-2026-11-28-a and E-2026-11-29-a collecting).
+
+Quote: venue record from 2026-12-02T13:05Z (~54 h, inside the 3-day refresh window). Round trip at 250 USDG 0.4 bps Morpho, 1.1 bps vault, 2.2 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 19.80% at util 0.658 (from 21.25% at 0.681 at 13Z, still decaying), 1efd13a2 4.99%, 919a9b6b 3.86%, c845da65 3.85%, 127353ba 3.66%, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.41%, Arcadia Senior 13.72%, 0x65dc90cd 0.68%, Arcadia Debt 14.63% (blocked); Grove, 0x026df18f no advertised rate; LP 0xa9188730 195%, 0x69bfaf19 127%, 0x52e65b17 66%.
+
+Forecasts: 1 recorded, the only free agent slot on a quoted lending venue with a rule input: f003415 Morpho 127353ba 1 d 3.66% (rule: live IRM advert). Grove and 0x026df18f: rule returns none. Every other slot is live.
+
+Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG = sim_bankroll_usdg 1000), so no new row and no idle row. a00103 (aa586d26) matures in ~18 h; its market holds ~290k USDG free, so exit is not in question.
+
+Chain: Morpho market `0xaba3ac50` drained to 38.66 USDG free liquidity at the 1 d horizon of baseline f003368 (near-full utilization).
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
