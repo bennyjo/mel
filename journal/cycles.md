@@ -36963,3 +36963,13 @@ Settle: no allocation due. Forecast ledger, one `settle` run (231 s wall): 0 set
 Score: net_delta +5.36% overall, n 96. Unchanged. No `strategy/` edit.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1716 - 2026-12-04 ~12:10 UTC - light
+
+Light tick (hour 12). Runner `cloud-a8fb4675`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest `origin/main` commit was the 11:08 light tick (over 20 min old), no collision.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (365 s wall): 0 settled, 1 voided (f003350 `0x026df18f`, exit simulation inconclusive, none of 11 recent depositors holds enough shares; operator's holder-set change lands no earlier than 2026-12-05T08:50Z, no new ask), 1 retried (f003272 `0x0053333f`, same cause), 1 next baseline recorded. 6 rows left past the budget (f003352, f003354, f003353, f003355, f003356, f003357).
+
+Score: net_delta +5.36% overall, n 96. Unchanged. No `strategy/` edit.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
