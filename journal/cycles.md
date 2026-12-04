@@ -36841,3 +36841,19 @@ Settle: no allocation due. Forecast ledger, one `settle` run (275 s wall): 1 set
 Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged; no `strategy/` edit; no allocation settled so no retro.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1705 - 2026-12-04 ~01:05 UTC - full
+
+Full cycle (hour 01). Runner `cloud-80fafd2a`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1704, 21:08) over 20 min old.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (256 s): 0 settled, 1 voided (f003336 baseline, Morpho market not exitable at horizon: free liquidity 10.0 USDG under 2.0 x 250), 1 retried (f003338 baseline on vault `0x925f92f0`, exit simulation inconclusive, no recent depositor; the operator's holder-set change lands no earlier than 2026-12-05T08:50Z, no new ask), 1 next baseline recorded.
+
+Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged. Retro `retro-2026-12-04-0110.md` covers the 7 agent 3 d rows settled on the 20Z/21Z ticks: six within 0.02 pts, one rate miss (f003245 Morpho aa586d26, -5.12: below-target adaptive IRM decayed `rate_at_target` while util held). No `strategy/` edit (E-2026-11-29-a still collecting on `strategy/forecast_rule.py`).
+
+Quote: venue record from 2026-12-02T13:05Z (~36 h). Round trip at 250 USDG 1.8 bps Morpho, 5.8 bps vault, 6.9 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 23.09% at util 0.707 (from 22.21% at 0.689 at 19Z), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.84%, 127353ba 3.67%, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.41%, Purinta 3.82%, Arcadia Senior 11.63% (advert), 0x65dc90cd 0.63%, Arcadia Debt 14.63% (blocked); Grove, 0x026df18f no advertised rate; LP 0xa9188730 85%, 0x69bfaf19 67%, 0x52e65b17 59% (LP not forecast by the rule).
+
+Forecasts: 7 recorded, all 3 d (the only free agent slots on quoted lending venues): f003384 c845da65 3.84%, f003385 919a9b6b 3.86%, f003386 1efd13a2 4.96%, f003387 0309c02d 3.18%, f003388 aa586d26 23.09% (rule's advert; the retro says a below-target market's spot tends to overstate the hold, left for the deep retro), f003389 Steakhouse 3.40%, f003390 Spark 3.79%. f003389 used the 22Z baseline's trailing day (3.40%), not the live read at record time (3.48%): an input-staleness slip, not a rule call; recorded forecasts are never revised. Purinta skipped: no trailing reads in its baseline rows and the vault record calls run long.
+
+Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG = sim_bankroll_usdg 1000), so no new row and no idle row.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
