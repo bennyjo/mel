@@ -37203,3 +37203,13 @@ Allocation: opened `a00104`, Morpho `aa586d26`, 250 USDG, 1 d, gross 60% (net fo
 Chain: Purinta `0x37788ff0`, which the operator's 2026-11-30 live run found paying 500 USDG, reverted the simulated withdraw today with an arithmetic-underflow panic (0x11) from a covering holder. `aa586d26` supply ~587k, borrow ~563k.
 
 Open: `a00098`, `a00101`, `a00102`, `a00104`.
+
+## Cycle 1736 - 2026-12-05 ~14:02 UTC - light
+
+Light tick (hour 14). Runner `cloud-cc815fe8`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1735, 13:37) over 20 min old, no collision. No operator commit since; the wider exit-simulation holder set has not merged.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (283 s): 2 Morpho `0x9d53d5e3` baseline rows settled and 2 next baselines recorded; f003398 (`0xe24cabdf`) and f003400 (`0x0053333f`) retried, exit simulation inconclusive (no recent depositor). 4 rows left past the budget (f003401 f003402 f003403 f003405). A second `settle` started by mistake was stopped before it wrote anything beyond the first run's rows; validate passes.
+
+Score: net_delta +5.51% overall, n 97 (a00103 now counted). No `strategy/` edit. Retro paragraph on agent row f003307 still owed to the next full cycle.
+
+Open: `a00098`, `a00101`, `a00102`, `a00104`.
