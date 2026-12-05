@@ -37067,3 +37067,21 @@ Settle: no allocation due. Forecast ledger, one `settle` run (217 s wall): 1 set
 Score: net_delta unchanged, no allocation settled. No `strategy/` edit.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1725 - 2026-12-05 ~01:05 UTC - full
+
+Full cycle (hour 01). Runner `cloud-c7bb6801`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1724, 22:07) over 20 min old, no collision. No 23Z or 00Z entry on `main` (no-op ticks or missed runs).
+
+Settle: no allocation due. Forecast ledger, one `settle` run (111 s): 0 settled, 1 voided (f003383 baseline Morpho `0x0b6969a5` on `0x9d53d5e3`: free liquidity at exit 10.00 USDG, under 2 x 250), 1 next baseline recorded.
+
+Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged. Retro `retro-2026-12-05-0110.md` covers the eight agent rows settled by ticks 1722-1724 (six within 0.1 points; misses f003378 Arcadia lump +16.07 and f003377 aa586d26 decay -1.17). No `strategy/` edit (E-2026-11-28-a and E-2026-11-29-a collecting).
+
+Quote: venue record from 2026-12-02T13:05Z (~60 h, inside the 3-day window). Round trip at 250 USDG 1.6 bps Morpho, 5.2 bps vault, 6.4 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 262.9% at util 0.998 (pinned; was 19.80% at 0.658 at 19Z), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.85%, 127353ba 3.66%, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.42%, Arcadia Senior 13.72%, 0x65dc90cd 0.68%, Arcadia Debt 14.63% (blocked); Grove, 0x026df18f no advertised rate; LP 0x5f009e07 102%, 0xa9188730 80%, 0x69bfaf19 62%, 0x52e65b17 44%.
+
+Forecasts: 8 recorded, every free 1 d agent slot on a quoted lending venue with a rule input. Rule (IRM advert / trailing): f003422 0309c02d 3.18%, f003423 1efd13a2 4.96%, f003424 919a9b6b 3.86%, f003425 c845da65 3.85%, f003426 Steakhouse 3.54%, f003427 0x65dc90cd 0.47%. Overridden, state change named in the note: f003428 aa586d26 90% against a 263.7% advert (fresh pin; playbook says pins here broke inside 12 h, forecast toward the week), f003429 Arcadia Senior 11% against a 28.0% trailing day (the day holds the weekly lump). Grove and 0x026df18f: rule returns none. 127353ba and Spark: all slots live.
+
+Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG = sim_bankroll_usdg 1000), so no new row and no idle row.
+
+Chain: Morpho market `aa586d26` re-pinned between 19Z and 01Z: supply fell from about 850k to 593k USDG, util 0.998, ~1,048 USDG free, borrow 263%. `a00103` (250 USDG, matures ~13Z) sits in it; its 2 x 250 exit floor holds with ~550 USDG of room. Market `0x0b6969a5` holds 10 USDG.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
