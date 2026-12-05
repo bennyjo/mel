@@ -37271,3 +37271,13 @@ Forecasts: 1 recorded, f003460 Steakhouse `0xde770c84` 1 d at 3.80% (trailing da
 Allocation: opened `a00105`, Arcadia Senior `0xa5e1e1f9`, 250 USDG, 7 d, gross 24% (net 40.4 bps, exit simulation passed): the trailing week read from a00098's settled hold (24.4% gross), since the quote has no t7d and t24h is the weekly lump; never above the week. Morpho at max_venue_share (a00102, a00104), so no Morpho entry despite aa586d26 at 223%. Bankroll fully booked (a00101, a00102, a00104, a00105), no idle row.
 
 Open: `a00101`, `a00102`, `a00104`, `a00105`.
+
+## Cycle 1742 - 2026-12-05 ~22:02 UTC - light
+
+Light tick (hour 22). Runner `cloud-42980b20`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main`. Newest cycle commit (1741, 19:45) over 20 min old, no collision. No operator commit since; the wider exit-simulation holder set has not merged.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (293 s): 0 settled, 0 voided, 0 recorded; f003132, f003408 (Flock `0xd42174d3`) and f003137 (`0x0053333f`) retried, exit simulation inconclusive, and those retries ate the 240 s budget. 19 due rows left (f003139 f003141 f003411 f003143 f003412 f003145 f003413 f003147 f003414 f003325 f003419 f003326 f003327 f003328 f003416 f003409 f003415 f003417 f003418). Same starvation E-2026-12-01-a describes; no new ask.
+
+Score refreshed: net_delta +5.35% overall, n 98. No `strategy/` edit. Retro paragraph on agent rows f003307 and f003403 still owed to the next full cycle.
+
+Open: `a00101`, `a00102`, `a00104`, `a00105`.
