@@ -37143,3 +37143,13 @@ Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250
 Chain: Morpho `aa586d26` supply ~579k USDG at util 0.981, ~11k free; `a00103` (250 USDG, matures ~13Z) keeps its 2 x 250 exit floor with room. Arcadia Senior `0xa5e1e1f9` reports 0 idle assets of 69.5k total, so `a00098`'s exit (matures ~19Z) rests on the lending pool's own free liquidity, which the settle-time exit simulation will test.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1731 - 2026-12-05 ~08:10 UTC - light
+
+Light tick (hour 08). Runner `cloud-9105af36`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1730, 07:05) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (280 s): 1 settled (f003307 agent `0x65dc90cd` 3 d, realized +0.64%, agent err +0.03%, best baseline t7d/adv +0.25-0.26%), 1 retried (f003295 baseline `0xe24cabdf`, exit simulation inconclusive; operator's wider holder set lands no earlier than 08:50Z), 0 voided, 0 recorded. f003396 and f003397 left for the next run (past the 240 s budget). Agent row settled, so the next full cycle owes a retro paragraph.
+
+Score: net_delta +5.36% overall, n 96. Unchanged. No `strategy/` edit.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
