@@ -37253,3 +37253,21 @@ Settle: no allocation due. Forecast ledger, one `settle` run (290 s): f003402 (b
 Score refreshed: net_delta +5.51% overall, n 97, unchanged. No `strategy/` edit. Retro paragraph on agent rows f003307 and f003403 still owed to the next full cycle.
 
 Open: `a00098`, `a00101`, `a00102`, `a00104`.
+
+## Cycle 1741 - 2026-12-05 ~19:02-19:50 UTC - full
+
+Full cycle (hour 19). Runner `cloud-6202efed`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1740, 18:08) over 20 min old, no collision. No operator commit since; the wider exit-simulation holder set has not merged.
+
+Settle: `a00098` (Arcadia Senior `0xa5e1e1f9`, 250 USDG, 7 d) settled at 19:40Z: realized 26.85% net (1.143037 USDG) on a 36.62% net forecast, a rate miss (entry trailing week caught a bigger weekly lump). Forecast ledger, six `settle` runs: f003136 (agent, `0x65dc90cd` 7 d) settled +0.58% vs 0.15% forecast; f003410 (baseline, same vault 1 d) +0.43%; f003401 (`0x026df18f`) voided, exit simulation inconclusive; f003323 (baseline, Morpho `7c820d6a`) voided, not exitable (369.7 USDG free at exit); 2 next baselines recorded. f003132 and f003408 (Flock `0xd42174d3`) retried inconclusive every run, and those two retries alone eat the 240 s budget (~280 s per run), so 8 due rows were left each time (f003137 f003325 f003409 f003411-f003415). That is the starvation E-2026-12-01-a already describes; no new ask.
+
+Retro: `journal/retro-2026-12-05-1945.md` (a00098 rate; f003403, f003136).
+
+Score (before a00098): net_delta +5.51% overall, n 97; agent vs best baseline -2.68% [-4.84%, -0.52%]. Experiments: `E-2026-11-28-a` grade prints INCONCLUSIVE (7.57/day vs keep_if > 8.5); verdict and revert left to the deep retro per step 4. `E-2026-11-29-a` collecting. No `strategy/` edit.
+
+Quote: round trip at 250 USDG 1.5 bps Morpho, 4.7 bps vault, 5.9 bps LP (gas 0.02 gwei), under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 0x8803c117; Arcus 3x 0xadcceee8 over 1000%). Board: Morpho aa586d26 222.8% at util 0.978 (157.9% at 0.961 at 13Z), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.84%, 127353ba 3.66%, 0309c02d 3.18%; Arcadia Senior 16.98%, Steakhouse 3.73%, Spark 3.44%, 0x65dc90cd 0.68%; 0xbeeff039, 0x026df18f, Flock no advertised rate; LP 0x69bfaf19 70%, 0xa9188730 37%, 0x52e65b17 14.7%, 0x9b050cb1 0%.
+
+Forecasts: 1 recorded, f003460 Steakhouse `0xde770c84` 1 d at 3.80% (trailing day from the 18Z baseline; live quote printed 3.77%, a 0.03-point input slip). Every other filtered venue with a rule input has all three agent slots live.
+
+Allocation: opened `a00105`, Arcadia Senior `0xa5e1e1f9`, 250 USDG, 7 d, gross 24% (net 40.4 bps, exit simulation passed): the trailing week read from a00098's settled hold (24.4% gross), since the quote has no t7d and t24h is the weekly lump; never above the week. Morpho at max_venue_share (a00102, a00104), so no Morpho entry despite aa586d26 at 223%. Bankroll fully booked (a00101, a00102, a00104, a00105), no idle row.
+
+Open: `a00101`, `a00102`, `a00104`, `a00105`.
