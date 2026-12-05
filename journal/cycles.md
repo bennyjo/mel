@@ -37183,3 +37183,23 @@ Settle: no allocation due. Forecast ledger, one `settle` run (269 s): f003118 vo
 Score: net_delta +5.36% overall, n 96. Unchanged. No `strategy/` edit.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1735 - 2026-12-05 ~13:05-13:40 UTC - full
+
+Full cycle (hour 13). Runner `cloud-a33a6db2`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1734, 12:08) over 20 min old, no collision. No operator commit since; the wider exit-simulation holder set has not merged.
+
+Settle: `a00103` (Morpho `aa586d26`, 250 USDG, 3 d) settled at 13:35Z after maturing mid-cycle: realized 41.06% net (0.708282 USDG) on a 20.81% net forecast; the market pinned about 01Z. Forecast ledger, four `settle` runs: settled f003311, f003312 (baselines `0x69bfaf19`, `0x9b050cb1` 3 d, -100%, could not pay at the horizon), f003313, f003121, f003314 (Morpho baselines, adv err ~0), f003399 (Steakhouse 1 d +3.66%) and others; voided f003396 (`0x925f92f0`, exit simulation inconclusive) and f003397 (Purinta `0x37788ff0`, not exitable: simulated 500 USDG withdraw reverted with panic 0x11 from holder `0xa3b40f5f`); retried f003398 (`0xe24cabdf`) and f003400 (`0x0053333f`), inconclusive. 4 left past the budget (f003401 f003402 f003403 f003405). Next baselines recorded from the exit quotes.
+
+Retro: `journal/retro-2026-12-05-1330.md` (a00103, rate miss from an unseen pin; f003307 agent row on `0x65dc90cd`, err +0.03).
+
+Score: net_delta +5.36% overall, n 96 before a00103 (score not re-run after its settle). No `strategy/` edit (E-2026-11-28-a playbook and E-2026-11-29-a forecast_rule.py collecting).
+
+Quote: venue record was 3 days old (2026-12-02T13:05Z), so `venues.py refresh` first (329 rows, 180 s). Round trip at 250 USDG 1.7 bps Morpho, 5.5 bps vault, 6.8 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 0x8803c117; Arcus BTC 3x Short 0xadcceee8 over 1000%). Board: Morpho aa586d26 157.9% at util 0.961 (was 210% at 0.981 at 07Z), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.85%, 127353ba 3.66%, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.43%, Arcadia Senior 16.98%, 0x65dc90cd 0.68%, Arcadia Debt 14.63% (blocked); Grove, 0x026df18f, Flock no advertised rate; LP 0xa9188730 491% (over max_plausible_apy), 0x69bfaf19 133%, 0x52e65b17 82%, 0x9b050cb1 0%.
+
+Forecasts: 1 recorded, f003445 `0x65dc90cd` 3 d at 0.47% (trailing week from the 12-04 baseline; the live quote printed a trailing day of 0.44%, which is the rule's number, a 0.03-point input slip, can't be revised). Every other filtered lending venue with a rule input already has all three agent slots live.
+
+Allocation: opened `a00104`, Morpho `aa586d26`, 250 USDG, 1 d, gross 60% (net forecast 12.59 bps): util 0.959 above target, advert 154%, ~24k free (95x size). Playbook pinned-market line: toward the week while near the pin, one-day hold, not at spot (pins have broken inside 12 h, a00035). Morpho contract now holds 500 USDG (a00102 + a00104), at max_venue_share. Bankroll fully booked (a00098, a00101, a00102, a00104), no idle row.
+
+Chain: Purinta `0x37788ff0`, which the operator's 2026-11-30 live run found paying 500 USDG, reverted the simulated withdraw today with an arithmetic-underflow panic (0x11) from a covering holder. `aa586d26` supply ~587k, borrow ~563k.
+
+Open: `a00098`, `a00101`, `a00102`, `a00104`.
