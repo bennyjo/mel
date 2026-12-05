@@ -34,6 +34,9 @@ supports it. See operator note 2026-11-25.
   haircut now over-corrects, so a fixed factor is not the rule; try spot
   scaled by the rate_at_target trend. Still waits on `E-2026-11-29-a`.
   (DEEP-2026-12-04)
+  More: `f003377` (1 d) 22.21% spot vs +21.04%, -1.17 pts (haircut overshot
+  +1.05, t7d -0.63). Nine rows, all spot-high; the haircut overshoots at 1 d
+  for the second row running. (DEEP-2026-12-05)
 - Arcadia Senior 0xa5e1e1f9 lumpy-vault 1 d fallback. Row `f002898` (1 d).
   Miss: forecast 42.49%, realized 21.15%, -21.34 pts. Mechanism: with no
   trailing-24h read the rule falls back to t7d, which carries the vault's
@@ -56,6 +59,13 @@ supports it. See operator note 2026-11-25.
   `f003320` (1 d) 14.33% vs +10.38%, -3.95 pts, no t24h read. Lump-outside
   rows are now 5 of 6 Arcadia misses, all with the t7d anchor high.
   (DEEP-2026-12-04)
+  More: `f003378` (1 d) 10.38% vs +26.45%, +16.07 pts (lump inside; t7d
+  30.18% missed by -3.73). The rule now misses on whichever side the lump
+  falls, so no point forecast fixes 1 d here. Next candidate is not a
+  forecast_rule.py change: stop recording agent 1 d rows on this vault
+  (playbook, "How a cycle chooses"), graded on
+  agent_vs_best_mae:erc4626_usdg_vault, once `E-2026-11-28-a` closes.
+  (DEEP-2026-12-05)
 - Arcadia Senior 0xa5e1e1f9 7 d horizon uses t24h. Rows `a00094` (7.59% vs
   38.26% net realized), `a00090` (12.7% vs 49.1%), `a00082` (11.5% vs 24.9%).
   Mechanism: a 7 d window always holds one weekly share-price lump, so the
