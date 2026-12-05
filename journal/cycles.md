@@ -37125,3 +37125,21 @@ Settle: no allocation due. Forecast ledger, one `settle` run (7 s): 2 settled (f
 Score: net_delta +5.36% overall, n 96. Unchanged. No `strategy/` edit.
 
 Open: `a00098`, `a00101`, `a00102`, `a00103`.
+
+## Cycle 1730 - 2026-12-05 ~07:05 UTC - full
+
+Full cycle (hour 07). Runner `cloud-8b1b7645`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1729, 06:03) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (283 s): 0 settled, 0 voided, 2 retried (f003295 baseline `0xe24cabdf` 3 d and f003396 baseline `0x925f92f0` 1 d: exit simulation inconclusive, no recent depositor to simulate with; the operator's wider holder set lands no earlier than 08:50Z). No agent row and no allocation settled since `retro-2026-12-05-0110.md`, so no retro.
+
+Score: net_delta +5.36% overall, n 96; deployed +10.49%. Unchanged. No `strategy/` edit (E-2026-11-28-a and E-2026-11-29-a collecting).
+
+Quote: venue record from 2026-12-02T13:05Z (~66 h, inside the 3-day window). Round trip at 250 USDG 1.6 bps Morpho, 5.0 bps vault, 6.1 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 1 skipped (uniswap_v2 0x8803c117). Board: Morpho aa586d26 210.3% at util 0.981 (was 262.9% at 0.998 at 01Z), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.85%, 127353ba 3.66%, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.42%, Arcadia Senior 16.98%, 0x65dc90cd 0.68%, Arcadia Debt 14.63% (blocked); Grove, 0x026df18f no advertised rate; LP 0xa9188730 43%, 0x69bfaf19 37%, 0x52e65b17 12%, 0x8803c117 10% (v2), 0x5f009e07 0% (was 102% at 01Z).
+
+Forecasts: 0 recorded. Every quoted lending venue with a rule input has all three agent slots live (1 d slots from cycle 1725 run to ~01Z tomorrow); Grove and 0x026df18f still have no advert and no trailing rate, so the rule returns none; Arcadia Debt is blocked (playbook: no agent rows on a blocked venue).
+
+Allocation: none. Bankroll fully booked (a00098, a00101, a00102, a00103, 4 x 250 USDG = sim_bankroll_usdg 1000), so no new row and no idle row.
+
+Chain: Morpho `aa586d26` supply ~579k USDG at util 0.981, ~11k free; `a00103` (250 USDG, matures ~13Z) keeps its 2 x 250 exit floor with room. Arcadia Senior `0xa5e1e1f9` reports 0 idle assets of 69.5k total, so `a00098`'s exit (matures ~19Z) rests on the lending pool's own free liquidity, which the settle-time exit simulation will test.
+
+Open: `a00098`, `a00101`, `a00102`, `a00103`.
