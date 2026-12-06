@@ -1559,3 +1559,20 @@ Opened `E-2026-12-01-a` (blocked_by_core, `core/venues.py#exit_simulation`) for
 the 2026-11-28 ask and cycle 1658's settle-budget ask above. Since DEEP-2026-11-30,
 9 of 13 forecast voids were inconclusive exit simulations (1 agent, 8 baseline).
 Either fix unblocks it; `graded_rows_per_day` would then measure the effect.
+
+## 2026-12-06 (cycle 1759): vault forecast settles hang since the holder-set merge
+
+Since `operator: widen the vault exit-simulation holder set` (15:47Z),
+`core/forecast.py settle` has settled no vault row in four ticks (1756-1759).
+The batch run prints nothing and ignores `--budget-seconds 240` (killed at
+500-570 s in 1757 and 1758). In 1759, by `--id` with a timeout: Morpho
+f003450 and f003453 settled in 79 s and 72 s, and f003363 (`0x5f009e07`) in
+5 s; vault rows f003458 (`0xde770c84`), f003365 (`0x65dc90cd`), f003358
+(`0xd42174d3`), f003449 (`0xbeeff033`) and f003452 (`0xe24cabdf`) were each
+killed at 100-130 s with no output. The deep `0xbeeff033` and `0xde770c84`
+paid before the merge, so the new `Transfer`-log scan looks unbounded in
+time, not just slow. 10 vault rows are now due and the list grows by about
+one an hour. Ask: bound the holder scan by wall time (or check the budget
+inside a venue), so a slow scan comes back inconclusive instead of
+stalling the run. Allocation settles are not affected yet; `a00101`
+(`0xde770c84`) matures in about 18 h and will need the same exit simulation.

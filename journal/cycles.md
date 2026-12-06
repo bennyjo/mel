@@ -37451,3 +37451,19 @@ Light tick (hour 18). Runner `cloud-a0a37e41`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger: 10 of 110 open rows due (f003358, f003360, f003361, f003444, f003448, f003449, f003450, f003452, f003453, f003457). `core/forecast.py settle --budget-seconds 240` printed nothing and was killed at 500 s by `timeout`; working tree clean, so nothing settled, voided or recorded. Third tick running (1756, 1757, 1758), all after the 15:47Z wider holder-set merge; the budget flag does not bound it, so one venue's exit simulation is likely blocking. The due list is growing. Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit.
 
 Open: `a00101`, `a00102`, `a00105`. 250 USDG free and unbooked; the 19Z full cycle can deploy it.
+
+## Cycle 1759 - 2026-12-06 ~19:03 UTC - full
+
+Full cycle (hour 19). Runner `cloud-e6beb747`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1758, 18:11) 51 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 13 due. Settled by `--id` with a timeout instead of the batch run that hung in 1756-1758: f003450 (Morpho aa586d26 1 d baseline, realized +170.74%), f003453 (aa586d26 1 d, +3.84%), f003363 (`0x5f009e07` 3 d, -99.60%), each recording its next baseline (3). 0 voided. Vault rows f003458, f003365, f003358, f003449, f003452 each killed at 100-130 s with no output; 10 vault rows stay due. Proposal written: the post-merge holder scan seems unbounded in time. Score: net_delta +6.68% overall, n 99 (unchanged; nothing settled in the allocation ledger).
+
+Retro: `journal/retro-2026-12-06-1930.md` for `a00104` (rate miss, forecast trimmed below the advert on a pinned market) and 17 agent forecast rows. No `strategy/` edit; both experiment levers are held open.
+
+Quote: round trip at 250 USDG 1.6 bps Morpho, 5.2 bps vault, 6.3 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 2 baselines recorded, 52 live, 2 skipped (uniswap_v2 0x8803c117; Arcus 3x 0xadcceee8 over 1000%). Board: Morpho aa586d26 57.45% at util 0.909 (down from 154% at the a00104 entry), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da 3.85%, 127353 3.66%; Arcadia Global Dollar `0xf37c0c59` 21.4%, Arcadia Senior 17.0%, Spark 3.73%, Steakhouse 3.48%.
+
+Forecasts: 2 recorded, f003526 Morpho 127353 3 d at 3.66% and f003527 Morpho 1efd13a2 7 d at 4.96% (rule: live IRM advert). Every other quoted lending slot already holds a live agent row; Arcadia Senior 1 d and 7 d skipped for the cycle-1751 reason.
+
+Allocated: `a00106`, Morpho aa586d26, 250 USDG, 1 d, gross 57.45% (the rule's advert), forecast net 55.60% / 12.1 bps / 0.303 USDG; break-even 1 d 6.1%. Bankroll now fully deployed (a00101, a00102, a00105, a00106; Morpho contract at 500 = the 0.5 venue cap), so no idle row. Skipped Arcadia Global Dollar 21.4%: only one 250 slot free and the Morpho market's rate is higher with a 1.6 bps round trip against 5.2.
+
+Open: `a00101` (matures ~18 h; a vault, so its settle will meet the same exit-simulation hang), `a00102`, `a00105`, `a00106`.
