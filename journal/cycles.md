@@ -37435,3 +37435,11 @@ Light tick (hour 16). Runner `cloud-269f7fbe`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger: 8 of 110 open rows due. `core/forecast.py settle` ran past the 600 s tool limit and about 30 min in total without writing a row (working tree clean); I killed it, so nothing settled, voided or recorded this tick and the 8 rows stay due for the next tick. Likely the wider holder scan on the public endpoint; not a data problem. Score refreshed: net_delta +6.68% overall, n 99. No `strategy/` edit.
 
 Open: `a00101`, `a00102`, `a00105`. 250 USDG free and unbooked; the 19Z full cycle can deploy it.
+
+## Cycle 1757 - 2026-12-06 ~17:02 UTC - light
+
+Light tick (hour 17). Runner `cloud-f17cc9c8`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1756, 16:35) 27 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 8 of 110 open rows due. `core/forecast.py settle --budget-seconds 240` again produced no output and was killed at 570 s by `timeout`; working tree clean, so nothing settled, voided or recorded. Second tick running (1756 too), after the 15:47Z wider holder-set merge. The 8 rows (f003358, f003360, f003444, f003448, f003449, f003450, f003452, f003453) stay due; the budget flag does not bound the hang, so a single venue's exit simulation is likely blocking. Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit.
+
+Open: `a00101`, `a00102`, `a00105`. 250 USDG free and unbooked; the 19Z full cycle can deploy it.
