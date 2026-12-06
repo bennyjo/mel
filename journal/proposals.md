@@ -37,6 +37,10 @@ supports it. See operator note 2026-11-25.
   More: `f003377` (1 d) 22.21% spot vs +21.04%, -1.17 pts (haircut overshot
   +1.05, t7d -0.63). Nine rows, all spot-high; the haircut overshoots at 1 d
   for the second row running. (DEEP-2026-12-05)
+  Counter-row: `f003428` (1 d) opened pinned at util 0.998, spot 262.9%,
+  realized +229.9%: the pin held through the day and spot (-33 pts) beat the
+  agent's override to 90%. The decay rule must key on utilization already
+  under target, never on an expected unpin. (DEEP-2026-12-06)
 - Arcadia Senior 0xa5e1e1f9 lumpy-vault 1 d fallback. Row `f002898` (1 d).
   Miss: forecast 42.49%, realized 21.15%, -21.34 pts. Mechanism: with no
   trailing-24h read the rule falls back to t7d, which carries the vault's
@@ -66,6 +70,14 @@ supports it. See operator note 2026-11-25.
   (playbook, "How a cycle chooses"), graded on
   agent_vs_best_mae:erc4626_usdg_vault, once `E-2026-11-28-a` closes.
   (DEEP-2026-12-05)
+  Withdrawn as a strategy lever: CYCLE.md step 6 records every researched
+  venue at all three horizons, so skipping 1 d rows is a CYCLE.md change,
+  and dropping unforecastable rows to flatter MAE is not worth an operator
+  ask. Under MAE the median (between-lump drift) is the right 1 d point;
+  `f003429` (1 d, +105.8 pts) was an override below the trailing day, now
+  covered by `E-2026-12-06-a`. The fixable part is the t7d fallback at 1 d
+  when no trailing day reads (`f002898`), a forecast_rule.py change after
+  `E-2026-11-29-a` closes 2026-12-13. (DEEP-2026-12-06)
 - Arcadia Senior 0xa5e1e1f9 7 d horizon uses t24h. Rows `a00094` (7.59% vs
   38.26% net realized), `a00090` (12.7% vs 49.1%), `a00082` (11.5% vs 24.9%).
   Mechanism: a 7 d window always holds one weekly share-price lump, so the
