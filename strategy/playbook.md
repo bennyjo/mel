@@ -58,6 +58,18 @@ return beats a forecast that is wrong about a large one.
    settled 2026-09-22) sat idle for seven days by choice, and the board
    changed under it more than once while it could not answer.
 
+7. **Override the rule only on a state change you can point to.** A forecast
+   row is the number `strategy/forecast_rule.py` gives unless the note names
+   an on-chain change the rule cannot see (a utilization move already in
+   blocks, a cap change, a withdraw queue). Expecting a 100% utilization pin
+   to break or a vault's weekly share-price lump to revert is a guess about
+   the future, not a state change, and does not qualify. 30 d: the 18 agent
+   rows more than 1 pt from every baseline averaged 0.44 abs error against
+   0.06 for the rest. `f003428` (Morpho aa586d26 pinned at util 0.998) cut
+   the 262.9% advert to 90%, realized 229.9%, +139.9 pts where the rule
+   missed by about -33; `f003429` (Arcadia 0xa5e1e1f9) overrode the trailing
+   day down, realized 116.8%, +105.8 pts.
+
 ## What the evidence says today
 
 - **The deep end of the board is unallocatable.** The 313M USDG Morpho market
