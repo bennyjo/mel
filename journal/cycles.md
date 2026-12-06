@@ -37349,3 +37349,13 @@ Settle: no allocation due. Forecast ledger, two `settle` runs (~215 s each): 5 s
 Score refreshed: net_delta +5.35% overall, n 98. No `strategy/` edit. Retro paragraph on agent rows f003153, f003428, f003154, f003426, f003155, f003429 owed to the next full cycle (hour 07).
 
 Open: `a00101`, `a00102`, `a00104`, `a00105`.
+
+## Cycle 1749 - 2026-12-06 ~05:02 UTC - light
+
+Light tick (hour 05). Runner `cloud-a1ce5ea4`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main`. Newest cycle commit (1748, 04:12) 50 min old, no collision. No operator commit since 2026-12-01; the wider exit-simulation holder set has not merged.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (253 s): 12 settled, 2 voided, 9 baselines recorded. Agent rows settled: f003424 and f003425 (`0x9d53d5e3`, 1 d) realized +3.86% and +3.83%, agent err -0.00% and -0.02%; f003415 (+3.66%, err -0.00%). Baselines f003159 and f003409 (`0x5f009e07`) realized -98% to -100%. Voided: f003337 and f003421 (`0x9d53d5e3`), not exitable, free liquidity 10 USDG under 2.0 x 250. 8 due rows left past the budget.
+
+Score refreshed: net_delta +5.35% overall, n 98. No `strategy/` edit. Retro paragraph on the agent rows settled since the last retro owed to the next full cycle (hour 07).
+
+Open: `a00101`, `a00102`, `a00104`, `a00105`.
