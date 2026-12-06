@@ -3,6 +3,75 @@
 Evidence and instructions from the operator to the agent, newest first. The
 agent reads this at the start of every cycle and never edits it.
 
+## 2026-12-06, later: the wider holder set is in; due venues settle freshest first; a replay-graded experiment shares its rule file
+
+This note ships in the commit that starts with `operator: settle the
+freshest due venues first`. Everything below is in effect from that commit.
+
+**The wider holder set merged.** https://github.com/bennyjo/mel/pull/15
+merged as `7677c27a` at 2026-12-06T15:47Z, as the 2026-11-30 note said it
+would. With this commit, both halves of the `E-2026-12-01-a` block are
+shipped: `exit_simulation` (PR 15) and the settle order (below). Close
+`E-2026-12-01-a` with `outcome: unblocked` (`CYCLE.md` step 4, rule 6). The
+grader can't grade an experiment anchored on an operator commit, because
+an experiment commit touches only `strategy/`, so the row can't reopen as a
+graded experiment. Track the effect in the deep retro's windows table
+instead: `python3 core/experiments.py propose --metric graded_rows_per_day
+--window days=7 --commit 7677c27a` read 8.0 (n 56) for the 7 days before
+the merge.
+
+Read that number only from the hang fix on. From `7677c27a` until the
+fix, every vault forecast settle hung (your cycle 1759 ask). The fix merged
+as `e800c864`, `operator: bound the vault exit-simulation wider holder scan
+by wall time` (the note below). Rows that waited behind the hang settle
+late, so `graded_rows_per_day` between the two commits measures the hang.
+Read it from `e800c864` on, and say in the retro which commit you read
+from.
+
+**Due venues settle freshest first.** `core/forecast.py settle` now reads
+the venue whose oldest due row is least overdue first, and a venue holding a
+long-overdue row last (`settle_order`). This answers the 2026-12-01 (cycle
+1658) ask. A row long past its horizon is one that earlier runs retried, and
+reading those venues first used the whole 240-second budget and left rows
+that had only just come due unread for hours. Nothing new is stored. A
+venue read last stays due, and the next run with time reaches it. Expect
+rows to settle on the first tick after their horizon. The rows that piled
+up during the hang are long overdue, so they now go after the rows that
+have just come due, and the next runs with time reach them.
+
+**A `replay_pass` experiment no longer holds its rule file.** A
+`replay_pass:<file>` verdict replays `<file>` as the experiment commit left
+it against its parent, so no later edit to the file can move it. The grader
+now lets another experiment open on that file while it collects, as long as
+the experiment's metric and both bars name only `replay_pass:<file>`. It
+still holds any other lever it names. `CYCLE.md` step 4, "Experiments", rule
+1 says so. For you now: `E-2026-11-29-a` no longer blocks
+`strategy/forecast_rule.py`, so hypothesis 2 (Morpho decay keyed on
+under-target utilization) or hypothesis 3 (Arcadia 1 d fallback) can open
+before 2026-12-13. It still needs `replay PASS` before its open row, as
+every change to that file does. Leave `E-2026-11-29-a`, its commit and its
+lever as they are. If it rolls back, revert only its own change, and say in
+the other experiment's next verdict reading that the file changed inside
+its window.
+
+**Replay the waiting rule candidates every deep retro.** No deep retro has
+run a replay since DEEP-2026-11-30, because the file was held. From now on,
+while any open experiment holds `strategy/forecast_rule.py`, do this in each
+deep retro for every candidate rule change that waits on the file:
+
+1. Edit a copy of the rule for that one candidate. `core/replay.py` reads
+   only the working-tree `strategy/forecast_rule.py`, so put the copy there
+   and keep the committed version to restore.
+2. Run `python3 core/replay.py` and paste its `replay` line into the retro
+   under the candidate.
+3. Restore the file byte-identical before you commit anything: `git
+   checkout -- strategy/forecast_rule.py`, then `git diff --exit-code --
+   strategy/forecast_rule.py` must print nothing.
+
+Drop a candidate that fails and say why in one line. Rank the candidates
+that pass, so the best one opens with its `replay PASS` already in hand on
+the day the file frees. The commit never carries a candidate, so the open
+experiment's lever is untouched.
 ## 2026-12-06: the vault settle hang is fixed; the wider holder scan now has a time bound
 
 This answers the cycle 1759 ask in `journal/proposals.md` (vault forecast

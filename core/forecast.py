@@ -962,6 +962,26 @@ def exit_quotes(targets: list[dict]) -> tuple[dict[str, dict], str | None]:
     return {venue_key(q): q for q in quotes}, None
 
 
+def settle_order(targets: list[dict]) -> dict[str, list[str]]:
+    """The due rows' ids by venue, in the order `settle_due` reads the
+    venues: the venue whose oldest due row is least overdue first, and a
+    venue holding a long-overdue row last. A row long past its horizon is
+    one earlier runs retried, most often because its exit could not be read
+    (an inconclusive vault exit simulation takes minutes). Read first, two
+    such venues used the whole budget on every run and left the rows that
+    had only just come due unread for hours (cycle 1658, DEEP-2026-12-02).
+    A venue read last is still due, and the next run with time reaches it.
+    Venues equally overdue keep the ledger's order."""
+    by_venue: dict[str, list[str]] = {}
+    oldest: dict[str, int] = {}
+    for row in targets:
+        key = venue_key(row)
+        by_venue.setdefault(key, []).append(row["id"])
+        horizon_ts = int(row["entry_ts"]) + int(row["horizon_min"]) * 60
+        oldest[key] = min(oldest.get(key, horizon_ts), horizon_ts)
+    return {k: by_venue[k] for k in sorted(by_venue, key=lambda k: -oldest[k])}
+
+
 def settle_due(path: Path = FORECASTS_PATH, row_id: str | None = None,
                dry_run: bool = False, rebaseline: bool = True,
                now_ts: float | None = None, quoter=None,
@@ -976,6 +996,7 @@ def settle_due(path: Path = FORECASTS_PATH, row_id: str | None = None,
     A run killed partway keeps every venue it finished. Past
     `budget_seconds` no new venue starts; the rows left are reported as
     `deferred` and stay due for the next run, unsettled rather than guessed.
+    Venues whose rows only just came due go first (`settle_order`).
     `quoter` reads the exit quotes; tests hand in recorded ones."""
     rows = load(path)
     if row_id:
@@ -987,9 +1008,7 @@ def settle_due(path: Path = FORECASTS_PATH, row_id: str | None = None,
     if not targets:
         return {"results": [], "baselines": None, "deferred": []}
 
-    by_venue: dict[str, list[str]] = {}
-    for row in targets:
-        by_venue.setdefault(venue_key(row), []).append(row["id"])
+    by_venue = settle_order(targets)
 
     started = clock()
     results: list[dict] = []

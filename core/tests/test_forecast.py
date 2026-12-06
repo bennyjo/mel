@@ -505,6 +505,40 @@ class TestSettleBudget(Case):
         self.assertEqual(again["deferred"], [])
         self.assertEqual(self.open_due(), [])
 
+    def test_a_venue_with_a_long_overdue_row_is_read_after_the_fresh_ones(self):
+        """Cycle 1658: the two venues retried on every run were read first,
+        used the whole budget, and left the rows that had just come due
+        unread. The long-overdue venue now goes last."""
+        rows = self.rows()
+        for r in rows:
+            if r["kind"] == "morpho_market":      # first in the ledger, 5 h overdue
+                r["entry_ts"] = int(r["entry_ts"]) - 5 * 3600
+        forecast.save(rows, self.path)
+        read = []
+
+        def recording(targets):
+            read.append(forecast.venue_key(targets[0]))
+            return self.exits(targets)
+
+        ticks = iter([0, 300])
+        out = forecast.settle_due(self.path, now_ts=self.now, quoter=recording,
+                                  rebaseline=False, budget_seconds=240,
+                                  clock=lambda: next(ticks))
+        self.assertEqual(read, [forecast.venue_key(V3_QUOTE)])
+        deferred = {r["id"]: r for r in self.rows() if r["id"] in out["deferred"]}
+        self.assertEqual({r["kind"] for r in deferred.values()}, {"morpho_market"})
+
+        again = forecast.settle_due(self.path, now_ts=self.now, quoter=recording,
+                                    rebaseline=False, budget_seconds=240)
+        self.assertEqual(again["deferred"], [])
+        self.assertEqual(read[1:], [forecast.venue_key(MORPHO_QUOTE)])
+
+    def test_equally_overdue_venues_keep_the_ledger_order(self):
+        due = forecast.due(self.rows(), self.now)
+        order = list(forecast.settle_order(due))
+        self.assertEqual(order, list(dict.fromkeys(forecast.venue_key(r) for r in due)))
+        self.assertEqual(len(order), 2)
+
     def test_a_run_killed_partway_keeps_the_venues_it_finished(self):
         calls = []
 
