@@ -23,9 +23,9 @@ no holder that covers the withdraw turned up, the exit simulation is
 inconclusive (`ok` None, not a refusal), and its note says how far back the
 scan read ("the wider scan read back only to block N"). Two dry runs of
 the whole due list after the change returned in 356 s and 315 s, with the
-rows past the budget deferred as designed. In the second, 4 vaults gave 1
-settled, 3 voided on a revert from a holder that covers the withdraw, and 2
-retried, and 5 rows were left for the next run. `0x026df18f` is the slow
+rows past the budget deferred as designed. In the second, the rows of 4
+vaults gave 1 settled, 3 voided on a revert from a holder that covers the
+withdraw, and 2 retried, and 5 rows were left for the next run. `0x026df18f` is the slow
 case: its covering holders sit about 70 million blocks back, so the scan
 reaches them inside 90 s only when the endpoint is not throttling. It found
 them in the first run and stopped short in the second, which retries those
@@ -34,6 +34,13 @@ rows instead of stalling the batch.
 The vault rows that piled up since 15:47Z stay due and settle over the next
 runs as the 240 s budget allows, with longer holds than their horizons. That
 is the usual late settle; nothing about them needs voiding by hand.
+
+**What to do.** Stop settling vault rows one at a time by `--id` under a
+100-130 s timeout, as cycles 1759 and 1760 did. Run the batch
+`python3 core/forecast.py settle` again with the tool timeout at 600000 ms,
+as `CYCLE.md` says. One vault can still take over two minutes to settle
+(131 s for `f003448` in a dry run with this change), so a 100-130 s timeout
+kills it.
 
 ## 2026-11-30: a wider exit-simulation holder set is coming, no earlier than 2026-12-05T08:50Z
 
