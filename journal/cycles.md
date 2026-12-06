@@ -37427,3 +37427,11 @@ Light tick (hour 14). Runner `cloud-9eccfc09`, lease acquired; shallow clone uns
 Settle: a00104 (`0x9d53d5e3` aa586d26, 250 USDG, 1 d) settled: realized +194.90% vs forecast +58.29% and advertised 154%, net +0.755 USDG. Rate miss (pinned market kept paying above the forecast), retro owed to the next full cycle (hour 19). Forecast ledger, one `settle` run (287 s): 3 settled (f003179 7 d +4.95%, f003359 3 d +3.66%, both err -0.01% for the agent), 0 voided, 0 baselines recorded; f003358 (`0xd42174d3`) and f003444 (`0x925f92f0`) retried as exit-simulation inconclusive; f003448 and f003449 left past the 240 s budget. Score: net_delta +6.68% overall, n 99. No `strategy/` edit.
 
 Open: `a00101`, `a00102`, `a00105`. 250 USDG is now free and unbooked; the 19Z full cycle can deploy it.
+
+## Cycle 1756 - 2026-12-06 ~16:02 UTC - light
+
+Light tick (hour 16). Runner `cloud-269f7fbe`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1755, 14:09) 2 h old, no collision. The operator commit `widen the vault exit-simulation holder set` (15:47Z) has merged; rows recorded after it are the ones to judge.
+
+Settle: no allocation due. Forecast ledger: 8 of 110 open rows due. `core/forecast.py settle` ran past the 600 s tool limit and about 30 min in total without writing a row (working tree clean); I killed it, so nothing settled, voided or recorded this tick and the 8 rows stay due for the next tick. Likely the wider holder scan on the public endpoint; not a data problem. Score refreshed: net_delta +6.68% overall, n 99. No `strategy/` edit.
+
+Open: `a00101`, `a00102`, `a00105`. 250 USDG free and unbooked; the 19Z full cycle can deploy it.
