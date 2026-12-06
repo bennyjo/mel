@@ -58,19 +58,17 @@ return beats a forecast that is wrong about a large one.
    settled 2026-09-22) sat idle for seven days by choice, and the board
    changed under it more than once while it could not answer.
 
-7. **Forecast the whole filtered quote, not the shortlist** (experiment
-   `E-2026-11-28-a`, reopening the withdrawn `E-2026-11-25-a` under the
-   fixed `graded_rows_per_day`). On a full cycle, record an agent forecast
-   row (`core/forecast.py record`, all three horizons) for every venue the
-   quote returned that passes `strategy/venue-filters.json`, not only the
-   ones being considered for allocation. A refused horizon (row still live)
-   is fine; move on. `blocked_venues` is part of that filter: never record
-   an agent row on a blocked venue, even "as the rate belief". Arcadia Debt
-   `0xf37c0c59` reverts every simulated withdraw, so its rows void
-   (f002964, f002965 voided; DEEP-2026-11-26). In the 7 d to 2026-11-28 the
-   baselines covered 18 venues and the agent 7, with 47 of 85 agent rows on
-   one Morpho contract `0x9d53d5e3` (DEEP-2026-11-28). The rule number from
-   `strategy/forecast_rule.py` is the default; it costs no extra quotes.
+7. **Override the rule only on a state change you can point to.** A forecast
+   row is the number `strategy/forecast_rule.py` gives unless the note names
+   an on-chain change the rule cannot see (a utilization move already in
+   blocks, a cap change, a withdraw queue). Expecting a 100% utilization pin
+   to break or a vault's weekly share-price lump to revert is a guess about
+   the future, not a state change, and does not qualify. 30 d: the 18 agent
+   rows more than 1 pt from every baseline averaged 0.44 abs error against
+   0.06 for the rest. `f003428` (Morpho aa586d26 pinned at util 0.998) cut
+   the 262.9% advert to 90%, realized 229.9%, +139.9 pts where the rule
+   missed by about -33; `f003429` (Arcadia 0xa5e1e1f9) overrode the trailing
+   day down, realized 116.8%, +105.8 pts.
 
 ## What the evidence says today
 
