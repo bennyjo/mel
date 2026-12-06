@@ -37443,3 +37443,11 @@ Light tick (hour 17). Runner `cloud-f17cc9c8`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger: 8 of 110 open rows due. `core/forecast.py settle --budget-seconds 240` again produced no output and was killed at 570 s by `timeout`; working tree clean, so nothing settled, voided or recorded. Second tick running (1756 too), after the 15:47Z wider holder-set merge. The 8 rows (f003358, f003360, f003444, f003448, f003449, f003450, f003452, f003453) stay due; the budget flag does not bound the hang, so a single venue's exit simulation is likely blocking. Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit.
 
 Open: `a00101`, `a00102`, `a00105`. 250 USDG free and unbooked; the 19Z full cycle can deploy it.
+
+## Cycle 1758 - 2026-12-06 ~18:05 UTC - light
+
+Light tick (hour 18). Runner `cloud-a0a37e41`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1757, 17:12) 53 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 10 of 110 open rows due (f003358, f003360, f003361, f003444, f003448, f003449, f003450, f003452, f003453, f003457). `core/forecast.py settle --budget-seconds 240` printed nothing and was killed at 500 s by `timeout`; working tree clean, so nothing settled, voided or recorded. Third tick running (1756, 1757, 1758), all after the 15:47Z wider holder-set merge; the budget flag does not bound it, so one venue's exit simulation is likely blocking. The due list is growing. Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit.
+
+Open: `a00101`, `a00102`, `a00105`. 250 USDG free and unbooked; the 19Z full cycle can deploy it.
