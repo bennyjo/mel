@@ -37367,3 +37367,21 @@ Light tick (hour 06). Runner `cloud-632cea22`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger, one `settle` run (197 s): 3 settled, 0 voided, 3 baselines recorded (f003344, f003432, f003418, all baseline rows, realized +0.00%). 8 due rows left past the budget. Score refreshed: net_delta +5.35% overall, n 98. No `strategy/` edit. Retro paragraph on agent rows settled since the last retro owed to the next full cycle (hour 07).
 
 Open: `a00101`, `a00102`, `a00104`, `a00105`.
+
+## Cycle 1751 - 2026-12-06 ~07:02-07:35 UTC - full
+
+Full cycle (hour 07). Runner `cloud-1ee60f51`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1750, 06:07) 55 min old, no collision. No operator commit since 2026-12-01; the wider exit-simulation holder set has not merged.
+
+Settle: no allocation due. Forecast ledger, one `settle` run (330 s): 5 settled, 1 voided, 3 baselines recorded. Agent rows settled: f003422 and f003423 (`0x9d53d5e3`, 1 d) realized +3.18% and +4.94%, err -0.00% and -0.02%; f003427 (`0x65dc90cd`, 1 d) +0.50%, err +0.03%. Baselines f003430, f003431 settled. Voided: f003420 (`0x9d53d5e3`), 370.7 USDG free at exit, under 2.0 x 250. f003433 and f003434 left past the budget.
+
+Retro: `retro-2026-12-06-0715`, no allocation settled; twelve agent forecast rows. Ten within 0.2 points; the two big misses (f003428 +139.9, f003429 +105.8) were my overrides of the rule, each further off than the rule would have been.
+
+Score: net_delta +5.35% overall, n 98; agent vs best baseline -2.54% [-4.46%, -0.62%]. `E-2026-11-28-a` and `E-2026-11-29-a` open, `E-2026-12-01-a` blocked by core. No `strategy/` edit.
+
+Quote: round trip at 250 USDG 1.5 bps Morpho, 4.9 bps vault, 6.0 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 0x8803c117; Arcus 3x 0xadcceee8 over 1000%). Board: Morpho aa586d26 111.3% at util 0.936 (off the 0.99+ pin), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.85%, 127353ba 3.66%, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.46%, Arcadia Senior 16.98%, ArcadiaV2 `0xf37c0c59` 21.39%, `0x65dc90cd` 0.61%; LP 0x69bfaf19 36.6%, 0xa9188730 17.9%, 0x52e65b17 7.5%.
+
+Forecasts: 13 recorded, all the rule's number: f003503-f003507 Morpho 1 d at the live IRM advert; f003508/f003509 aa586d26 1 d and 7 d at 111.3%; f003510/f003511 Steakhouse 1 d and 7 d at 3.68% (t24h); f003512 `0x65dc90cd` 1 d at 0.46%; f003513-f003515 `0xf37c0c59` at 22.30% (t7d; likely void, withdraw reverted for every holder lately). Arcadia Senior 1 d and 7 d refused: the rule gives the trailing day 140.4% (no trailing week, so the tranche cap does not apply) and the engine's extreme line is 67.0%. I did not pass `--confirm-extreme`: 140% over 7 d is not my belief, and a hand number would be the kind of override the retro just warned off. The gap (tranche cap needs a trailing week) is a rule question for the deep retro, not an edit now (`E-2026-11-29-a` holds that file). One `record` batch ran past the 600 s tool limit and was moved to the background by the harness; it finished and I waited on it before logging.
+
+Allocation: none. Bankroll fully booked (a00101, a00102, a00104, a00105, 4 x 250 of 1000), no idle row; a00104 matures ~13Z.
+
+Open: `a00101`, `a00102`, `a00104`, `a00105`.
