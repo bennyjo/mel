@@ -250,9 +250,12 @@ verdict rules are in `core/experiments.py`'s header.
    `strategy/`, never the ledger, so `git revert` undoes exactly it.
    An open experiment whose metric and bars are only `replay_pass:<file>`
    does not hold `<file>`: its verdict replays its own commit, so another
-   experiment may open on that file. If it then rolls back, revert only its
-   own change, and say in the other experiment's next verdict reading that
-   the file changed inside its window.
+   experiment may open on that file. If it is then reverted (`ROLL BACK`,
+   `INCONCLUSIVE` or `REFUSED`), revert only its own change, then run
+   `python3 core/replay.py --ref <reverted commit>^` on the resulting file
+   and paste the `replay` line. If that fails, also revert the other
+   experiment and close it `withdrawn`. Otherwise say in the other
+   experiment's next verdict reading that the file changed inside its window.
 2. An experiment may tighten a gate, never loosen one: `strategy/risk.json`
    only tightens. A looser gate is tried as a `core/replay.py` run and the
    result attached to a proposal; adopting it is an operator act.

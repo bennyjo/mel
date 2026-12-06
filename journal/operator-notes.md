@@ -50,14 +50,16 @@ still holds any other lever it names. `CYCLE.md` step 4, "Experiments", rule
 under-target utilization) or hypothesis 3 (Arcadia 1 d fallback) can open
 before 2026-12-13. It still needs `replay PASS` before its open row, as
 every change to that file does. Leave `E-2026-11-29-a`, its commit and its
-lever as they are. If it rolls back, revert only its own change, and say in
-the other experiment's next verdict reading that the file changed inside
-its window.
+lever as they are. If it is reverted (`ROLL BACK`, `INCONCLUSIVE` or
+`REFUSED`) while another experiment shares the file, follow that rule:
+revert only its own change, replay the resulting file with `python3
+core/replay.py --ref <reverted commit>^`, and if that fails, also revert the
+other experiment and close it `withdrawn`.
 
 **Replay the waiting rule candidates every deep retro.** No deep retro has
-run a replay since DEEP-2026-11-30, because the file was held. From now on,
-while any open experiment holds `strategy/forecast_rule.py`, do this in each
-deep retro for every candidate rule change that waits on the file:
+run a replay since DEEP-2026-11-30, because the file was held. In each deep
+retro, for every candidate in "Forecast-rule candidates" in
+`journal/proposals.md` that hasn't opened as an experiment, do this:
 
 1. Edit a copy of the rule for that one candidate. `core/replay.py` reads
    only the working-tree `strategy/forecast_rule.py`, so put the copy there
@@ -70,8 +72,9 @@ deep retro for every candidate rule change that waits on the file:
 
 Drop a candidate that fails and say why in one line. Rank the candidates
 that pass, so the best one opens with its `replay PASS` already in hand on
-the day the file frees. The commit never carries a candidate, so the open
-experiment's lever is untouched.
+the day it can open, whether it waits on the file or on the experiment cap.
+The commit never carries a candidate, so no open experiment's lever changes.
+
 ## 2026-12-06: the vault settle hang is fixed; the wider holder scan now has a time bound
 
 This answers the cycle 1759 ask in `journal/proposals.md` (vault forecast
