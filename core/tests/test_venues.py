@@ -59,18 +59,30 @@ class FakeVault:
     ADDRESS = "0xvault"
     TOTALS = {"total_assets": 1_000_000_000, "total_shares": 10_000_000_000}
 
-    def __init__(self, idle: int, shares: dict[str, int], depositors: list[str]):
+    def __init__(self, idle: int, shares: dict[str, int], depositors: list[str],
+                 recipients: list[str] | None = None, older: list[list[str]] = (),
+                 expired: bool = False):
+        """`recipients` are the addresses its share logs credited in the
+        newest window the wide scan reads, and `older` the windows before."""
         self.idle, self.shares, self.depositors = idle, shares, depositors
+        self.windows = [recipients or [], *older]
+        self.expired = expired
         self.scans = 0
+        self.wide_scans = 0
         self.callers: list[str] = []
 
     def eth_call(self, to, data, block="latest", from_=None):
         self.callers.append(from_)
+        if self.expired:
+            raise rpc.RpcError("eth_call[...]: {'code': -32000, 'message': "
+                               "'historical state 6b84 is not available'}")
         assets = abi.decode_uint("0x" + data[10:], 0)
         if self.shares.get(from_, 0) // 10 < assets:
-            raise rpc.RpcError("eth_call[...]: {'data': '0xe450d38c'}")
+            raise rpc.RpcError("eth_call[...]: {'code': 3, 'message': "
+                               "'execution reverted', 'data': '0xe450d38c'}")
         if assets > self.idle:
-            raise rpc.RpcError("eth_call[...]: {'data': '0x96d80433'}")
+            raise rpc.RpcError("eth_call[...]: {'code': 3, 'message': "
+                               "'execution reverted', 'data': '0x96d80433'}")
         return "0x" + "0" * 64
 
     def eth_call_batch(self, calls, block="latest", allow_errors=True):
@@ -81,10 +93,15 @@ class FakeVault:
         self.scans += 1
         return self.depositors[:limit]
 
+    def share_recipients(self, vault, lo, hi):
+        self.wide_scans += 1
+        return self.windows[self.wide_scans - 1] if self.wide_scans <= len(self.windows) else []
+
     def simulate(self, assets: int, known: list[str], totals: dict | None = TOTALS) -> dict:
         with mock.patch.object(rpc, "eth_call", self.eth_call), \
                 mock.patch.object(rpc, "eth_call_batch", self.eth_call_batch), \
-                mock.patch.object(venues, "recent_depositors", self.recent_depositors):
+                mock.patch.object(venues, "recent_depositors", self.recent_depositors), \
+                mock.patch.object(venues, "share_recipients", self.share_recipients):
             return venues.exit_simulation(self.ADDRESS, assets, 100, known, totals)
 
 
@@ -92,7 +109,8 @@ RICH = "0x" + "1" * 40      # shares worth 3,000 USDG raw
 POOR = "0x" + "2" * 40      # shares worth 100 USDG raw
 OTHER = "0x" + "3" * 40     # a depositor only the scan finds, 5,000 USDG raw
 GONE = "0x" + "4" * 40      # deposited the most, has since redeemed every share
-SHARES = {RICH: 30_000, POOR: 1_000, OTHER: 50_000, GONE: 0}
+OLD = "0x" + "5" * 40       # deposited before the seven days, 4,000 USDG raw
+SHARES = {RICH: 30_000, POOR: 1_000, OTHER: 50_000, GONE: 0, OLD: 40_000}
 
 
 class TestExitSimulation(unittest.TestCase):
@@ -122,10 +140,11 @@ class TestExitSimulation(unittest.TestCase):
         self.assertEqual(vault.scans, 1)
 
     def test_unpriced_shares_prove_nothing_so_the_scan_is_inconclusive(self):
-        vault = FakeVault(idle=0, shares=SHARES, depositors=[OTHER])
+        vault = FakeVault(idle=0, shares=SHARES, depositors=[OTHER], recipients=[OLD])
         sim = vault.simulate(500, [RICH], totals={"total_assets": None, "total_shares": None})
         self.assertIsNone(sim["ok"])
         self.assertEqual(vault.scans, 1)
+        self.assertEqual(vault.wide_scans, 0)
         self.assertIn("totals were not read", sim["note"])
 
     def test_a_depositor_who_has_redeemed_is_skipped(self):
@@ -145,21 +164,105 @@ class TestExitSimulation(unittest.TestCase):
         self.assertTrue(sim["ok"])
         self.assertEqual(sim["holder"], OTHER)
 
-    def test_when_every_depositor_has_redeemed_the_simulation_is_inconclusive(self):
+    def test_a_depositor_who_backs_the_withdraw_spares_the_wide_scan(self):
+        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[GONE, OTHER], recipients=[OLD])
+        sim = vault.simulate(500, [])
+        self.assertEqual(sim["holder"], OTHER)
+        self.assertEqual(vault.wide_scans, 0)
+
+    def test_when_every_recent_depositor_has_redeemed_an_older_holder_decides(self):
+        """The 2026-11-28 deep retro ask: the recent depositors hold no
+        shares, but an address credited shares before the seven days still
+        does, and its withdraw is as good a test of the vault."""
+        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[GONE, POOR],
+                          recipients=[GONE, OLD])
+        sim = vault.simulate(500, [])
+        self.assertTrue(sim["ok"])
+        self.assertEqual(sim["holder"], OLD)
+        self.assertEqual(vault.callers, [OLD])
+
+    def test_the_wide_scan_stops_once_enough_holders_back_the_withdraw(self):
+        """A vault whose shares change hands often logs too many transfers
+        to read whole before the state at `block` expires, so the scan reads
+        back a window at a time and stops when it has enough callers."""
+        rich = ["0x" + f"{i:040x}" for i in range(1, 5)]
+        shares = {**SHARES, **{h: 40_000 for h in rich}}
+        vault = FakeVault(idle=10_000, shares=shares, depositors=[GONE],
+                          recipients=[GONE, rich[0]], older=[[rich[1], rich[2]], [rich[3]]])
+        with mock.patch.object(venues, "VAULT_RATE_LOOKBACK_BLOCKS", 10):
+            sim = vault.simulate(500, [])
+        self.assertTrue(sim["ok"])
+        self.assertEqual(sim["holder"], rich[0])
+        self.assertEqual(vault.wide_scans, 2)
+
+    def test_the_wide_scan_reads_back_to_the_first_block(self):
+        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[GONE])
+        with mock.patch.object(venues, "VAULT_RATE_LOOKBACK_BLOCKS", 10):
+            sim = vault.simulate(500, [])
+        self.assertIsNone(sim["ok"])
+        self.assertEqual(vault.wide_scans, 10)
+
+    def test_the_wide_scan_prices_at_most_the_recipient_cap(self):
+        many = ["0x" + f"{i:040x}" for i in range(1, 20)]
+        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[], recipients=many,
+                          older=[[OLD]])
+        with mock.patch.object(venues, "EXIT_WIDE_RECIPIENTS", 5):
+            sim = vault.simulate(500, [])
+        self.assertIsNone(sim["ok"])
+        self.assertEqual(vault.wide_scans, 1)
+        self.assertIn("or the 5 other addresses", sim["note"])
+
+    def test_with_no_recent_depositor_an_older_holder_decides(self):
+        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[], recipients=[OLD])
+        sim = vault.simulate(500, [])
+        self.assertTrue(sim["ok"])
+        self.assertEqual(sim["holder"], OLD)
+
+    def test_a_revert_from_an_older_holder_who_covers_the_withdraw_is_the_vaults(self):
+        vault = FakeVault(idle=0, shares=SHARES, depositors=[GONE], recipients=[POOR, OLD])
+        sim = vault.simulate(500, [])
+        self.assertIs(sim["ok"], False)
+        self.assertEqual(vault.callers, [OLD])
+        self.assertIn("the revert is the vault's", sim["note"])
+
+    def test_when_no_address_holds_enough_the_simulation_is_inconclusive(self):
         """Nobody left to ask is not the vault refusing: `ok` is None, no
-        withdraw is simulated, and the note says why."""
-        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[GONE, POOR])
+        withdraw is simulated, and the note says why. A recent depositor the
+        wide scan finds again is counted once."""
+        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[GONE, POOR],
+                          recipients=[POOR, GONE, "0x" + "6" * 40])
         sim = vault.simulate(500, [])
         self.assertIsNone(sim["ok"])
         self.assertEqual(vault.callers, [])
         self.assertIn("inconclusive", sim["note"])
-        self.assertIn("none of the 2 largest recent depositors", sim["note"])
+        self.assertIn("none of the 2 largest recent depositors or the 1 other", sim["note"])
 
-    def test_no_depositor_at_all_is_inconclusive(self):
+    def test_no_address_ever_credited_is_inconclusive(self):
         vault = FakeVault(idle=10_000, shares=SHARES, depositors=[])
         sim = vault.simulate(500, [])
         self.assertIsNone(sim["ok"])
-        self.assertIn("no recent depositor found", sim["note"])
+        self.assertEqual(vault.wide_scans, 1)
+        self.assertIn("no address was ever credited", sim["note"])
+
+    def test_an_expired_state_error_is_inconclusive_not_the_vault_refusing(self):
+        """A long scan can outlast the ten minutes of state the endpoint
+        serves. Every simulated withdraw at `block` then fails with
+        "historical state ... is not available", which says nothing about
+        the vault, so it must not read as a refusal."""
+        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[GONE], recipients=[OLD],
+                          expired=True)
+        sim = vault.simulate(500, [])
+        self.assertIsNone(sim["ok"])
+        self.assertEqual(vault.callers, [OLD])
+        self.assertIn("historical state", sim["errors"][0])
+        self.assertNotIn("the revert is the vault's", sim["note"])
+        self.assertIn("inconclusive", sim["note"])
+
+    def test_an_expired_state_error_from_a_known_holder_ends_without_a_scan(self):
+        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[OTHER], expired=True)
+        sim = vault.simulate(500, [RICH])
+        self.assertIsNone(sim["ok"])
+        self.assertEqual(vault.scans, 0)
 
     def test_a_revert_from_a_depositor_who_covers_the_withdraw_is_still_not_exitable(self):
         """The rule stays as strict: a depositor whose shares cover the
