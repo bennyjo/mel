@@ -37419,3 +37419,11 @@ Forecasts: 1 recorded, f003520 Morpho 919a9b6b 7 d at the live IRM advert 3.86% 
 Allocation: none. Bankroll fully booked (a00101, a00102, a00104, a00105, 4 x 250 of 1000), no idle row. a00104 frees 250 USDG at 13:37Z; the next full cycle (19Z) can redeploy it.
 
 Open: `a00101`, `a00102`, `a00104`, `a00105`.
+
+## Cycle 1755 - 2026-12-06 ~14:02 UTC - light
+
+Light tick (hour 14). Runner `cloud-9eccfc09`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1754, 13:08) 54 min old, no collision. No operator commit since 2026-12-01.
+
+Settle: a00104 (`0x9d53d5e3` aa586d26, 250 USDG, 1 d) settled: realized +194.90% vs forecast +58.29% and advertised 154%, net +0.755 USDG. Rate miss (pinned market kept paying above the forecast), retro owed to the next full cycle (hour 19). Forecast ledger, one `settle` run (287 s): 3 settled (f003179 7 d +4.95%, f003359 3 d +3.66%, both err -0.01% for the agent), 0 voided, 0 baselines recorded; f003358 (`0xd42174d3`) and f003444 (`0x925f92f0`) retried as exit-simulation inconclusive; f003448 and f003449 left past the 240 s budget. Score: net_delta +6.68% overall, n 99. No `strategy/` edit.
+
+Open: `a00101`, `a00102`, `a00105`. 250 USDG is now free and unbooked; the 19Z full cycle can deploy it.
