@@ -37467,3 +37467,11 @@ Forecasts: 2 recorded, f003526 Morpho 127353 3 d at 3.66% and f003527 Morpho 1ef
 Allocated: `a00106`, Morpho aa586d26, 250 USDG, 1 d, gross 57.45% (the rule's advert), forecast net 55.60% / 12.1 bps / 0.303 USDG; break-even 1 d 6.1%. Bankroll now fully deployed (a00101, a00102, a00105, a00106; Morpho contract at 500 = the 0.5 venue cap), so no idle row. Skipped Arcadia Global Dollar 21.4%: only one 250 slot free and the Morpho market's rate is higher with a 1.6 bps round trip against 5.2.
 
 Open: `a00101` (matures ~18 h; a vault, so its settle will meet the same exit-simulation hang), `a00102`, `a00105`, `a00106`.
+
+## Cycle 1760 - 2026-12-06 ~20:05 UTC - light
+
+Light tick (hour 20). Runner `cloud-435e896c`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1759, 19:23) 39 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 11 of 112 open rows due. `core/forecast.py settle --id f003460` and `--id f003462` each hit a 120 s timeout with no output (fourth tick running the post-merge vault hang). One baseline vault row (share price 1.005981 to 1.005996, realized +0.53%, hold 1483 min) did settle and was written to `journal/forecasts.jsonl` before the kill; 0 voided, 0 recorded otherwise. Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit.
+
+Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
