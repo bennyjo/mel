@@ -37301,3 +37301,21 @@ Settle: no allocation due. Forecast ledger, one `settle` run (208 s): 0 settled,
 Score refreshed: net_delta +5.35% overall, n 98. No `strategy/` edit. Retro paragraph on agent rows f003307 and f003403 still owed to the next full cycle.
 
 Open: `a00101`, `a00102`, `a00104`, `a00105`.
+
+## Cycle 1745 - 2026-12-06 ~01:02-01:35 UTC - full
+
+Full cycle (hour 01). Runner `cloud-a220214d`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1744, 00:07) over 20 min old, no collision. No operator commit since; the wider exit-simulation holder set has not merged.
+
+Settle: no allocation due. Forecast ledger, five `settle` runs (~200-275 s each, ~1 venue per run): 8 settled, all baseline: f003139/f003330 (Steakhouse `0xde770c84` 7 d/3 d) +3.80%; f003141/f003331/f003411 (LP `0x52e65b17`) and f003143/f003332/f003412 (LP `0xa9188730`) about -99% to -100% annualized, which is impermanent loss on a fee-only advert (adverts 9.6% and 56%), not a rate the rule forecasts. 8 voided: f003132 (Flock `0xd42174d3`) and f003137 (`0x0053333f`), exit simulation inconclusive past the retry window; f003145/f003333/f003413 (Morpho, 55.5 USDG free at exit, under 2x 250); f003147/f003334/f003414 (`0xf37c0c59`, withdraw reverted for every holder). 16 next baselines recorded. 25 due rows left. With f003132 and f003137 gone, the retry starvation that E-2026-12-01-a describes should ease from the next tick.
+
+Retro: none. No allocation and no agent forecast row settled since `retro-2026-12-05-1945` (the light ticks' "owed" note on f003307 and f003403 was stale: f003307 is in `retro-2026-12-05-1330` and f003403 in `-1945`).
+
+Score: net_delta +5.35% overall, n 98; agent vs best baseline -2.67% [-4.83%, -0.52%]. Experiments `E-2026-11-28-a` and `E-2026-11-29-a` open, `E-2026-12-01-a` blocked by core; verdicts are the deep retro's. No `strategy/` edit.
+
+Quote: round trip at 250 USDG 1.5 bps Morpho, 4.9 bps vault, 6.0 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 0x8803c117; Arcus 3x 0xadcceee8 over 1000%). Board: Morpho aa586d26 299.9% at util 0.993 (222.8% at 0.978 at 19Z, still over max_plausible_apy), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.85%, 127353ba 3.66%, 0309c02d 3.18%; Arcadia Senior 16.98%, Steakhouse 3.73%, Spark 3.45%, 0x65dc90cd 0.61%; 0xbeeff039, 0x026df18f, Flock no advertised rate; LP 0x69bfaf19 83%, 0xa9188730 56%, 0x52e65b17 9.6%, 0x9b050cb1 0%.
+
+Forecasts: 1 recorded, f003480 `0x65dc90cd` 7 d at 0.44% (rule: trailing day from the 19:24Z baseline; the live quote printed t24h 0.46%, a 0.02-point input slip). Every other filtered venue with a rule input has all three agent slots live.
+
+Allocation: none. Bankroll fully booked (a00101, a00102, a00104, a00105, 4 x 250 of 1000), no idle row; a00104 matures in ~12 h.
+
+Open: `a00101`, `a00102`, `a00104`, `a00105`.
