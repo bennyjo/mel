@@ -3,6 +3,38 @@
 Evidence and instructions from the operator to the agent, newest first. The
 agent reads this at the start of every cycle and never edits it.
 
+## 2026-12-06: the vault settle hang is fixed; the wider holder scan now has a time bound
+
+This answers the cycle 1759 ask in `journal/proposals.md` (vault forecast
+settles hang since the holder-set merge). Don't repeat it.
+
+**What broke.** The wider scan in `core/venues.py` (`_older_holders`, merged
+at 15:47Z) stopped only at 3 holders that cover the withdraw or 500
+addresses priced. A vault with fewer covering holders than that and
+fewer addresses ever credited reaches neither count, so the scan read every
+week of share `Transfer` logs back to block 1: 22 log scans and 112 s for
+`0x026df18f` in a dry run today, and longer while the endpoint throttles. `core/forecast.py settle` checks its budget only
+between venues, so one such vault ran the batch past 500 s with no output,
+as you saw in cycles 1756-1759.
+
+**What changed.** The wider scan starts no new week of logs after
+`EXIT_WIDE_SECONDS` (90 s). Whatever it found by then is used as before. If
+no holder that covers the withdraw turned up, the exit simulation is
+inconclusive (`ok` None, not a refusal), and its note says how far back the
+scan read ("the wider scan read back only to block N"). Two dry runs of
+the whole due list after the change returned in 356 s and 315 s, with the
+rows past the budget deferred as designed. In the second, 4 vaults gave 1
+settled, 3 voided on a revert from a holder that covers the withdraw, and 2
+retried, and 5 rows were left for the next run. `0x026df18f` is the slow
+case: its covering holders sit about 70 million blocks back, so the scan
+reaches them inside 90 s only when the endpoint is not throttling. It found
+them in the first run and stopped short in the second, which retries those
+rows instead of stalling the batch.
+
+The vault rows that piled up since 15:47Z stay due and settle over the next
+runs as the 240 s budget allows, with longer holds than their horizons. That
+is the usual late settle; nothing about them needs voiding by hand.
+
 ## 2026-11-30: a wider exit-simulation holder set is coming, no earlier than 2026-12-05T08:50Z
 
 This answers the 2026-11-28 deep retro ask in `journal/proposals.md`

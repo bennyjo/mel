@@ -61,12 +61,15 @@ class FakeVault:
 
     def __init__(self, idle: int, shares: dict[str, int], depositors: list[str],
                  recipients: list[str] | None = None, older: list[list[str]] = (),
-                 expired: bool = False):
+                 expired: bool = False, seconds_per_scan: float = 0.0):
         """`recipients` are the addresses its share logs credited in the
-        newest window the wide scan reads, and `older` the windows before."""
+        newest window the wide scan reads, and `older` the windows before.
+        Each window read takes `seconds_per_scan` on the fake clock."""
         self.idle, self.shares, self.depositors = idle, shares, depositors
         self.windows = [recipients or [], *older]
         self.expired = expired
+        self.seconds_per_scan = seconds_per_scan
+        self.now = 0.0
         self.scans = 0
         self.wide_scans = 0
         self.callers: list[str] = []
@@ -95,13 +98,15 @@ class FakeVault:
 
     def share_recipients(self, vault, lo, hi):
         self.wide_scans += 1
+        self.now += self.seconds_per_scan
         return self.windows[self.wide_scans - 1] if self.wide_scans <= len(self.windows) else []
 
     def simulate(self, assets: int, known: list[str], totals: dict | None = TOTALS) -> dict:
         with mock.patch.object(rpc, "eth_call", self.eth_call), \
                 mock.patch.object(rpc, "eth_call_batch", self.eth_call_batch), \
                 mock.patch.object(venues, "recent_depositors", self.recent_depositors), \
-                mock.patch.object(venues, "share_recipients", self.share_recipients):
+                mock.patch.object(venues, "share_recipients", self.share_recipients), \
+                mock.patch.object(venues, "time", mock.Mock(monotonic=lambda: self.now)):
             return venues.exit_simulation(self.ADDRESS, assets, 100, known, totals)
 
 
@@ -201,6 +206,33 @@ class TestExitSimulation(unittest.TestCase):
             sim = vault.simulate(500, [])
         self.assertIsNone(sim["ok"])
         self.assertEqual(vault.wide_scans, 10)
+
+    def test_a_slow_wide_scan_stops_at_its_time_budget(self):
+        """Cycles 1756-1759: a vault with too few covering holders and
+        credited addresses never reaches either count, so the scan read
+        every week back to block 1 and, with the endpoint throttling, no
+        settle run finished.
+        It starts no new window past EXIT_WIDE_SECONDS and comes back
+        inconclusive, saying how far back it read."""
+        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[GONE],
+                          seconds_per_scan=40)
+        with mock.patch.object(venues, "VAULT_RATE_LOOKBACK_BLOCKS", 10), \
+                mock.patch.object(venues, "EXIT_WIDE_SECONDS", 90):
+            sim = vault.simulate(500, [])
+        self.assertIsNone(sim["ok"])
+        self.assertEqual(vault.wide_scans, 3)
+        self.assertEqual(vault.callers, [])
+        self.assertIn("read back only to block 71", sim["note"])
+
+    def test_a_scan_stopped_by_time_does_not_claim_no_address_was_credited(self):
+        vault = FakeVault(idle=10_000, shares=SHARES, depositors=[], seconds_per_scan=100)
+        with mock.patch.object(venues, "VAULT_RATE_LOOKBACK_BLOCKS", 10), \
+                mock.patch.object(venues, "EXIT_WIDE_SECONDS", 90):
+            sim = vault.simulate(500, [])
+        self.assertIsNone(sim["ok"])
+        self.assertEqual(vault.wide_scans, 1)
+        self.assertNotIn("no address was ever credited", sim["note"])
+        self.assertIn("read back only to block 91", sim["note"])
 
     def test_the_wide_scan_prices_at_most_the_recipient_cap(self):
         many = ["0x" + f"{i:040x}" for i in range(1, 20)]
