@@ -32,6 +32,9 @@ C = T0 + 10 * DAY           # the experiment commit's timestamp
 RISK = {"max_allocation_usdg": 250.0, "min_expected_net_bps": 5.0,
         "max_round_trip_bps": 25.0}
 RULE = "def forecast(s):\n    return s['trailing_24h']\n"
+# The open-row fields of an experiment graded by replay alone (E-2026-11-29-a).
+REPLAY_PASS = {"metric": "replay_pass:strategy/forecast_rule.py", "baseline": 1.0,
+               "window": {"days": 14}, "keep_if": ">= 1", "rollback_if": "< 1"}
 BOUNDARY = ROOT / ".github" / "scripts" / "boundary.sh"
 
 
@@ -213,6 +216,44 @@ class TestLedgerRules(Base):
                           opened("E-2026-11-17-b", b, C + 90,
                                  lever=["strategy/playbook.md"])])
         self.assertFails("is already held by open experiment E-2026-11-17-a")
+
+    def rule_experiments(self, first: dict, second: dict) -> None:
+        """Two experiment commits on strategy/forecast_rule.py, the second
+        on top of the first, and their open rows."""
+        a = self.repo.experiment(C, {"strategy/forecast_rule.py": RULE + "# a\n"})
+        b = self.repo.experiment(C + 60, {"strategy/forecast_rule.py": RULE + "# a\n# b\n"})
+        rule = ["strategy/forecast_rule.py"]
+        self.repo.ledger([opened("E-2026-11-17-a", a, C + 30, **dict({"lever": rule}, **first)),
+                          opened("E-2026-11-17-b", b, C + 90, **dict({"lever": rule}, **second))])
+
+    def test_a_replay_pass_experiment_lets_another_open_on_its_rule_file(self):
+        """E-2026-11-29-a held strategy/forecast_rule.py for 14 days to grade
+        a replay of its own commit, which no later edit can change."""
+        self.rule_experiments(REPLAY_PASS, {})
+        self.assertClean()
+        self.assertEqual(experiments.replayed_rule(REPLAY_PASS), "strategy/forecast_rule.py")
+
+    def test_a_forward_experiment_still_holds_the_rule_file(self):
+        self.rule_experiments({}, REPLAY_PASS)
+        self.assertFails("lever strategy/forecast_rule.py is already held by open "
+                         "experiment E-2026-11-17-a")
+
+    def test_a_replay_pass_bar_on_another_metric_holds_the_rule_file(self):
+        compound = dict(REPLAY_PASS, keep_if=">= 1 and agent_rows_per_day >= 5")
+        self.rule_experiments(compound, {})
+        self.assertFails("is already held by open experiment E-2026-11-17-a")
+        self.assertIsNone(experiments.replayed_rule(compound))
+
+    def test_a_replay_pass_experiment_holds_its_other_levers(self):
+        a = self.repo.experiment(C, {"strategy/forecast_rule.py": RULE + "# a\n",
+                                     "strategy/playbook.md": "# Playbook\na\n"})
+        b = self.repo.experiment(C + 60)
+        self.repo.ledger([
+            opened("E-2026-11-17-a", a, C + 30, **dict(
+                REPLAY_PASS, lever=["strategy/forecast_rule.py", "strategy/playbook.md#rows"])),
+            opened("E-2026-11-17-b", b, C + 90)])
+        self.assertFails("lever strategy/playbook.md#rows is already held by open "
+                         "experiment E-2026-11-17-a")
 
     def test_different_sections_of_one_file_are_different_levers(self):
         a, b = self.repo.experiment(C), self.repo.experiment(C + 60)

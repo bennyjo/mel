@@ -32,7 +32,10 @@ What the grader enforces, so that a verdict is never a hand tally:
     `strategy/` and none of them the ledger, so `git revert` undoes exactly
     the experiment;
   - every `lever` is a path under `strategy/` (an optional `#section`
-    follows it), and no two open experiments share one;
+    follows it), and no two open experiments share one, except the rule
+    file an experiment graded by `replay_pass` alone replays: no later edit
+    can move that verdict, so another experiment may open on the file
+    (`replayed_rule`);
   - a lever rolled back in the last 30 days needs `prior` to cite the rolled
     back id;
   - at most `MAX_OPEN` experiments are open;
@@ -226,6 +229,29 @@ def levers_overlap(a: str, b: str) -> bool:
     return "#" not in a or "#" not in b or a == b
 
 
+def replayed_rule(row: dict) -> str | None:
+    """The rule file an open row is graded on by replay alone, or None.
+
+    A `replay_pass:<file>` verdict replays `<file>` as the experiment commit
+    left it against the file at the commit's parent (`_replay_pass`), so a
+    later commit to that file cannot move it, and the experiment does not
+    hold that lever: another experiment may open on the same file. It still
+    holds its other levers. A bar that also names another metric reads rows
+    the file's later rule forecast, so the experiment then holds the file
+    as any other does."""
+    try:
+        spec = parse_metric(row.get("metric"))
+        bars = [c for field in ("keep_if", "rollback_if")
+                for c in _flat(parse_bar(row.get(field), spec.name))]
+    except ExperimentError:
+        return None
+    if spec.metric is not CATALOG["replay_pass"]:
+        return None
+    if any(c.spec.name != spec.name for c in bars):
+        return None
+    return spec.param
+
+
 @dataclass
 class Experiment:
     id: str
@@ -279,8 +305,10 @@ def _check_open(row: dict, root: Path, active: list[Experiment],
     if len(live) >= MAX_OPEN:
         problems.append(f"{len(live)} experiments are already open; the cap is {MAX_OPEN}")
     for other in live:
+        free = replayed_rule(other.open)
+        held = [x for x in other.open.get("lever") or [] if lever_path(x) != free]
         for mine in levers:
-            if any(levers_overlap(mine, theirs) for theirs in other.open.get("lever") or []):
+            if any(levers_overlap(mine, theirs) for theirs in held):
                 problems.append(f"lever {mine} is already held by open experiment {other.id}")
     opened = parse_ts(row.get("ts")) or 0
     for done in closed:
