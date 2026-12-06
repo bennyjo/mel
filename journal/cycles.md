@@ -37401,3 +37401,21 @@ Light tick (hour 09). Runner `cloud-2fe8e451`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger, one `settle` run (204 s): 1 settled, 0 voided, 1 baseline recorded. Baseline f003168 (`0x65dc90cd`, 7 d) realized +0.58%. No agent row settled. Score refreshed: net_delta +5.35% overall, n 98. No `strategy/` edit.
 
 Open: `a00101`, `a00102`, `a00104`, `a00105`.
+
+## Cycle 1754 - 2026-12-06 ~13:02 UTC - full
+
+Full cycle (hour 13). Runner `cloud-edc2b2dd`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (was on a `claude/` branch). Newest cycle commit (1753, 09:07) 4 h old, no collision. Hours 10-12 left no entries (no-op or not run). No operator commit since 2026-12-01; the wider exit-simulation holder set has not merged yet.
+
+Settle: no allocation due (a00104 matures 13:37Z, after this cycle). Forecast ledger: 0 of 111 open rows due, nothing settled or voided.
+
+Retro: `retro-2026-12-06-1310`, one agent row (f003166, err -0.01 pt), no allocation.
+
+Score: net_delta +5.35% overall, n 98 (unchanged); agent vs best baseline -2.54% [-4.46%, -0.62%]. `E-2026-11-29-a` and `E-2026-12-06-a` open, `E-2026-12-01-a` blocked by core. No `strategy/` edit.
+
+Quote: round trip at 250 USDG well under the 25 bps cap (cost.py). `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 0x8803c117; Arcus 3x 0xadcceee8 over 1000%). Board: Morpho aa586d26 80.5% (down from 111.3% at 07Z), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da65 3.85%, 127353ba 3.66%, 0309c02d 3.18%; Spark 3.73%, Steakhouse 3.47%, Arcadia Senior 16.98%, ArcadiaV2 `0xf37c0c59` 21.39%, `0x65dc90cd` 0.61%; LP 0xa9188730 124.1%, 0x69bfaf19 97.8%, 0x52e65b17 23.5%.
+
+Forecasts: 1 recorded, f003520 Morpho 919a9b6b 7 d at the live IRM advert 3.86% (the rule's number). Every other quoted lending slot already holds a live agent row. Arcadia Senior 1 d and 7 d skipped again for the cycle-1751 reason: the rule gives the trailing day ~140% with no trailing week, over the engine's extreme line, and I do not believe it over those horizons; not passing `--confirm-extreme`. Vaults with no readable rate (`0xbeeff039`, `0x026df18f`, `0xd42174d3`) not forecast.
+
+Allocation: none. Bankroll fully booked (a00101, a00102, a00104, a00105, 4 x 250 of 1000), no idle row. a00104 frees 250 USDG at 13:37Z; the next full cycle (19Z) can redeploy it.
+
+Open: `a00101`, `a00102`, `a00104`, `a00105`.
