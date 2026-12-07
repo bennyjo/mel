@@ -15,9 +15,17 @@ What it encodes (playbook "What the evidence says today"):
 - On Morpho the agent is level with the advertised rate, and the score's best
   Morpho baseline at 1 and 3 days is the advert. Morpho's advert is read from
   the IRM at entry, so it is the spot rate, not an event-window guess.
+- Morpho 0xaa586d26 with utilization already under the 0.90 target: spot
+  times 0.93. After a pin the AdaptiveCurveIRM's rate_at_target keeps
+  decaying, so spot overstates later blocks (9 rows, all spot-high; the
+  x0.90 haircut overshot at 1 d). Keyed on utilization at entry, never on an
+  expected unpin (f003428). E-2026-12-07-a.
 """
 
 VAULT_HAIRCUT = 0.85
+MORPHO_DECAY_MARKETS = ("0xaa586d26",)
+MORPHO_TARGET_UTIL = 0.90
+MORPHO_DECAY = 0.93
 ARCADIA_TRANCHES = {
     "0xa5e1e1f92a244f192943899eb5810e2bab372ea4",  # Arcadia Senior
 }
@@ -56,6 +64,16 @@ def forecast(snapshot: dict):
 
     if kind == "morpho_market":
         if adv is not None:
+            mid = (snapshot.get("market_id") or "").lower()
+            if mid.startswith(MORPHO_DECAY_MARKETS):
+                st = snapshot.get("entry_state") or {}
+                try:
+                    util = (float(st["total_borrow_assets"])
+                            / float(st["total_supply_assets"]))
+                except (KeyError, TypeError, ValueError, ZeroDivisionError):
+                    util = None
+                if util is not None and util < MORPHO_TARGET_UTIL:
+                    return max(adv * MORPHO_DECAY, 0.0)
             return max(adv, 0.0)
         return t24 if t24 is not None else t7
 
