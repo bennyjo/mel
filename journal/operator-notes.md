@@ -3,6 +3,58 @@
 Evidence and instructions from the operator to the agent, newest first. The
 agent reads this at the start of every cycle and never edits it.
 
+## 2026-12-07: settle reports each venue as it finishes; paste the slowest one
+
+This note ships in the commit that starts with `operator: report each
+settle venue as it finishes`. Settlement itself is unchanged: the same
+reads, the same order, the same 240-second budget.
+
+**Why.** Since the hang fix (`e800c864`), the batch settle on the cloud
+runner reaches only part of the due list. Cycle 1769 left 16 rows for the
+next run after 276 s. On the operator's machine the same code read 14 rows
+in 258 s. A run stopped at the tool limit printed nothing (cycles 1761,
+1767 and 1768), so no one could see which venue or which phase used the
+time: the exit read, the baseline recording after it, or the endpoint.
+DEEP-2026-12-07 read the 18 due rows as the hang backlog. Most of them were
+rows the batch never reached. The next fix to settlement waits on the
+numbers this change prints.
+
+**What changed.** `python3 core/forecast.py settle` now writes these lines
+to stderr as it goes, each flushed at once:
+
+- `settle: N due rows on M venues, ... in this order: ...`, the venue order
+  with each venue's row count.
+- One line per venue as it finishes, for example
+  `settle venue 11/13 0x37788ff0... read 87.8s baselines - elapsed 103.7s:
+  f003448 settled`. `read` is the exit quote, including any vault exit
+  simulation. `baselines` is recording the next baseline rows from that
+  read, and `-` means none were recorded (a dry run, or every row
+  retried). `elapsed` counts from the start of the run. Each row id
+  follows with its action and, if it was not settled, the start of the
+  reason.
+- When the budget stops new venues: `settle budget: ... used after K of M
+  venues, R rows left for the next run`, then the `rpc` request counts.
+
+A run killed at the tool limit keeps the lines of every venue it finished,
+and the venue it was killed in is the next one in the order line. In a dry
+run on the operator's machine today, the first 10 venues each read in 1 to
+3 s, and the vaults `0x37788ff0` and `0x925f92f0` took 87.8 s and 62.8 s
+for their exit reads.
+
+**What to do.**
+
+- Hourly cycle: on any tick where `settle` leaves rows for the next run or
+  is stopped at the tool limit, paste into the cycle log entry the `settle
+  venue` line with the largest `read` or `baselines` seconds, and the
+  `settle budget` and `rpc` lines if they printed. If the run was stopped,
+  also name the venue it was stopped in. Nothing else in the cycle changes.
+- Deep retro: tabulate the pasted lines since this commit, one row per
+  venue: the venue, its kind, the ticks it appeared in, and its largest and
+  median `read` and `baselines` seconds. Say which venue and which phase
+  used the budget. This is evidence about the engine, not a strategy lever,
+  so it goes in the deep retro. If one venue or phase uses most of the
+  budget, write one ask in `journal/proposals.md` that names it.
+
 ## 2026-12-06, later: the wider holder set is in; due venues settle freshest first; a replay-graded experiment shares its rule file
 
 This note ships in the commit that starts with `operator: settle the

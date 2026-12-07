@@ -19,10 +19,12 @@ so a path that quietly reads the chain fails here rather than in CI.
 
 from __future__ import annotations
 
+import io
 import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -93,6 +95,9 @@ class Case(unittest.TestCase):
         self._risk = forecast.RISK_PATH
         forecast.RISK_PATH = risk
         self.addCleanup(setattr, forecast, "RISK_PATH", self._risk)
+        quiet = redirect_stderr(io.StringIO())      # settle_due's progress lines
+        quiet.__enter__()
+        self.addCleanup(quiet.__exit__, None, None, None)
 
     def baselines(self, quote: dict, trailing: dict | None = None,
                   now: int | None = None) -> dict:
@@ -490,11 +495,19 @@ class TestSettleBudget(Case):
     def open_due(self) -> list[str]:
         return [r["id"] for r in forecast.due(self.rows(), self.now)]
 
+    def slow(self, quoter, seconds: float):
+        """A clock, and `quoter` taking `seconds` of it per venue read."""
+        now = [0.0]
+
+        def read(targets):
+            now[0] += seconds
+            return quoter(targets)
+        return read, lambda: now[0]
+
     def test_no_venue_starts_past_the_budget_and_the_rest_stay_due(self):
-        ticks = iter([0, 300])       # the first venue read takes five minutes
-        out = forecast.settle_due(self.path, now_ts=self.now, quoter=self.exits,
-                                  rebaseline=False, budget_seconds=240,
-                                  clock=lambda: next(ticks))
+        exits, clock = self.slow(self.exits, 300)   # each venue read takes five minutes
+        out = forecast.settle_due(self.path, now_ts=self.now, quoter=exits,
+                                  rebaseline=False, budget_seconds=240, clock=clock)
         self.assertEqual([r["action"] for r in out["results"]], ["settled"])
         self.assertEqual(out["deferred"], self.open_due())
         self.assertEqual(len(out["deferred"]), 1)
@@ -520,10 +533,9 @@ class TestSettleBudget(Case):
             read.append(forecast.venue_key(targets[0]))
             return self.exits(targets)
 
-        ticks = iter([0, 300])
-        out = forecast.settle_due(self.path, now_ts=self.now, quoter=recording,
-                                  rebaseline=False, budget_seconds=240,
-                                  clock=lambda: next(ticks))
+        slow, clock = self.slow(recording, 300)
+        out = forecast.settle_due(self.path, now_ts=self.now, quoter=slow,
+                                  rebaseline=False, budget_seconds=240, clock=clock)
         self.assertEqual(read, [forecast.venue_key(V3_QUOTE)])
         deferred = {r["id"]: r for r in self.rows() if r["id"] in out["deferred"]}
         self.assertEqual({r["kind"] for r in deferred.values()}, {"morpho_market"})
@@ -532,6 +544,41 @@ class TestSettleBudget(Case):
                                     rebaseline=False, budget_seconds=240)
         self.assertEqual(again["deferred"], [])
         self.assertEqual(read[1:], [forecast.venue_key(MORPHO_QUOTE)])
+
+    def test_each_finished_venue_is_reported_on_stderr_as_it_finishes(self):
+        """Cycles 1761, 1767 and 1768: a settle stopped at the tool limit
+        printed nothing, so no one could see which venue or phase used the
+        time. The order, each finished venue and the budget stop are written
+        as they happen."""
+        order = list(forecast.settle_order(forecast.due(self.rows(), self.now)))
+        exits, clock = self.slow(self.exits, 300)
+        err = io.StringIO()
+        with redirect_stderr(err):
+            out = forecast.settle_due(self.path, now_ts=self.now, quoter=exits,
+                                      budget_seconds=240, clock=clock)
+        lines = err.getvalue().splitlines()
+        settled = out["results"][0]["id"]
+        self.assertEqual(lines[0], f"settle: 2 due rows on 2 venues, 240s budget, "
+                                   f"in this order: {order[0]}(1) {order[1]}(1)")
+        self.assertRegex(lines[1], rf"^settle venue 1/2 {order[0]} read 300\.0s "
+                                   rf"baselines 0\.0s elapsed 300\.0s: {settled} settled$")
+        self.assertEqual(lines[2], "settle budget: 300.0s used after 1 of 2 venues, "
+                                   "1 rows left for the next run")
+        self.assertTrue(lines[3].startswith("rpc {"))
+        self.assertEqual(len(lines), 4)
+
+    def test_a_retried_row_reports_its_reason_and_no_baseline_time(self):
+        due = forecast.due(self.rows(), self.now)
+        with redirect_stderr(io.StringIO()) as err:
+            forecast.settle_due(self.path, now_ts=self.now, rebaseline=False,
+                                quoter=lambda targets: ({}, "endpoint timed out"))
+        lines = err.getvalue().splitlines()[1:]
+        self.assertEqual(len(lines), 2)
+        for line, key in zip(lines, forecast.settle_order(due)):
+            ids = forecast.settle_order(due)[key]
+            self.assertRegex(line, rf"^settle venue \d/2 {key} read \d+\.\ds baselines - "
+                                   rf"elapsed \d+\.\ds: {ids[0]} retry \(the exit quote "
+                                   rf"failed: endpoint timed out\)$")
 
     def test_equally_overdue_venues_keep_the_ledger_order(self):
         due = forecast.due(self.rows(), self.now)
@@ -548,12 +595,18 @@ class TestSettleBudget(Case):
                 raise KeyboardInterrupt("the tool limit")
             return self.exits(targets)
 
-        with self.assertRaises(KeyboardInterrupt):
+        with self.assertRaises(KeyboardInterrupt), redirect_stderr(io.StringIO()) as err:
             forecast.settle_due(self.path, now_ts=self.now, quoter=dies_on_the_second_venue,
                                 rebaseline=False)
         settled = [r for r in self.rows() if r["status"] == "settled"]
         self.assertEqual([r["id"] for r in settled], [calls[0][0]["id"]])
         self.assertEqual(self.open_due(), [calls[1][0]["id"]])
+        # The killed run still says how far it got, and so which venue it died in.
+        lines = err.getvalue().splitlines()
+        self.assertEqual(len(lines), 2)
+        self.assertTrue(lines[1].startswith(
+            f"settle venue 1/2 {forecast.venue_key(calls[0][0])} read "))
+        self.assertTrue(lines[1].endswith(f": {calls[0][0]['id']} settled"))
 
 
 class TestRowProblems(Case):

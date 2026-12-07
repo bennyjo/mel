@@ -997,7 +997,13 @@ def settle_due(path: Path = FORECASTS_PATH, row_id: str | None = None,
     `budget_seconds` no new venue starts; the rows left are reported as
     `deferred` and stay due for the next run, unsettled rather than guessed.
     Venues whose rows only just came due go first (`settle_order`).
-    `quoter` reads the exit quotes; tests hand in recorded ones."""
+    `quoter` reads the exit quotes; tests hand in recorded ones.
+
+    Progress goes to stderr as it happens, flushed, so a run stopped at the
+    tool limit still shows how far it got: the venue order first, then one
+    line per finished venue (`progress_line`), and the `rpc` stats when the
+    budget stops new venues. The venue in flight when a run is killed is the
+    one after the last finished line."""
     rows = load(path)
     if row_id:
         targets = [find(rows, row_id)]
@@ -1009,20 +1015,31 @@ def settle_due(path: Path = FORECASTS_PATH, row_id: str | None = None,
         return {"results": [], "baselines": None, "deferred": []}
 
     by_venue = settle_order(targets)
+    _progress(f"settle: {len(targets)} due rows on {len(by_venue)} venues, "
+              f"{budget_seconds:g}s budget, in this order: "
+              + " ".join(f"{k}({len(ids)})" for k, ids in by_venue.items()))
 
     started = clock()
     results: list[dict] = []
     recorded: list[dict] = []
     deferred: list[str] = []
-    for n, ids in enumerate(by_venue.values()):
-        if n and clock() - started >= budget_seconds:
-            deferred += ids
-            continue
+    order = list(by_venue.items())
+    for n, (key, ids) in enumerate(order):
+        spent = clock() - started
+        if n and spent >= budget_seconds:
+            deferred = [i for _, rest in order[n:] for i in rest]
+            _progress(f"settle budget: {spent:.1f}s used after {n} of {len(order)} "
+                      f"venues, {len(deferred)} rows left for the next run")
+            _progress(f"rpc {json.dumps(rpc.stats())}")
+            break
         if not dry_run:
             # The previous venue's baselines were appended to the file since.
             rows = load(path)
         group = [find(rows, i) for i in ids]
+        venue_started = clock()
         quotes, failure = (quoter or exit_quotes)(group)
+        read_seconds = clock() - venue_started
+        baseline_seconds = None
         done = []
         for row in group:
             quote = quotes.get(venue_key(row))
@@ -1031,18 +1048,40 @@ def settle_due(path: Path = FORECASTS_PATH, row_id: str | None = None,
             action, payload = settle_against(row, quote, now_ts)
             done.append(apply(row if not dry_run else dict(row), action, payload, now_ts))
         results += done
-        if dry_run or all(r["action"] == "retry" for r in done):
-            continue
-        save(rows, path)
-        if rebaseline and quotes:
-            fresh = [q for k, q in quotes.items() if k in {r["venue"] for r in done}]
-            if fresh:
-                recorded.append(record_baselines(fresh, path, now_ts=now_ts))
+        if not dry_run and any(r["action"] != "retry" for r in done):
+            save(rows, path)
+            if rebaseline and quotes:
+                fresh = [q for k, q in quotes.items() if k in {r["venue"] for r in done}]
+                if fresh:
+                    baseline_started = clock()
+                    recorded.append(record_baselines(fresh, path, now_ts=now_ts))
+                    baseline_seconds = clock() - baseline_started
+        _progress(progress_line(n + 1, len(by_venue), key, done, read_seconds,
+                                baseline_seconds, clock() - started))
 
     out = {"results": results, "baselines": _merged(recorded), "deferred": deferred}
     if dry_run:
         out["dry_run"] = True
     return out
+
+
+def progress_line(n: int, total: int, key: str, done: list[dict], read_seconds: float,
+                  baseline_seconds: float | None, elapsed: float) -> str:
+    """One finished venue, for the stderr progress of `settle_due`: where it
+    sat in the order, its seconds for the exit read and for recording the
+    next baselines ("-" when none were recorded), the run's seconds so far,
+    and each row's action, with the reason for any row not settled."""
+    base = "-" if baseline_seconds is None else f"{baseline_seconds:.1f}s"
+    actions = "; ".join(
+        f"{r['id']} {r['action']}"
+        + ("" if r["action"] == "settled" else f" ({str(r.get('reason', ''))[:120]})")
+        for r in done)
+    return (f"settle venue {n}/{total} {key} read {read_seconds:.1f}s "
+            f"baselines {base} elapsed {elapsed:.1f}s: {actions}")
+
+
+def _progress(line: str) -> None:
+    print(line, file=sys.stderr, flush=True)
 
 
 def _merged(parts: list[dict]) -> dict | None:
@@ -1246,7 +1285,8 @@ def main(argv: list[str] | None = None) -> int:
                 if out["deferred"]:
                     print(f"{len(out['deferred'])} due rows left for the next run, past the "
                           f"{args.budget_seconds:g}s budget: {' '.join(out['deferred'])}")
-            print(f"rpc {json.dumps(rpc.stats())}", file=sys.stderr)
+            if not out["deferred"]:          # else settle_due printed them at the budget stop
+                print(f"rpc {json.dumps(rpc.stats())}", file=sys.stderr)
             return 0
 
         if args.cmd == "status":
