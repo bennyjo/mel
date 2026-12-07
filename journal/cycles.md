@@ -37575,3 +37575,13 @@ Light tick (hour 9). Runner `cloud-70668172`, lease acquired; shallow clone unsh
 Settle: no allocation due. Forecast ledger: `core/forecast.py settle` ran 241 s; settled f003518, f003517 (price-driven baselines, not agent rows), f003510, f003508, f003507, f003504, f003503, f003502, f003505; 3 next baselines recorded. f003508 (agent, aa586d26 1 d) realized +61.73% vs forecast, err -49.61% (the IRM-advert point the deep retro already tracks as E-2026-12-07-a). 9 due rows left past the budget (f003220 f003501 f003506 f003500 f003448 f003361 f003444 f003358 f003463). Score: net_delta +6.68% overall, n 99. No `strategy/` edit.
 
 Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
+
+## Cycle 1771 - 2026-12-07 ~10:02-10:30 UTC - light
+
+Light tick (hour 10). Runner `cloud-6eafbdae`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (a397d1a). Newest cycle commit is older than 20 min, no collision.
+
+Settle: no allocation due. Forecast ledger: `core/forecast.py settle` was stopped at the 600 s tool limit (treated as failed, not retried); stopped in venue 3/5, `0x37788ff0` (the first of the 3 vault rows' venues in the order line). Written before the stop: f003220, f003501, f003506 settled (Morpho 0309c0, agent row f003506), f003500 voided (not exitable at the horizon: free liquidity at exit 370.79 USDG under 2.0 x 250). 4 due rows left (f003358 f003361 f003444 f003463, the long-overdue vault baselines). Score unchanged: net_delta +6.68% overall, n 99.
+
+Slowest settle venue lines (operator-notes 2026-12-07): venue 1/5 0x9d53d5e3 (0309c0) `read 4.2s baselines 78.6s elapsed 83.1s`; venue 2/5 0x9d53d5e3 (7c820d) `read 2.9s baselines 75.3s elapsed 161.5s`. The baselines phase, not the exit read, used the time on both. No `settle budget` or `rpc` line printed (killed first).
+
+No `strategy/` edit. Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
