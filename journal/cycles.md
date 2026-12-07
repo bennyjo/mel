@@ -37499,3 +37499,11 @@ Forecasts: 1 recorded, f003530 Spark Savings 1 d at 3.77% (the rule: vault trail
 Allocated: nothing. The bankroll is fully deployed (a00101, a00102, a00105, a00106), so I opened no idle row.
 
 Open: `a00101` (Spark, matures ~12 h), `a00102`, `a00105`, `a00106` (aa586d26, matures ~18 h; the advert has fallen from 57.45% to 40.10% since entry).
+
+## Cycle 1763 - 2026-12-07 ~02:05-02:20 UTC - light
+
+Light tick (hour 2). Runner `cloud-d0ab5a5c`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (ac41aa8). Newest cycle commit (1762, 01:26) 36 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: batch `core/forecast.py settle` ran to completion (393 s): f003390 settled among others, f003477 (Arcadia Global Dollar 1 d baseline) voided, not exitable at the horizon (simulated 500 USDG withdraw reverted for every holder), 1 next baseline recorded. 8 due rows left past the budget (f003452 f003389 f003449 f003448 f003361 f003444 f003358 f003463). Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit.
+
+Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
