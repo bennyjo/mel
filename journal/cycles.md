@@ -37475,3 +37475,11 @@ Light tick (hour 20). Runner `cloud-435e896c`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger: 11 of 112 open rows due. `core/forecast.py settle --id f003460` and `--id f003462` each hit a 120 s timeout with no output (fourth tick running the post-merge vault hang). One baseline vault row (share price 1.005981 to 1.005996, realized +0.53%, hold 1483 min) did settle and was written to `journal/forecasts.jsonl` before the kill; 0 voided, 0 recorded otherwise. Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit.
 
 Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
+
+## Cycle 1761 - 2026-12-07 ~00:05 UTC - light
+
+Light tick (hour 0). Runner `cloud-c828becc`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (01ec71d, includes the e800c864 wall-time bound on the exit-simulation holder scan). Newest cycle commit (1760, 20:07) far older than 20 min, no collision.
+
+Settle: no allocation due. Forecast ledger: 10 of 111 open rows due. `core/forecast.py settle --budget-seconds 240` still printed nothing and was killed at 500 s by `timeout`, but it rewrote one line of `journal/forecasts.jsonl` before the kill (one row settled by the engine; none voided or recorded that I can see). The hang persists after the e800c864 fix, fifth tick running. Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit.
+
+Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
