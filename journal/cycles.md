@@ -37603,3 +37603,21 @@ Settle: no allocation due. Forecast ledger: `core/forecast.py settle` ran 339 s 
 Slowest settle venue line (operator-notes 2026-12-07): venue 1/1 `0xd42174d3` `read 265.2s baselines 73.6s elapsed 339.0s`; the exit read used most of the time. rpc: 496 http requests, 11824 rpc calls, 0 retries, 0 rate-limited, wall 279.0s. No `settle budget` line printed.
 
 Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
+
+## Cycle 1774 - 2026-12-07 ~13:02-13:55 UTC - full
+
+Full cycle (hour 13). Runner `cloud-57fd65d4`, lease acquired after the shallow clone was unshallowed and `main` reset onto `origin/main` (84a2107). The newest cycle commit (1773, 12:08) was 54 min old, so no collision.
+
+Settle: nothing was due at the start. `a00101` (Spark, 7 d) matured at 13:37 and settled in this cycle: net 0.150758 USDG, realized 3.19% against a 3.16% forecast. Forecast ledger: 0 of 101 open rows due, nothing settled or voided. Score: net_delta +6.68% overall, n 99 (before a00101).
+
+Retro: `journal/retro-2026-12-07-1330.md`. It covers a00101 and the nine agent rows that light ticks 1769-1771 settled. The only real miss was f003508 (aa586d26 1 d, 111.3% forecast against 61.7% realized; the pin broke). It goes to the deep retro under E-2026-12-07-a. No `strategy/` edit.
+
+Quote: the round trip at 250 USDG is 1.7 bps for Morpho, 5.2 for a vault and 6.3 for an LP, all under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000` recorded 0 baselines (54 live) and skipped 2 venues (uniswap_v2 0x8803c117, and Arcus 3x 0xadcceee8 for being over 1000%). Board: Morpho aa586d26 26.64% at util 0.706 (it was 59% at util 0.91 at 07Z), 1efd13 4.96%, 919a9b 3.86%, c845da 3.85%, 127353 3.66%, 0309c0 3.18%; Arcadia Senior advert 28.6%, Spark 3.73%, Steakhouse 3.50%. The venue record was last quoted 2026-12-05T13:09Z, inside three days, so no refresh.
+
+Forecasts: 9 recorded (f003564-f003572), all from `strategy/forecast_rule.py`. Morpho 1 d: c845da 3.855%, 919a9b 3.864%, 1efd13 4.956%, 0309c0 3.184% (also at 7 d), 127353 3.661%, and aa586d26 24.78% (spot × 0.93, util under target). Vault 1 d: Steakhouse 3.646% and 0x65dc90cd 0.508%. All other slots already held live agent rows. Arcadia Senior was skipped because it has no trailing rate. The record calls ran about 65-180 s each, and two vault records went past the 600 s tool limit in one batch. The harness moved that batch to the background; I waited for it in the foreground before going on.
+
+Allocated: `a00107` Spark Savings USDG, 250 USDG at 7 d, gross 3.77% (the rule's trailing-24h number), forecast net 6.06 bps. Refused or skipped: Morpho, because a00102 and a00106 already fill the 50% venue share. Steakhouse at 7 d sits under Spark's rate. Vaults at 1 d or 3 d do not clear the cost (break-even is 21% at 1 d and 6.6% at 3 d). The bankroll is fully deployed, so there is no idle row.
+
+Chain: Morpho aa586d26 is unpinned (util 0.706, 26.6% advert).
+
+Open: `a00102`, `a00105`, `a00106` (matures ~19Z), `a00107`.
