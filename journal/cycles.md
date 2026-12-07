@@ -37483,3 +37483,19 @@ Light tick (hour 0). Runner `cloud-c828becc`, lease acquired; shallow clone unsh
 Settle: no allocation due. Forecast ledger: 10 of 111 open rows due. `core/forecast.py settle --budget-seconds 240` still printed nothing and was killed at 500 s by `timeout`, but it rewrote one line of `journal/forecasts.jsonl` before the kill (one row settled by the engine; none voided or recorded that I can see). The hang persists after the e800c864 fix, fifth tick running. Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit.
 
 Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
+
+## Cycle 1762 - 2026-12-07 ~01:03-01:40 UTC - full
+
+Full cycle (hour 1). Runner `cloud-7ca94aa6`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (12fbd97, was on a `claude/` branch). Newest cycle commit (1761, 00:11) 51 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: batch `core/forecast.py settle` ran to completion twice under the 600 s tool timeout (327 s, 357 s): the first batch runs to finish since the 15:47Z holder-set merge, so the `e800c864` bound works when run as the operator asked. Across both: 8 settled (6 agent: f003209, f003384-f003388; 2 baseline LP rows), 4 voided (f003457 and f003360/f003459: inconclusive vault exit simulations; f003473 Morpho aba3ac: 55.49 USDG free at exit, under 2x 250), 6 next baselines recorded. 7 due rows still left past the budget (f003452 f003449 f003448 f003361 f003444 f003358 f003463), all long-overdue vault rows that the new settle order reads last. Score before the second batch: net_delta +6.68% overall, n 99 (allocation ledger unchanged).
+
+Retro: `journal/retro-2026-12-07-0110.md`. No allocation settled; 7 agent rows. Five off-pin Morpho rows and Spark 1 d were within 0.06 points of the rule. One big miss: `f003388` aa586d26 3 d, 23.09% vs 101.30%, because the market pinned again inside the window. Evidence for the utilization-keyed Morpho candidate, left for the deep retro. No `strategy/` edit.
+
+Quote: round trip at 250 USDG 0.3 bps Morpho, 1.0 bps vault, 2.2 bps LP, well under the 25 bps cap. The first `quote --rank-by depth --top 20 --min-depth 25000` died at `http.client.IncompleteRead` (the connection dropped mid-transfer, no rows written); the retry finished with 1 baseline recorded, 53 live, 2 skipped (uniswap_v2 0x8803c117; Arcus 3x 0xadcceee8 over 1000%). Board: Morpho aa586d26 40.10% at util 0.878 (57.45% at the a00106 entry), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da 3.85%, 127353 3.66%, 0309c0 3.18%; Arcadia Senior advert 28.6%, Global Dollar 21.4% (blocked), Spark 3.73%, Steakhouse 3.48%. Venue record last quoted 2026-12-05T13:09Z, inside three days, no refresh.
+
+Forecasts: 1 recorded, f003530 Spark Savings 1 d at 3.77% (the rule: vault trailing 24h from the f003524 baseline). Every other quoted lending slot already held a live agent row. I skipped Arcadia Senior 1 d and 7 d for the cycle-1751 reason: its newest baseline (f003485, 04Z yesterday) has the trailing day at 140% and no trailing week. Vaults with no readable rate were not forecast.
+
+Allocated: nothing. The bankroll is fully deployed (a00101, a00102, a00105, a00106), so I opened no idle row.
+
+Open: `a00101` (Spark, matures ~12 h), `a00102`, `a00105`, `a00106` (aa586d26, matures ~18 h; the advert has fallen from 57.45% to 40.10% since entry).
