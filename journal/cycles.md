@@ -37539,3 +37539,23 @@ Light tick (hour 6). Runner `cloud-0bcf58f2`, lease acquired; shallow clone unsh
 Settle: no allocation due. Forecast ledger: `core/forecast.py settle` did not finish inside the 600 s tool limit and was stopped (treated as failed, not retried). It had already written some venues before the stop: 8 due rows before, 6 after. Remaining due: f003448 f003361 f003444 f003358 f003463 and the newest f0034xx baselines; the next tick picks them up. Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit. `E-2026-12-01-a` close row still owed to the next full cycle (07Z).
 
 Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
+
+## Cycle 1768 - 2026-12-07 ~07:02-07:40 UTC - full
+
+Full cycle (hour 7). Runner `cloud-fc0e9aad`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (09076ee). Newest cycle commit (1767, 06:13) 49 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 6 of 104 open rows due before the run. The batch `core/forecast.py settle` printed nothing and was stopped by `timeout 560` (treated as failed, not retried, so the quote could run). It had written one row before the stop: f003499 (Grove x Steakhouse 1 d baseline) settled at 0.00%, with next baselines on 0x9d53d5e3 coming due meanwhile. Still due: f003358 f003361 f003444 f003448 f003463 (the long-overdue vault rows) and f003500-f003502. The batch has now overrun its 240 s budget on 2 of the last 2 ticks, which is the single-venue case the e800c864 note describes. Score unchanged: net_delta +6.68% overall, n 99.
+
+Experiments: appended the `E-2026-12-01-a` close row, `outcome: unblocked`, as operator-notes 2026-12-06 asked (PR 15 at 7677c27a, time bound at e800c864, freshest-first settle order). Validate passes.
+
+Retro: `journal/retro-2026-12-07-0720.md`. Covers f003389 (Steakhouse 3 d, 3.40% vs 3.67%) and f003390 (Spark 3 d, 3.79% vs 3.81%). No `strategy/` edit.
+
+Quote: round trip at 250 USDG 0.3 bps Morpho, 1.1 bps vault, 2.2 bps LP, under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 0x8803c117; Arcus 3x 0xadcceee8 over 1000%). Board: Morpho aa586d26 59.26% at util 0.910 (40.10% at 01Z), 1efd13a2 4.96%, 919a9b6b 3.86%, c845da 3.84%, 127353 3.66%, 0309c0 3.18%; Arcadia Senior advert 28.6%, Global Dollar 21.4% (blocked), Spark 3.73%, Steakhouse 3.49%. Venue record last quoted 2026-12-05T13:09Z, inside three days, no refresh.
+
+Forecasts: 8 recorded, all from `strategy/forecast_rule.py`: Morpho 3 d f003547 (0309c0 3.18%), f003548 (1efd13 4.96%), f003549 (919a9b 3.86%), f003550 and 7 d f003551 (c845da 3.84%), f003552 (aa586d 59.26%); vault 3 d f003553 (Steakhouse 3.68%) and f003554 (Spark 3.77%). Every other slot already held a live agent row and was refused, as designed. I skipped Arcadia Senior (no trailing day or week in its newest baseline, the cycle-1751 reason). Vaults with no readable rate got no forecast. The aa586d26 advert read 30.39% at the record call's own read, about ten minutes after the quote's 59.26%. The row stands at 59.26% as recorded. The point is in the retro for the deep retro.
+
+Allocated: nothing. The bankroll is fully deployed (a00101, a00102, a00105, a00106), so I opened no idle row.
+
+Chain: Morpho aa586d26's IRM advert halved (59% to 30%) within about ten minutes at util about 0.91. This market moves faster than the six-hour full-cycle cadence.
+
+Open: `a00101` (Spark, matures ~6 h), `a00102`, `a00105`, `a00106` (aa586d26, matures ~12 h).
