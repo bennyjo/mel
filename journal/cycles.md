@@ -37641,3 +37641,25 @@ Settle: no allocation due. Forecast ledger: `core/forecast.py settle` had 1 due 
 Slowest settle venue line: venue 1/1 `0x0053333fcaff9486fa55877044f09137c1a52530` `read 400.2s baselines - elapsed 400.3s`; the exit read used all of it and went past the 240 s budget. rpc: 507 http requests, 12269 rpc calls, 0 retries, 0 rate-limited, wall 339.4s. No `settle budget` line printed.
 
 Open: `a00102`, `a00105`, `a00106`, `a00107`. Bankroll fully deployed.
+
+## Cycle 1777 - 2026-12-07 ~19:02-19:25 UTC - full
+
+Full cycle (hour 19). Runner `cloud-ebb3b0b7`, lease acquired; the shallow clone was unshallowed and `main` reset onto `origin/main` (c4127bf). The newest commit on origin was the 18:07 `cycle no-op` RPC line, not a `cycle N:` commit, and the last cycle commit (1776) was about 2 h old, so no collision.
+
+Settle: nothing was due at the start. `a00106` (Morpho aa586d26, 1 d) matured at 19:22 and settled in this cycle: net 0.209160 USDG, realized 35.69% against a 55.60% forecast. The rate fell from 57% to 27% as utilization went from 0.909 to 0.717. Forecast ledger: two `settle` runs. They settled 2 baseline rows: f003521 (aa586d26 1 d, realized 37.71%) and f003522 (c845da 1 d, 3.84%). They recorded 2 baselines (f003573, f003574) and voided none. f003407 (0x0053333f 3 d) stayed open both times because its exit simulation was inconclusive. Score: net_delta +6.35% overall, n 101, after a00106.
+
+Slowest settle venue lines, per the operator's 2026-12-07 note:
+- Run 1: `settle venue 2/2 0x0053333fcaff9486fa55877044f09137c1a52530 read 390.9s baselines - elapsed 480.2s`. rpc: 629 http requests, 14922 rpc calls, 0 retries, 0 rate-limited, wall 404.4s.
+- Run 2: `settle venue 2/2 0x0053333f... read 279.4s baselines - elapsed 356.9s`. rpc: 504 http, 11862 rpc calls, wall 296.1s.
+
+The Morpho venues also spent 85.3 s and 73.8 s on `baselines` after reads of about 3.5 s. Neither run printed a `settle budget` line. The 0x0053333f exit read alone overran the 240 s budget again (it read 400.2 s in cycle 1776), and it has never settled f003407.
+
+Retro: `journal/retro-2026-12-07-1925.md` covers a00106 (a rate miss: the decay branch keys on utilization under 0.90 at entry, and entry was 0.909) and f003404 (Arcadia Senior 3 d, 10.38% against 45.00% realized, because the weekly lump landed inside the window). Both go to the deep retro. E-2026-12-07-a holds `strategy/forecast_rule.py`, so there is no `strategy/` edit.
+
+Quote: the round trip at 250 USDG is 0.3 bps for Morpho, 1.0 bps for a vault and 2.2 bps for an LP, all under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000` recorded 0 baselines (54 live) and skipped 2 venues (uniswap_v2 0x8803c117, and Arcus 3x 0xadcceee8, which is over 1000%). Board: Morpho aa586d26 27.08% at util 0.717, 1efd13 4.96%, 919a9b 3.86%, c845da 3.85%, 127353 3.66%, 0309c0 3.18%; Spark 3.73%, Steakhouse 3.50%, Arcadia Senior event advert 65.2%. The venue record was last quoted 2026-12-05T13:09Z, inside three days, so no refresh.
+
+Forecasts: 0 recorded. Every agent slot on the quoted, filtered venues already holds a live row. Arcadia Senior (no open agent row) was skipped again because it has no trailing rate. Its 65% advert is inferred from events, and the rule's fallback of advert x0.85 (55%) is not a number I believe.
+
+Allocated: `a00108`, Morpho aa586d26, 250 USDG at 1 d, gross 25.17% (the rule's spot x0.93, util under target), forecast net 5.82 bps. Free liquidity is about 220k USDG. Skipped: the steady Morpho markets and vaults (about 1.3 bps a day against 5.8 here). The bankroll is fully deployed, so there is no idle row.
+
+Open: `a00102` (matures ~+1 d), `a00105`, `a00107`, `a00108`.
