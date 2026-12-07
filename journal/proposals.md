@@ -41,6 +41,11 @@ supports it. See operator note 2026-11-25.
   realized +229.9%: the pin held through the day and spot (-33 pts) beat the
   agent's override to 90%. The decay rule must key on utilization already
   under target, never on an expected unpin. (DEEP-2026-12-06)
+  Counter-row: `f003388` (3 d) opened at util 0.707, spot 23.09%, realized
+  +101.30%: the market re-pinned mid-hold, so the decay forecast (21.5%)
+  misses by 1.6 pts more than spot. Opened as `E-2026-12-07-a` (spot x0.93
+  when entry util < 0.90), replay `vs HEAD older +0.03% [-0.03%, +0.08%]
+  ties, newer -0.06% [-0.10%, -0.01%] beats`. (DEEP-2026-12-07)
 - Arcadia Senior 0xa5e1e1f9 lumpy-vault 1 d fallback. Row `f002898` (1 d).
   Miss: forecast 42.49%, realized 21.15%, -21.34 pts. Mechanism: with no
   trailing-24h read the rule falls back to t7d, which carries the vault's
@@ -78,6 +83,10 @@ supports it. See operator note 2026-11-25.
   covered by `E-2026-12-06-a`. The fixable part is the t7d fallback at 1 d
   when no trailing day reads (`f002898`), a forecast_rule.py change after
   `E-2026-11-29-a` closes 2026-12-13. (DEEP-2026-12-06)
+  Replayed (min(t7d, advert) at < 7 d when no trailing day reads): `replay
+  PASS ... vs HEAD older -0.00% [-0.01%, +0.00%] ties, newer -0.16% [-0.37%,
+  +0.04%] ties`. Ranked 1st of the waiting candidates; next to open once the
+  cap allows. (DEEP-2026-12-07)
 - Arcadia Senior 0xa5e1e1f9 7 d horizon uses t24h. Rows `a00094` (7.59% vs
   38.26% net realized), `a00090` (12.7% vs 49.1%), `a00082` (11.5% vs 24.9%).
   Mechanism: a 7 d window always holds one weekly share-price lump, so the
@@ -96,6 +105,9 @@ supports it. See operator note 2026-11-25.
   gross from t24h (t7d 3.85%, advert 3.79%), realized 3.53%, -0.55 pts.
   Candidate: at 7 d, min(t24h, t7d) when t24h runs above the week.
   (retro-2026-11-29-1335)
+  Replayed (non-Arcadia vaults, min(t24h, t7d) at >= 7 d): `replay PASS
+  ... vs HEAD older +0.03% [-0.01%, +0.08%] ties, newer -0.00% [-0.00%,
+  +0.00%] ties`. No gain in either half; ranked 2nd, low value. (DEEP-2026-12-07)
 
 ## 2026-11-28, deep retro: inconclusive exit simulations now void more agent rows than the blocked venue
 
