@@ -37593,3 +37593,13 @@ Light tick (hour 11). Runner `cloud-147889cd`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger: `core/forecast.py settle` ran 443 s (inside the 600 s tool limit; budget stopped new venues). Venue 1/2 `0x925f92f0` read 370.7 s, baselines 72.5 s: f003361 and f003444 voided (not exitable at the horizon: simulated 500 USDG withdraw reverted for every holder tried). 2 next baselines recorded. 2 due rows left (f003358 f003463, venue `0xd42174d3`, long-overdue baselines). Here the exit read, not the baselines, used the time (370.7 s). Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit.
 
 Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
+
+## Cycle 1773 - 2026-12-07 ~12:02-12:15 UTC - light
+
+Light tick (hour 12). Runner `cloud-6fe3b23c`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (ec11c11). Newest cycle commit (1772, 11:10) 52 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: `core/forecast.py settle` ran 339 s (inside the tool limit), 1 venue `0xd42174d3`: f003358 and f003463 voided (exit simulation inconclusive: no recent depositor still holds shares), 2 next baselines recorded. No due rows left. Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit.
+
+Slowest settle venue line (operator-notes 2026-12-07): venue 1/1 `0xd42174d3` `read 265.2s baselines 73.6s elapsed 339.0s`; the exit read used most of the time. rpc: 496 http requests, 11824 rpc calls, 0 retries, 0 rate-limited, wall 279.0s. No `settle budget` line printed.
+
+Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
