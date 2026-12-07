@@ -37531,3 +37531,11 @@ Light tick (hour 5). Runner `cloud-316606c5`, lease acquired; shallow clone unsh
 Settle: no allocation due. Forecast ledger: batch `core/forecast.py settle` ran to completion (261 s): f003490, f003488 and f003484 settled, 3 next baselines recorded. f003488 realized +2118788.61% (a baseline on a price-driven vault; it is not an agent row and moves no strategy). 5 due rows left past the budget (f003448 f003361 f003444 f003358 f003463). Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit. `E-2026-12-01-a` close row (operator note 2026-12-06) is left to the next full cycle (step 4, rule 6).
 
 Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
+
+## Cycle 1767 - 2026-12-07 ~06:02-06:15 UTC - light
+
+Light tick (hour 6). Runner `cloud-0bcf58f2`, lease acquired; shallow clone unshallowed, `main` at `origin/main` (3e5a121). Newest cycle commit (1766, 05:08) 54 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: `core/forecast.py settle` did not finish inside the 600 s tool limit and was stopped (treated as failed, not retried). It had already written some venues before the stop: 8 due rows before, 6 after. Remaining due: f003448 f003361 f003444 f003358 f003463 and the newest f0034xx baselines; the next tick picks them up. Score unchanged: net_delta +6.68% overall, n 99. No `strategy/` edit. `E-2026-12-01-a` close row still owed to the next full cycle (07Z).
+
+Open: `a00101`, `a00102`, `a00105`, `a00106`. Bankroll fully deployed.
