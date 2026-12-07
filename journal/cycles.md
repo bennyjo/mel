@@ -37621,3 +37621,13 @@ Allocated: `a00107` Spark Savings USDG, 250 USDG at 7 d, gross 3.77% (the rule's
 Chain: Morpho aa586d26 is unpinned (util 0.706, 26.6% advert).
 
 Open: `a00102`, `a00105`, `a00106` (matures ~19Z), `a00107`.
+
+## Cycle 1775 - 2026-12-07 ~14:02-14:10 UTC - light
+
+Light tick (hour 14). Runner `cloud-b5b00165`, lease acquired; shallow clone unshallowed, `main` reset onto `origin/main` (aa6a5d2). The newest cycle commit (1774, 13:53) was 9 min old, so the collision guard also made this a light tick.
+
+Settle: no allocation due. Forecast ledger: `core/forecast.py settle` settled f003404 (agent, `0xa5e1e1f9` 3 d): realized +45.00% against agent +34.62% forecast error (adv +33.37%, t24h +19.75%), so the rate came in above forecast and the haircut rule undershot. 0 voided, 0 baselines recorded. Score: net_delta +6.61% overall, n 100. No `strategy/` edit; f003404 goes to the next full cycle's retro paragraph.
+
+Slowest settle venue line: venue 1/1 `0xa5e1e1f9` `read 187.9s baselines 0.1s elapsed 188.2s`. rpc: 260 http requests, 6162 rpc calls, 0 retries, 0 rate-limited, wall 156.8s.
+
+Open: `a00102`, `a00105`, `a00106`, `a00107`. Bankroll fully deployed.
