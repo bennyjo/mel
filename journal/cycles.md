@@ -37693,3 +37693,17 @@ Settle: no allocation due. Forecast ledger: 0 settled, 1 voided, 1 recorded. f00
 Slowest settle venue line: `settle venue 1/1 0x0053333fcaff9486fa55877044f09137c1a52530 read 424.0s baselines 82.7s elapsed 506.9s`. No `settle budget` line printed. rpc: 621 http requests, 14898 rpc calls, 1 retry, 0 rate-limited, wall 431.48s. The exit read of this one vault is the whole run (3 ticks in a row).
 
 Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
+
+## Cycle 1781 - 2026-12-08 ~01:02-01:15 UTC - full
+
+Full cycle (hour 01). Runner `cloud-26d86a3f`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (816547a). Newest cycle commit (1780, 23:11) was about 2 h old, no collision.
+
+Settle: no allocation due; forecast ledger 0 of 109 open rows due, so 0 settled, 0 voided, 0 recorded by settle. Score: net_delta +6.35% overall, n 101, unchanged. No retro: nothing has settled since retro-2026-12-07-1925 except baseline rows. No `strategy/` edit (three experiments open; nothing new to act on).
+
+Quote: the round trip at 250 USDG is 0.3 bps for Morpho, 1.0 bps for a vault and 2.3 bps for an LP, all under the 25 bps cap. `quote --rank-by depth --top 20 --min-depth 25000` recorded 0 baselines (54 live) and skipped 2 venues (uniswap_v2 0x8803c117; Arcus 3x 0xadcceee8, over 1000%). Board: Morpho aa586d26 26.87% at util 0.717, 1efd13 4.96%, 919a9b 3.86%, c845da 3.72%, 127353 3.66%, 0309c0 3.18%; Spark 3.73%, Steakhouse 3.51%, Arcadia Senior event advert 65.2% (0 idle assets of 65.8k), Arcadia Debt 17.9%. The venue record was last quoted 2026-12-05T13:09Z, inside three days, so no refresh.
+
+Forecasts: 0 recorded. Every horizon on the six Morpho markets, Steakhouse, Spark and 0x65dc90cd still holds a live agent row. Arcadia Senior (1/3/7 d free) skipped again: no trailing rate in the quote, so the rule falls back to advert x0.85 (55%), not a number I believe, and it holds 0 idle assets. Arcadia Debt 1 d is in `blocked_venues`.
+
+Allocated: nothing. The bankroll is fully deployed (`a00102`, `a00105`, `a00107`, `a00108`, 4 x 250 USDG), so there is no room and no idle row.
+
+Open: `a00102` and `a00108` (Morpho, mature ~+18 h), `a00105` (Arcadia Senior, ~+4.8 d), `a00107` (Spark, ~+6.5 d).
