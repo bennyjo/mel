@@ -37757,3 +37757,19 @@ Settle: no allocation due. Forecast ledger: run 1 stopped after one venue (`0x02
 Slowest settle venue line: `0x026df18f read 388.7s baselines - elapsed 541.4s` (run 2), `378.3s` (run 1). rpc run 2: 750 http, 17623 rpc calls, 0 retries, wall 450.8s. `0x026df18f` (f003534) still heads the settle order and eats the budget every run.
 
 Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
+
+## Cycle 1787 - 2026-12-08 ~07:02-07:45 UTC - full
+
+Full cycle (hour 07). Runner `cloud-433641d7`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (95867ef). Newest cycle commit (1786, 06:18) was about 45 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: batch run 1 stopped after one venue (`0x026df18f read 378.0s`, f003534 retried, exit simulation inconclusive); batch run 2 settled f003546 (`0xbeeff039`, `read 84.0s baselines 71.9s`) and retried f003534 again (`read 370.7s`, elapsed 526.9s). `settle budget: 526.9s used after 2 of 9 venues, 8 rows left`; rpc run 2: 756 http, 18023 rpc calls, 0 retries, wall 435.7s. Then by `--id`: settled f003262 (agent, Morpho 127353 7 d, realized 3.66% vs 2.87% forecast), f003545, f003530 (agent, Spark 1 d, 3.82% vs 3.77%; `read 164.6s`), f003533, f003532; voided f003531 (Morpho aba3ac, free liquidity at exit 55.5 USDG under 2 x 250). Left due: f003534, f003529, f003528 (vaults with inconclusive-exit history). Totals: 6 settled, 1 voided. Proposal written for the `0x026df18f` stall. Score: net_delta +6.35% overall, n 101, unchanged.
+
+Retro: `journal/retro-2026-12-08-0730.md` (two agent rows; f003262 a rate miss low on a market pinned at target). No `strategy/` edit: three experiments open (all COLLECTING) and the evidence touches `strategy/forecast_rule.py`, which E-2026-12-07-a holds.
+
+Quote: `core/cost.py` round trip at 250 USDG is 1.6 bps Morpho, 5.1 bps vault, 6.3 bps LP, all under the 25 bps cap (about five times cycle 1781's, gas price up). Venue record refreshed (329 rows; last quote was 2026-12-05T13:09Z, near the three-day line). `quote --rank-by depth --top 20 --min-depth 25000`: 3 baselines recorded, 51 live, 2 skipped (uniswap_v2 `0x8803c117`; Arcus 3x `0xadcceee8` at +14407%). Board: Morpho aa586d26 26.65% at util 0.717, 1efd13 4.96%, 919a9b 3.86%, c845da 3.86%, 127353 3.66%, 0309c0 3.18%; Spark 3.73%, Steakhouse 3.51%, Arcadia Senior advert 65.2%.
+
+Forecasts: 2 recorded, f003594 (Morpho 127353 7 d, 3.66%, IRM spot at util 0.906) and f003595 (Spark 1 d, 3.82%, trailing day from f003530). Every other researched horizon still holds a live agent row.
+
+Allocated: nothing. The bankroll is fully deployed (`a00102`, `a00105`, `a00107`, `a00108`, 4 x 250 USDG), so there is no room and no idle row.
+
+Open: `a00102` and `a00108` (Morpho, mature ~+12 h), `a00105` (Arcadia Senior, ~+4.5 d), `a00107` (Spark, ~+6.3 d).

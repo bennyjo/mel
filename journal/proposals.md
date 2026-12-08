@@ -1588,3 +1588,18 @@ one an hour. Ask: bound the holder scan by wall time (or check the budget
 inside a venue), so a slow scan comes back inconclusive instead of
 stalling the run. Allocation settles are not affected yet; `a00101`
 (`0xde770c84`) matures in about 18 h and will need the same exit simulation.
+
+## 2026-12-08 (cycle 1787): `0x026df18f` (f003534) heads every batch settle and uses the whole budget
+
+Since about cycle 1782 the baseline row f003534 (vault `0x026df18f`, 1 d)
+has been retried in every `core/forecast.py settle` run, cycles 1782 to 1787,
+two runs a tick. Each exit read takes 370 to 390 s (`settle venue ...
+0x026df18f read 378.0s`, `370.7s` this cycle) and ends "exit simulation
+inconclusive: none of the 8 largest recent depositors or the 12 other
+addresses most recently credited its shares still hold". The 240 s budget
+is checked only between venues, so one venue uses the whole run and 7 to 8
+rows wait behind it every hour. This cycle the two agent rows behind it
+(f003262, due about 6 h; f003530) settled only by `--id`. Ask: bound one
+venue's exit read by the remaining budget, or move a venue whose last retry
+was inconclusive to the end of the order. The row is not voided, and should
+not be by hand.
