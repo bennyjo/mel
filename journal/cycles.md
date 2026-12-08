@@ -37791,3 +37791,13 @@ Settle: no allocation due. Forecast ledger: 3 baseline rows due, one batch run, 
 Slowest settle venue line: `0x9d53d5e3 read 4.6s baselines 79.6s elapsed 84.4s`. No stop, no rows left. rpc: 136 http, 2730 rpc calls, 0 retries, wall 74.4s. The `0x026df18f` stall at the head of the order is gone since 1788 voided f003534.
 
 Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
+
+## Cycle 1790 - 2026-12-08 ~11:02-11:15 UTC - light
+
+Light tick (hour 11). Runner `cloud-b9e5f8b2`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (a6e8526). Newest cycle commit (1789, 10:04) was about 1 h old, no collision.
+
+Settle: no allocation due. Forecast ledger: 3 baseline rows due, one batch run stopped by the budget after 1 of 3 venues. f003560 (`0x925f92f0`) voided, not exitable at the horizon (simulated withdraw of 500 USDG reverted for every holder tried), 1 baseline recorded. f003558 and f003559 (`0x9d53d5e3`) stay due for the next run. Score: net_delta +6.35% overall, n 101, unchanged. No retro (light tick, no allocation or agent row settled), no `strategy/` edit.
+
+Slowest settle venue line: `0x925f92f0 read 384.3s baselines 74.1s elapsed 458.7s`. `settle budget: 458.7s used after 1 of 3 venues, 2 rows left for the next run`. rpc: 624 http, 14919 rpc calls, 0 retries, wall 383.3s. The exit read of vault `0x925f92f0` used the whole budget.
+
+Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
