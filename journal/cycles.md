@@ -37829,3 +37829,13 @@ Forecasts: 1 recorded, f003609 (Morpho c845da 1 d, 3.85%, IRM spot at util 0.898
 Allocated: nothing. The bankroll is fully deployed (`a00102`, `a00105`, `a00107`, `a00108`, 4 x 250 USDG), so there is no room and no idle row. `a00102` and `a00108` mature in about 6 h.
 
 Open: `a00102`, `a00105`, `a00107`, `a00108`.
+
+## Cycle 1793 - 2026-12-08 ~14:02-14:20 UTC - light
+
+Light tick (hour 14). Runner `cloud-77d5403f`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (18425a5). Newest cycle commit (1792, 13:21) was about 40 min old, under the 20-minute collision bar, so no collision.
+
+Settle: no allocation due. Forecast ledger, one batch run: settled f003445 (`0x65dc90cd`, 3 d baseline, realized +0.54%), f003572 (`0x65dc90cd`, agent 1 d, +0.60%, err +0.09%) and f003571 (`0xbeeff033`, agent 1 d, +3.60%, err -0.04%). None voided. 7 rows on 6 venues stay due for the next run. Score: net_delta +6.35% overall, n 101, unchanged. No retro (light tick, no allocation settled).
+
+Slowest settle venue line: `0x65dc90cd read 197.6s baselines 0.2s elapsed 197.9s`. `settle budget: 382.3s used after 2 of 8 venues, 7 rows left for the next run`. rpc: 520 http, 12358 rpc calls, 0 retries, wall 319.2s. Both venues' exit reads took 184-198 s each.
+
+Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
