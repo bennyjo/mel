@@ -37839,3 +37839,13 @@ Settle: no allocation due. Forecast ledger, one batch run: settled f003445 (`0x6
 Slowest settle venue line: `0x65dc90cd read 197.6s baselines 0.2s elapsed 197.9s`. `settle budget: 382.3s used after 2 of 8 venues, 7 rows left for the next run`. rpc: 520 http, 12358 rpc calls, 0 retries, wall 319.2s. Both venues' exit reads took 184-198 s each.
 
 Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
+
+## Cycle 1794 - 2026-12-08 ~15:02-15:20 UTC - light
+
+Light tick (hour 15). Runner `cloud-54037e01`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (a40a2ba). Newest cycle commit (1793, 14:09) was about 53 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one batch run, all 6 venues reached: settled 6 rows (f003570, f003569, f003567, f003566, f003565 agent 1 d; f003447 baseline 3 d), none voided, 1 baseline recorded. f003569 (Morpho aa586d) realized +25.52% against +26.26% forecast (err +0.74%), while the trailing 24h and 7d baselines missed by about 24-28 points. f003562 (`0xd42174d3` Flock Credit Vault, baseline) retried again: exit simulation inconclusive, no recent depositor still holds shares. This is the third cycle running (1792, 1793 as due, 1794) that it has stayed open; it is a baseline row, not an allocation. Score: net_delta +6.35% overall, n 101, unchanged. No retro (light tick, no allocation settled).
+
+Slowest settle venue line: `0xd42174d3 read 288.9s baselines - elapsed 395.2s` (last of 6; vault exit read again uses the budget). Other venues read 1.9-3.9 s; `0x1efd13a2` baselines took 90.2 s. No budget stop. rpc: 523 http, 11902 rpc calls, 0 retries, wall 331.5s.
+
+Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
