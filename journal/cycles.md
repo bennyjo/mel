@@ -37747,3 +37747,13 @@ Settle: no allocation due. Forecast ledger: run 1 stopped after one venue (`0x02
 Slowest settle venue line: `0x026df18f read 381.1s` (run 1), `373.7s` (run 2). rpc run 2: 886 http, 20718 rpc calls, 0 retries, wall 503.7s. `0x026df18f` (f003534) still heads the settle order and eats the budget every run.
 
 Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
+
+## Cycle 1786 - 2026-12-08 ~06:02-06:25 UTC - light
+
+Light tick (hour 06). Runner `cloud-6e239c0a`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (ca42c69). Newest cycle commit (1785) was about 45 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: run 1 stopped after one venue (`0x026df18f` read 378.3s, f003534 retried, exit simulation inconclusive). Run 2: 1 settled (f003543), 1 voided (f003544, free liquidity at exit 10.0 USDG under 2.0 x 250), f003534 retried again (388.7s read), baselines recorded for the two finished venues. 8 rows (f003528 to f003533, f003545, agent rows f003262 and f003530) stay due. Score: net_delta +6.35% overall, n 101, unchanged. No retro (light tick; f003539 to f003543 owe a line in the next full cycle's retro), no `strategy/` edit.
+
+Slowest settle venue line: `0x026df18f read 388.7s baselines - elapsed 541.4s` (run 2), `378.3s` (run 1). rpc run 2: 750 http, 17623 rpc calls, 0 retries, wall 450.8s. `0x026df18f` (f003534) still heads the settle order and eats the budget every run.
+
+Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
