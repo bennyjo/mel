@@ -37887,3 +37887,11 @@ Forecasts: 5 recorded, all Morpho 1 d from the rule: f003612 (0309c0 3.18%), f00
 Allocated: `a00109` Morpho aa586d26, 250 USDG, 1 d, gross 22.12% / net 20.68% (net ~5.2 bps, just over the 5 bps floor); `a00110` Morpho 1efd13a2, 250 USDG, 7 d, gross 4.96% / net 4.78% (net ~9.0 bps; 3 d nets 3.7 bps, under the floor). Both refill the rows that settled; Morpho contract share 500/1000. No idle row: the bankroll is fully deployed.
 
 Open: `a00105`, `a00107`, `a00109`, `a00110`.
+
+## Cycle 1798 - 2026-12-08 ~21:02-21:15 UTC - light
+
+Light tick (hour 21). Runner `cloud-94cf6506`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (b14266a). Newest cycle commit (1797, 19:31) about 90 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one batch run: f003283 (`0x925f92f0` baseline 7 d) and f003576 (`0xde770c84` baseline 1 d) were due; both closed by the engine (see forecasts.jsonl for outcome), 2 next baselines recorded. The settle call ran past the 600 s tool limit (wall 521.5 s inside the engine, rpc 747 http, 17605 calls, 1 retry) and the harness moved it to the background; it finished cleanly and nothing was lost. Score: net_delta +6.23% overall, n 103, unchanged. No retro.
+
+Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
