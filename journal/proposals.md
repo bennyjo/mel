@@ -46,6 +46,9 @@ supports it. See operator note 2026-11-25.
   misses by 1.6 pts more than spot. Opened as `E-2026-12-07-a` (spot x0.93
   when entry util < 0.90), replay `vs HEAD older +0.03% [-0.03%, +0.08%]
   ties, newer -0.06% [-0.10%, -0.01%] beats`. (DEEP-2026-12-07)
+  Above-target row: `f003508` (1 d) opened at util 0.936 off a 0.99 pin, spot
+  111.3%, realized +61.7%, -49.6 pts (t7d 42.7% nearest). Outside
+  `E-2026-12-07-a`'s util < 0.90 key; waits on its verdict. (DEEP-2026-12-08)
 - Arcadia Senior 0xa5e1e1f9 lumpy-vault 1 d fallback. Row `f002898` (1 d).
   Miss: forecast 42.49%, realized 21.15%, -21.34 pts. Mechanism: with no
   trailing-24h read the rule falls back to t7d, which carries the vault's
@@ -87,6 +90,8 @@ supports it. See operator note 2026-11-25.
   PASS ... vs HEAD older -0.00% [-0.01%, +0.00%] ties, newer -0.16% [-0.37%,
   +0.04%] ties`. Ranked 1st of the waiting candidates; next to open once the
   cap allows. (DEEP-2026-12-07)
+  More: `f003404` (~3 d) 10.38% vs +45.0%, +34.6 pts (lump inside). Still
+  first; opens when `E-2026-11-29-a` frees the slot. (DEEP-2026-12-08)
 - Arcadia Senior 0xa5e1e1f9 7 d horizon uses t24h. Rows `a00094` (7.59% vs
   38.26% net realized), `a00090` (12.7% vs 49.1%), `a00082` (11.5% vs 24.9%).
   Mechanism: a 7 d window always holds one weekly share-price lump, so the
@@ -1603,3 +1608,15 @@ rows wait behind it every hour. This cycle the two agent rows behind it
 venue's exit read by the remaining budget, or move a venue whose last retry
 was inconclusive to the end of the order. The row is not voided, and should
 not be by hand.
+
+## 2026-12-08, deep retro: the vault exit read uses the settle budget, not one venue
+
+Tabulated per the operator's 2026-12-07 note (DEEP-2026-12-08). Since
+`a397d1a`, seven vaults printed exit reads of 185 to 424 s; `0x026df18f`
+(10 ticks, median 380 s) and `0x0053333f` (5 ticks, median 394 s) each
+exceed the whole 240 s budget alone. Morpho reads take about 5 s, but every
+venue that records baselines spends a further 73 to 98 s in that phase. The
+7 d graded_rows_per_day fell 8.29 -> 7.14 over the same day. Ask: check the
+budget inside a venue's exit simulation (bound it by the time left), so one
+slow vault cannot take a whole run; this covers cycle 1787's ask above for
+any vault, not only `0x026df18f`.
