@@ -37717,3 +37717,13 @@ Settle: no allocation due. Forecast ledger: two settle runs, each stopped by the
 Slowest settle venue lines: run 1 `0x026df18f read 279.4s baselines - elapsed 279.5s`; run 2 `0xf37c0c59 read 184.8s baselines 82.9s elapsed 267.9s`. rpc run 1: 384 http, 9222 rpc calls, 0 retries, wall 233.4s; run 2: 376 http, 8808 rpc calls, 2 retries, wall 221.2s. One venue per run on the cloud runner again.
 
 Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
+
+## Cycle 1783 - 2026-12-08 ~03:02-03:20 UTC - light
+
+Light tick (hour 03). Runner `cloud-e0eb5037`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (5b6b74b). Newest cycle commit (1782, 02:12) was about 50 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: two settle runs, each stopped by the 240 s budget after one venue. Run 1: f003534 (`0x026df18f`) retried, exit simulation inconclusive. Run 2: 1 voided (f003537, `0xe24cabdf`: simulated withdraw of 500 USDG reverted for every holder tried), 0 settled, baselines recorded for that venue. 7 to 8 rows (mostly baselines, plus agent rows f003262 and f003530) stay due. Score: net_delta +6.35% overall, n 101, unchanged. No retro, no `strategy/` edit.
+
+Slowest settle venue lines: run 1 `0x026df18f read 280.2s baselines - elapsed 280.3s`; run 2 `0xe24cabdf read 274.1s baselines 78.3s elapsed 352.6s`. rpc run 1: 384 http, 9222 rpc calls, 0 retries, wall 234.1s; run 2: 499 http, 11891 rpc calls, 0 retries, wall 292.4s.
+
+Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
