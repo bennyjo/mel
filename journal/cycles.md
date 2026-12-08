@@ -37781,3 +37781,13 @@ Light tick (hour 08). Runner `cloud-cba636a5`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger, 3 rows due, all vault baselines with inconclusive-exit history. Batch run: f003534 (`0x026df18f`) voided, exit simulation inconclusive (`read 275.1s`, elapsed 349.6s; no depositor of the 8 largest still holds shares), which clears the stall at the head of the settle order. Then by `--id`: f003529 (`0x65dc90cd`) settled, realized +0.56% (`read 170.1s`); f003528 (`0x0053333f`) voided, exit simulation inconclusive (`read 377.4s`, 0 recent depositors found). Totals: 1 settled, 2 voided, 3 baselines recorded. Score: unchanged (n 101, forecast beaten 86/101). No retro (light tick; f003529 owes a line in the next full cycle's retro), no `strategy/` edit.
 
 Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
+
+## Cycle 1789 - 2026-12-08 ~10:02-10:15 UTC - light
+
+Light tick (hour 10). Runner `cloud-758baf09`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (0f8fc0e). Newest cycle commit (1788, 08:20) was about 1 h 40 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 3 baseline rows due, one batch run, all settled, 0 voided, 3 baselines recorded: f003557 (`0x9d53d5e3`/1efd13) +4.94% realized, f003556 (`0x69bfaf19`) -99.96%, f003555 (`0x9b050cb1`) -98.20%, all 1440m. The two near-total losses are baseline rows with no capital behind them. Score: net_delta +6.35% overall, n 101, unchanged. No retro (light tick, no allocation or agent row settled).
+
+Slowest settle venue line: `0x9d53d5e3 read 4.6s baselines 79.6s elapsed 84.4s`. No stop, no rows left. rpc: 136 http, 2730 rpc calls, 0 retries, wall 74.4s. The `0x026df18f` stall at the head of the order is gone since 1788 voided f003534.
+
+Open: `a00102`, `a00105`, `a00107`, `a00108`. Bankroll fully deployed.
