@@ -37971,3 +37971,13 @@ Light tick (hour 08). Runner `cloud-c407f4f5`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger, one batch run: 14 rows due on 11 venues. Settled f003595 (agent, `0xde770c84`, 1 d, read 173.2 s, realized +3.83%, agent error +0.01%) and voided f003514 (agent, `0xf37c0c59`, 3 d: not exitable at the horizon, simulated withdraw of 500 USDG reverted for every holder tried). 0 next baselines recorded. `settle budget: 341.7s used after 2 of 11 venues, 12 rows left for the next run`; `rpc {"http_requests": 520, "rpc_calls": 12331, "wall_seconds": 278.86}`. Slowest lines: `0xde770c84` read 173.2 s and `0xf37c0c59` read 167.9 s. Left: f003591 f003590 f003589 f003588 f003587 f003586 f003486 f003482 f003580 f003291 f003496 f003584. Score: net_delta +6.23% overall, n 103, unchanged. No retro on a light tick; the next full cycle owes one for agent row f003595.
 
 Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
+
+## Cycle 1807 - 2026-12-09 ~11:02-11:25 UTC - light
+
+Light tick (hour 11). Runner `cloud-1efb0fac`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (0bf35cd). Newest commit was a no-op rpc line at 10:09; newest cycle commit (1806, 08:08) is about 3 h old, no collision.
+
+Settle: no allocation due. Forecast ledger, one batch run: 20 rows due on 16 venues. Voided f003602 (baseline, `0x925f92f0`, 1 d: not exitable at the horizon, simulated withdraw of 500 USDG reverted for every holder tried); 0 settled, 1 next baseline recorded. Slowest line: `settle venue 1/16 0x925f92f0... read 384.3s baselines 72.6s elapsed 457.0s: f003602 void`. `settle budget: 457.0s used after 1 of 16 venues, 19 rows left for the next run`; `rpc {"http_requests": 624, "rpc_calls": 14935, "wall_seconds": 381.77}`. The first venue's exit read alone used the whole budget again.
+
+Score: ran; agent forecast section still cannot separate the agent from the best baseline in most buckets.
+
+Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
