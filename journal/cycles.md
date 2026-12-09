@@ -37981,3 +37981,11 @@ Settle: no allocation due. Forecast ledger, one batch run: 20 rows due on 16 ven
 Score: ran; agent forecast section still cannot separate the agent from the best baseline in most buckets.
 
 Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
+
+## Cycle 1808 - 2026-12-09 ~12:02-12:20 UTC - light
+
+Light tick (hour 12). Runner `cloud-20c1f1b8`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (69a196f). Newest cycle commit (1807, 11:10) about 52 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one batch run: 20 rows due on 16 venues. Settled f003601 (baseline, `0x9b050cb1`, realized -27.30%), f003600 (baseline, `0x69bfaf19`, +28.42%) and f003599 (baseline, Morpho 1efd13, +4.94%); voided f003603 (baseline, Morpho 7c820d, 1 d: free liquidity at exit 370.86 USDG, under 2.0 x 250); f003598 (`0x0053333f`) retried (exit simulation inconclusive, read 373.8 s). 4 next baselines recorded. `settle budget: 578.0s used after 5 of 16 venues, 15 rows left for the next run`; `rpc {"http_requests": 767, "rpc_calls": 17683, "wall_seconds": 484.3}`. Slowest line: `0x0053333f... read 373.8s baselines - elapsed 578.0s`. Left: f003597 f003596 f003591 f003590 f003589 f003588 f003587 f003516 f003586 f003486 f003482 f003580 f003291 f003496 f003584. Score: net_delta +6.23% overall, n 103, unchanged. No retro on a light tick (no agent row settled).
+
+Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
