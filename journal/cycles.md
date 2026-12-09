@@ -37917,3 +37917,11 @@ Light tick (hour 02). Runner `cloud-23671b2a`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger, two batch runs: 5 baseline rows were due (f003465, f003468, f003471, f003474, f003478). Run 1 reached 1 venue in 269 s (read 188 s, baselines 81 s) and voided f003478 (simulated withdraw of 500 USDG reverted for every holder); run 2 settled f003481, f003471, f003468, f003465 and voided f003474 (free liquidity at exit 55.5 USDG under 2.0 x 250). 4 settled, 2 voided, 6 next baselines recorded. Score: net_delta +6.23% overall, n 103, unchanged. No retro (no allocation or agent forecast row settled).
 
 Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
+
+## Cycle 1801 - 2026-12-09 ~03:02-03:12 UTC - light
+
+Light tick (hour 03). Runner `cloud-9c1933e3`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (1555295). Newest cycle commit (1800, 02:13) about 49 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one batch run: 1 baseline row due (f003578, `0xf37c0c59`); voided by the engine (simulated withdraw of 500 USDG reverted for every holder). 0 settled, 1 voided, 1 next baseline recorded. Run took 263 s (read 183 s, baselines 80 s). Score: net_delta +6.23% overall, n 103, unchanged. No retro.
+
+Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
