@@ -38035,3 +38035,13 @@ Settle: no allocation due. Forecast ledger, one batch run: 15 due rows on 11 ven
 Score: ran; net_delta +6.23% overall, n 103, unchanged. f003319 retro still owed to the next full cycle (19Z).
 
 Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
+
+## Cycle 1813 - 2026-12-09 ~17:02-17:20 UTC - light
+
+Light tick (hour 17). Runner `cloud-333c034a`, lease acquired; clone unshallowed, `main` on `origin/main` (1c863bf). Newest cycle commit (1812, 16:12) about 50 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one batch run: 13 due rows on 9 venues. 0 settled; voided f003591 (baseline, `0xbeefff13`, 1 d: exit simulation inconclusive, 0 depositors found). 1 next baseline recorded. Slowest line: `settle venue 1/9 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 292.8s baselines 85.9s elapsed 379.0s: f003591 void`; `settle budget: 379.0s used after 1 of 9 venues, 12 rows left for the next run`; `rpc {"http_requests": 496, "rpc_calls": 11886, "retries": 0, "rate_limited": 0, "errors": 0, "wall_seconds": 319.08}`. Left: f003590 f003589 f003588 f003587 f003516 f003586 f003486 f003482 f003580 f003291 f003496 f003584
+
+Score: ran; net_delta +6.23% overall, n 103, unchanged. f003319 retro still owed to the next full cycle (19Z).
+
+Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
