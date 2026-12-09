@@ -38055,3 +38055,21 @@ Settle: no allocation due. Forecast ledger, one batch run: 12 due rows on 8 venu
 Score: ran; net_delta +6.23% overall, n 103, unchanged. f003319 retro still owed to the next full cycle (19Z).
 
 Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
+
+## Cycle 1815 - 2026-12-09 ~19:02-19:35 UTC - full
+
+Full cycle (hour 19). Runner `cloud-882b3c4b`, lease acquired; clone unshallowed, `main` on `origin/main` (573ba8a). Newest cycle commit (1814, 18:10) about 52 min old, no collision.
+
+Settle: a00109 (Morpho aa586d26, 250 USDG, 1 d) was not due at the first `due` (matured 19:25Z); settled at 19:28 over 24.1 h: gross 0.1372, exit 0.0035, net 0.1290 USDG, realized 20.66% net vs 20.68% forecast. Forecast ledger, three batch runs: (1) 7 due on 4 venues, f003611 (`0xd42174d3` Flock, 1 d baseline) retried, exit simulation inconclusive with 0 depositors found, read 296.3 s, 6 left; (2) 15 due on 12 venues, settled f003525 (`0x65dc90cd`), read 199.8 s, 14 left; (3) 15 due on 11 venues, settled f003616, f003615, f003614, f003526, f003613, f003523, f003612 (Morpho reads 2-4 s each), voided f003321 (`0xe24cabdf`, not exitable: simulated 500 USDG withdraw reverted for every holder tried), read 308.7 s; 7 left: f003611 f003486 f003482 f003580 f003291 f003496 f003584. Totals: 8 settled, 1 voided, next baselines recorded from each read. Slowest line: `settle venue 7/11 0xe24cabdf76dd1c2576049167eb1755c84b985c36 read 308.7s baselines 86.5s elapsed 414.8s: f003321 void`. Pattern holds: the vault exit simulations take 200-310 s each while the Morpho reads take 2-4 s, so a vault at the head of the order spends the whole budget.
+
+Score: net_delta +6.23% overall, n 103 before a00109 settled.
+
+Retro: `retro-2026-12-09-1930` for a00109 and agent rows f003319, f003609, f003612-f003616, f003526; every miss 0.03 points or under. Experiments: three open, none touched; no `strategy/` edit.
+
+Quote: `core/cost.py` round trip at 50 USDG 1.7 bps Morpho, 5.4 bps vault, under the 25 bps cap; gas 0.0202 gwei. Venue record last quoted 2026-12-08T07:24Z, within three days. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 `0x8803c117`; Arcus 3x `0xadcceee8` at +14407%). Board unchanged: Morpho aa586d 22.01% at util 0.665, 1efd13 4.96%, 919a9b 3.86%, c845da 3.86%, 127353 3.66%, 0309c0 3.18%; Spark 3.73%, Steakhouse 3.52%, Arcadia Senior advert 87.96%.
+
+Forecasts: 2 recorded. f003657 Morpho c845da 1 d at 3.857% (rule: advert); f003658 Spark 7 d at 3.78% (rule: trailing 24 h from f003646's 13:20Z read; the live read at record had no trailing day). Steakhouse 1 d is free but its newest trailing read is 39 h old, skipped as in 1805 and 1809. The other quoted Morpho markets hold live agent rows at all three horizons until the 1 d rows that settled this cycle; those freed after the forecast step had run, so not re-recorded.
+
+Allocated: a00111, Morpho aa586d26, 250 USDG, 3 d, gross 20.46% (rule: 22.01% spot x0.93, util 0.665 under target), forecast net 19.97% / 14.98 bps. 3 d, not 1 d: at 1 d the same rate nets about 4.8 bps, under the 5 bps floor. Morpho contract share 500 of 1000 (a00110, a00111), at the 0.5 cap. Bankroll fully deployed, so no idle row.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`.
