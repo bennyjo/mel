@@ -38073,3 +38073,13 @@ Forecasts: 2 recorded. f003657 Morpho c845da 1 d at 3.857% (rule: advert); f0036
 Allocated: a00111, Morpho aa586d26, 250 USDG, 3 d, gross 20.46% (rule: 22.01% spot x0.93, util 0.665 under target), forecast net 19.97% / 14.98 bps. 3 d, not 1 d: at 1 d the same rate nets about 4.8 bps, under the 5 bps floor. Morpho contract share 500 of 1000 (a00110, a00111), at the 0.5 cap. Bankroll fully deployed, so no idle row.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`.
+
+## Cycle 1816 - 2026-12-09 ~20:02-20:20 UTC - light
+
+Light tick (hour 20). Runner `cloud-bda1d7ba`, lease acquired; clone unshallowed, `main` on `origin/main` (a8b10dd). Newest cycle commit (1815, 19:30) about 32 min old, over the 20-minute guard.
+
+Settle: no allocation due. Forecast ledger, one batch run: 9 due rows on 6 venues. Settled 2 (f003619 Morpho aa586d, 1 d baseline, realized +22.08%; f003618 Morpho c845da, 1 d baseline, +3.83%); 0 voided; f003611 (`0xd42174d3` Flock, 1 d baseline) retried again, exit simulation inconclusive with 0 depositors found. 2 next baselines recorded. Slowest line: `settle venue 3/6 0xd42174d3db28b0fa2bd25381c3521b18ae9db490 read 297.8s baselines - elapsed 489.6s: f003611 retry`; `settle budget: 489.6s used after 3 of 6 venues, 6 rows left for the next run`; `rpc {"http_requests": 628, "rpc_calls": 14611, "retries": 0, "rate_limited": 0, "errors": 0, "wall_seconds": 413.66}`. Left: f003486 f003482 f003580 f003291 f003496 f003584. f003611 has now retried in two consecutive cycles (1815, 1816) and consumes ~300 s each time; see proposals if it persists.
+
+Score: ran; net_delta +6.17% overall, n 104 (a00109 now included).
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
