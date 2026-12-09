@@ -37941,3 +37941,11 @@ Light tick (hour 05). Runner `cloud-6769d905`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger, two batch runs: 4 baseline rows due at the start (f003291, f003482, f003486, f003580). Run 1 reached 1 venue in 390.7 s (`0x37788ff0` read 390.7 s, baselines -) and left f003486 as a retry (exit simulation inconclusive: none of the 50 largest recent depositors or 14 other addresses still held shares); `settle budget: 390.7s used after 1 of 3 venues, 3 rows left`; `rpc {"http_requests": 511, "rpc_calls": 12335, "wall_seconds": 329.34}`. Run 2 (7 due by then) settled f003581 (`0xa5e1e1f9`, read 97.7 s, baselines 74.9 s, realized +4.60%) and f003494 (`0x127353` market, read 2.8 s, baselines 75.7 s, realized +3.66%); `settle budget: 251.5s used after 2 of 7 venues, 7 rows left`; `rpc` 371 requests, 8391 calls. 2 settled, 0 voided, 2 next baselines recorded; 7 rows left for the next run. Slowest line: `0x37788ff0` read 390.7 s. Score: net_delta +6.23% overall, n 103, unchanged. No retro (no allocation or agent forecast row settled).
 
 Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
+
+## Cycle 1804 - 2026-12-09 ~06:02-06:35 UTC - light
+
+Light tick (hour 06). Runner `cloud-688bafc3`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (410d4e1). Newest cycle commit (1803, 05:13) about 49 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one batch run (the tool moved it to the background past 600 s; it ran to completion and I waited on it): 9 baseline rows due at the start. It reached 5 of 7 venues in 625.8 s (`0x37788ff0` read 398.9 s again, f003486 retry: exit simulation inconclusive) and settled f003498 (+0.00%), f003492 (+3.83%), f003491 (+3.86%), f003583 (+3.86%) and f003582 (realized -92.56%, advertised -92.56%); 5 next baselines recorded. `rpc` 882 requests, 20315 calls. 4 rows left for the next run (f003482, f003580, f003291, f003496). Score: net_delta +6.23% overall, n 103, unchanged. No retro.
+
+Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
