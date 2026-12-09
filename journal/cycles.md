@@ -37895,3 +37895,17 @@ Light tick (hour 21). Runner `cloud-94cf6506`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger, one batch run: f003283 (`0x925f92f0` baseline 7 d) and f003576 (`0xde770c84` baseline 1 d) were due; both closed by the engine (see forecasts.jsonl for outcome), 2 next baselines recorded. The settle call ran past the 600 s tool limit (wall 521.5 s inside the engine, rpc 747 http, 17605 calls, 1 retry) and the harness moved it to the background; it finished cleanly and nothing was lost. Score: net_delta +6.23% overall, n 103, unchanged. No retro.
 
 Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
+
+## Cycle 1799 - 2026-12-09 ~01:02-01:15 UTC - full
+
+Full cycle (hour 01). Runner `cloud-565c536c`, lease acquired; shallow clone unshallowed, `main` on `origin/main` (42fd3c0). Newest cycle commit (1798, 21:13) about 4 h old, no collision.
+
+Settle: no allocation due, 0 of 109 open forecast rows due; nothing settled, voided or marked, so no settle lines to paste. Score: net_delta +6.23% overall, n 103, unchanged. No retro: nothing settled since `retro-2026-12-08-1930`. No `strategy/` edit: three experiments open (E-2026-11-29-a, E-2026-12-06-a, E-2026-12-07-a), cap full.
+
+Quote: `core/cost.py` round trip at 250 USDG 0.3 bps Morpho, 1.0 bps vault, 2.3 bps LP (gas cheap), far under the 25 bps cap. Venue record last refreshed within three days. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 `0x8803c117`; Arcus 3x `0xadcceee8` at +14407%). Board almost unchanged from 1797: Morpho aa586d 23.67% at util 0.679, 1efd13 4.96%, 919a9b 3.86%, c845da 3.72%, 127353 3.66%, 0309c0 3.18%; Spark 3.73%, Steakhouse 3.52%, Arcadia Senior advert 65.19%.
+
+Forecasts: 0 recorded. Every Morpho market quoted holds live agent rows at all three horizons. Free slots are vault-only (Steakhouse 1 d, Arcadia Senior 1/3/7 d), and the rule's vault input is the trailing 24 h rate; the newest trailing read in hand is a baseline from about 21 h ago (Arcadia t24h 481% on one lump), not a fresh one, so none recorded, as in 1797.
+
+Allocated: nothing. The bankroll is fully deployed (a00105, a00107, a00109, a00110 at 250 USDG each = 1000), so no row and no idle row. a00109 (aa586d 1 d) matures about 18 h from now.
+
+Open: `a00105`, `a00107`, `a00109`, `a00110`.
