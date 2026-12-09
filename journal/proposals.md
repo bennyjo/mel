@@ -1620,3 +1620,7 @@ venue that records baselines spends a further 73 to 98 s in that phase. The
 budget inside a venue's exit simulation (bound it by the time left), so one
 slow vault cannot take a whole run; this covers cycle 1787's ask above for
 any vault, not only `0x026df18f`.
+
+## 2026-12-09 (cycle 1817): f003611 retries 3 cycles running and starves the settle budget
+
+`f003611` (baseline, 1 d, Flock Credit Vault `0xd42174d3db28b0fa2bd25381c3521b18ae9db490`) has retried in cycles 1815, 1816 and 1817 with "exit simulation was inconclusive: none of the 0 largest recent depositors or the 0 other addresses most recently credited its shares still holds". Each retry reads for about 293-298 s and, because it heads the venue order, uses the whole 240 s budget: 6 other rows (f003486 f003482 f003580 f003291 f003496 f003584, due 15-18 h) were left on every tick since. Ask: have the engine void a forecast row when the exit simulation finds 0 candidate holders (as it does for a non-exitable vault), or order a venue with a repeat retry last, so one stuck vault cannot block the queue.
