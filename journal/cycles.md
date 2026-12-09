@@ -37989,3 +37989,19 @@ Light tick (hour 12). Runner `cloud-20c1f1b8`, lease acquired; shallow clone uns
 Settle: no allocation due. Forecast ledger, one batch run: 20 rows due on 16 venues. Settled f003601 (baseline, `0x9b050cb1`, realized -27.30%), f003600 (baseline, `0x69bfaf19`, +28.42%) and f003599 (baseline, Morpho 1efd13, +4.94%); voided f003603 (baseline, Morpho 7c820d, 1 d: free liquidity at exit 370.86 USDG, under 2.0 x 250); f003598 (`0x0053333f`) retried (exit simulation inconclusive, read 373.8 s). 4 next baselines recorded. `settle budget: 578.0s used after 5 of 16 venues, 15 rows left for the next run`; `rpc {"http_requests": 767, "rpc_calls": 17683, "wall_seconds": 484.3}`. Slowest line: `0x0053333f... read 373.8s baselines - elapsed 578.0s`. Left: f003597 f003596 f003591 f003590 f003589 f003588 f003587 f003516 f003586 f003486 f003482 f003580 f003291 f003496 f003584. Score: net_delta +6.23% overall, n 103, unchanged. No retro on a light tick (no agent row settled).
 
 Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
+
+## Cycle 1809 - 2026-12-09 ~13:02-13:35 UTC - full
+
+Full cycle (hour 13). Runner `cloud-03a86b8f`, lease acquired; clone unshallowed, `main` on `origin/main` (819db8c). Newest cycle commit (1808, 12:12) about 50 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one batch run: 17 rows due on 13 venues. Settled f003604 (baseline, Morpho 0309c0, 1 d, realized +3.18%); f003598 (`0x0053333f`) retried again, exit simulation inconclusive with "none of the 0 largest recent depositors or the 0 other addresses" tried, its second tick running (1808, 1809) at 374-494 s of read. 1 next baseline recorded, 0 voided. Slowest line: `settle venue 2/13 0x0053333fcaff9486fa55877044f09137c1a52530 read 493.8s baselines - elapsed 586.4s: f003598 retry`. `settle budget: 586.4s used after 2 of 13 venues, 15 rows left for the next run`; `rpc {"http_requests": 630, "rpc_calls": 14938, "retries": 1, "rate_limited": 0, "errors": 0, "wall_seconds": 509.65}`. Left: f003597 f003596 f003591 f003590 f003589 f003588 f003587 f003516 f003586 f003486 f003482 f003580 f003291 f003496 f003584. Not re-run: the quote needed the time. Score: net_delta +6.23% overall, n 103, unchanged.
+
+Retro: `retro-2026-12-09-1315` for agent rows f003595 (Spark 1 d, 3.82% vs 3.83%) and f003514 (voided, not exitable). Experiments: three open, none touched; no `strategy/` edit.
+
+Quote: `core/cost.py` round trip at 50 USDG 1.7 bps Morpho, 5.3 bps vault, under the 25 bps cap. Venue record last quoted 2026-12-08T07:24Z, within three days. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 `0x8803c117`; Arcus 3x `0xadcceee8` at +14407%). Board unchanged: Morpho aa586d 23.61% at util 0.686, 1efd13 4.96%, 919a9b 3.86%, c845da 3.82%, 127353 3.66%, 0309c0 3.18%; Spark 3.73%, Steakhouse 3.52%, Arcadia Senior advert 87.96%.
+
+Forecasts: 1 recorded, f003646 Spark 1 d at 3.77% (rule: trailing 24 h from baseline f003627's 02:10Z read; the live read at record said 3.78%). Free once f003595 settled. Steakhouse 1 d is also free but its newest trailing read is 33 h old, so skipped as in 1805. Every quoted Morpho market holds live agent rows at all three horizons.
+
+Allocated: nothing. Bankroll fully deployed (a00105, a00107, a00109, a00110 at 250 USDG each), so no row and no idle row. a00109 (aa586d 1 d) matures about 6 h from now.
+
+Open: `a00105`, `a00107`, `a00109`, `a00110`.
