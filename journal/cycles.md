@@ -38015,3 +38015,13 @@ Settle: no allocation due. Forecast ledger, one batch run: 18 rows due on 14 ven
 Score: ran; agent bucket still cannot separate agent from best baseline in most rows.
 
 Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
+
+## Cycle 1811 - 2026-12-09 ~15:02-15:15 UTC - light
+
+Light tick (hour 15). Runner `cloud-2b746e1a`, lease acquired; clone unshallowed, `main` on `origin/main` (e9a1561). Newest cycle commit (1810, 14:11) about 51 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one batch run: 16 due rows on 12 venues. 0 settled; voided f003598 (baseline, `0x0053333f`, 1 d: exit simulation inconclusive, 0 depositors found, read 286.8 s, fourth tick on it); 1 next baseline recorded. `settle budget: 375.5s used after 1 of 12 venues, 15 rows left for the next run`; `rpc {"http_requests": 495, "rpc_calls": 11854, "wall_seconds": 315.71}`. Left: f003597 f003596 f003591 f003590 f003589 f003588 f003587 f003516 f003586 f003486 f003482 f003580 f003291 f003496 f003584. The `0x0053333f` exit read keeps eating the budget ahead of the other venues.
+
+Score: ran; net_delta +6.23% overall, n 103, unchanged. f003319 retro still owed to the next full cycle (19Z).
+
+Open: `a00105`, `a00107`, `a00109`, `a00110`. Bankroll fully deployed.
