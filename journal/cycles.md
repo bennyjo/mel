@@ -38113,3 +38113,21 @@ Settle: no allocation due. Forecast ledger, three batch runs cleared the queue. 
 Score: ran; forecast beaten in 86/104, idle beaten in 57/104, mean |net_delta| 10.02%, costs paid 1.70 USDG.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1820 - 2026-12-10 ~01:02-01:25 UTC - full
+
+Full cycle (hour 01). Runner `cloud-082a11eb`, lease acquired; clone unshallowed, `main` on `origin/main` (cd0d4ed). Newest cycle commit (1819, 00:20) about 42 min old, no collision.
+
+Settle: nothing due. Forecast ledger: 0 of 103 open rows due; nothing settled or voided.
+
+Score: forecast beaten in 86/104, idle beaten in 57/104, net_delta +6.17% overall, unchanged.
+
+Retro: none owed. Since `retro-2026-12-09-1930` no allocation and no agent forecast row settled (only baselines in 1818 and 1819). Experiments: three open (E-2026-11-29-a, E-2026-12-06-a, E-2026-12-07-a), none touched; no `strategy/` edit.
+
+Quote: `core/cost.py` round trip at 50 USDG 1.7 bps Morpho, 5.3 bps vault, under the 25 bps cap. Venue record last quoted 2026-12-08T07:24Z, within three days. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 `0x8803c117`; Arcus 3x `0xadcceee8` at +14407%). Board unchanged: Morpho aa586d 22.41% at util 0.675, 1efd13 4.96%, 919a9b 3.86%, c845da 3.81%, 127353 3.66%, 0309c0 3.18%; Steakhouse 3.52%, Spark 3.73%, Arcadia Senior advert 87.96%.
+
+Forecasts: 6 recorded, all Morpho, all from the rule on the quote. f003673 0309c0 1 d 3.18%; f003674/f003675 127353 1 d and 3 d 3.66%; f003676 1efd13 1 d 4.96%; f003677 919a9b 1 d 3.86% (advert, each at the 0.90 target); f003678 aa586d 1 d 20.84% (22.41% quote spot x0.93, util 0.675). The record's own live read for aa586d showed advert 21.78%, so the forecast sits 0.6 points over what the rule would give on that later read; recorded as worked from the quote. Steakhouse and `0x65dc90cd` 1 d skipped: the quote carries no trailing-day read for either, same as 1805, 1809 and 1815.
+
+Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. Next maturities a00105 and a00111 in about 2.8 d.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`.
