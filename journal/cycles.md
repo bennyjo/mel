@@ -38219,3 +38219,19 @@ Settle: no allocation due. Forecast ledger: 2 baseline rows due. Settled 0, void
 Score: ran; forecast beaten in 86/104, idle beaten in 57/104, mean |net_delta| 10.02%, unchanged. Retro for f003552 still owed to the 13 UTC full cycle.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1829 - 2026-12-10 ~13:02-13:30 UTC - full
+
+Full cycle (hour 13). Runner `cloud-ce66510e`, lease acquired; clone unshallowed, `main` on `origin/main` (2b9cea6). Newest cycle commit (1828, 12:10) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 5 baseline rows due. Settled 3 (f003644 Morpho 1efd13 1 d +4.94%; f003643 v3 pool `0x69bfaf19` and f003642 v3 pool `0x9b050cb1`, both price-driven four-digit numbers), voided 0. f003563 (vault `0xd42174d3`, 3 d) retried again: exit simulation inconclusive, none of the recent depositors still holds shares. f003641 (Morpho `0x9d53d5e3`) left past the budget, its second run unreached. Slowest line: `settle venue 4/5 0xd42174d3db28b0fa2bd25381c3521b18ae9db490 read 273.9s baselines - elapsed 375.2s: f003563 retry`. `settle budget: 375.2s used after 4 of 5 venues, 1 rows left for the next run`. rpc 520 http requests, 11924 rpc calls, 1 retry, 0 errors, 312 s. 3 next baselines recorded.
+
+Score: forecast beaten in 86/104, idle beaten in 57/104, net_delta +6.17% overall, unchanged. Forecast section: the agent beats the best baseline overall (-2.49 pts, [-4.32, -0.67]) and on Morpho; vaults still cannot be told apart.
+
+Retro: `retro-2026-12-10-1330` covers the seven agent rows settled on ticks 1825/1826. f003552 (aa586d 3 d, -35.99 pts) was the rule before E-2026-12-07-a leaning on a trailing-rate spike; the rate fell (the 1826 log said it rose, which was wrong). No `strategy/` edit: `forecast_rule.py` is held by E-2026-11-29-a and E-2026-12-07-a, and the playbook's chooser section by E-2026-12-06-a.
+
+Quote: `core/cost.py` round trip 1.7 bps Morpho, 5.3 bps vault, 6.4 bps v3 pool, under the 25 bps cap. Venue record was last quoted 2026-12-08T07:24Z, over three days, so `venues.py refresh` ran first (329 rows, 136 s). `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 `0x8803c117`; Arcus 3x `0xadcceee8` over 1000%). aa586d now 19.30% at util 0.628 (free 305k), down from 22.41% at 0.675 in cycle 1824.
+
+Forecasts: 7 recorded, all 3 d, all from the rule; the 1 d and 7 d slots were still live. Morpho f003697 c845da 3.84%, f003698 919a9b 3.86%, f003699 1efd13 4.96%, f003700 0309c0 3.18% (advert, each at the 0.90 target); f003701 aa586d 17.95% (19.30% spot x0.93, util 0.628). Vaults f003703 Steakhouse 3.40% (trailing day), f003702 Spark 3.80% (trailing week from f003664, no trailing day in it; the live read's trailing day also 3.80%). f003702's note was recorded as a bare "x" by a slip in my command; the number is the rule's and this line is its note. No forecast for 127353, `0x65dc90cd` or Arcadia Senior (every horizon live), or for venues with no readable rate.
+
+Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00111 (aa586d, forecast 19.97% gross) now faces an advert of 19.30%. Next maturities a00105 and a00111 in about 2.3 d.
