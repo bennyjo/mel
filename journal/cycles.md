@@ -38161,3 +38161,21 @@ Settle: no allocation due. Forecast ledger: 2 rows due; settled 1 (f003631, `0xa
 Score: ran; net_delta +6.17% overall, n 104, unchanged.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1824 - 2026-12-10 ~07:03-07:35 UTC - full
+
+Full cycle (hour 07). Runner `cloud-fb368fae`, lease acquired; clone unshallowed, `main` on `origin/main` (4438680). Newest cycle commit (1823, 06:10) about 53 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 4 rows due; one batch run settled 3 baselines (f003638 Morpho 66306c 1 d +0.00%; f003636 Morpho 919a9b 1 d +3.86%; f003634 uniswap_v3 `0x5f009e07` 1 d +355886%, a price move, not a rate), voided 0, 1 retry (f003535, vault `0x026df18f`, 3 d baseline: exit simulation inconclusive, still open; now 6 h past horizon), 3 next baselines recorded. No `settle budget` line printed (all 4 venues reached, 460 s elapsed, over the 240 s budget only because the last venue started inside it). Slowest line: `settle venue 4/4 0x026df18fbd2a7639089d0a16293383ec687a5ca1 read 289.3s baselines - elapsed 459.8s: f003535 retry`. The two Morpho venues spent 78.9 s and 75.2 s on baselines against 8.0 s and 2.8 s on the read. `rpc {"http_requests": 631, "rpc_calls": 14576, "retries": 0, "rate_limited": 0, "errors": 0, "wall_seconds": 382.82}`.
+
+Score: forecast beaten in 86/104, idle beaten in 57/104, net_delta +6.17% overall, unchanged.
+
+Retro: none owed. No allocation and no agent forecast row has settled since `retro-2026-12-09-1930`. Experiments: three open (E-2026-11-29-a, E-2026-12-06-a, E-2026-12-07-a), none touched; no `strategy/` edit.
+
+Quote: `core/cost.py` round trip at 50 USDG 1.7 bps Morpho, 5.3 bps vault, 6.4 bps v3 pool, under the 25 bps cap. Venue record last quoted 2026-12-08T07:24Z, within three days. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 `0x8803c117`; Arcus 3x `0xadcceee8` at +14407%). Board: Morpho aa586d 18.97% at util 0.619 (down from 22.41% at 0.675 in 1820), 1efd13 4.96%, 919a9b 3.86%, c845da 3.86%, 127353 3.66%, 0309c0 3.18%; Spark 3.73%, Steakhouse 3.52%, Arcadia Senior advert 87.96% (idle_assets 0).
+
+Forecasts: 6 recorded, all from the rule. f003685-f003687 Arcadia Senior `0xa5e1e1f9` 1/3/7 d at 74.72% (no trailing-day read; trailing week from f003681's 06:06Z read at every horizon). The live read at record showed trailing week 74.07%, 0.65 pt under. The 1 d baseline f003631 realized 4.85% between weekly lumps; the rule can't time the lump, so no override. First agent rows on Arcadia in this stretch of cycles: earlier cycles did not record them, and the log doesn't say why. f003688 Steakhouse 1 d 3.43% (trailing 24 h from f003668's 00:18Z read; live 3.40%). f003689/f003690 `0x65dc90cd` 1 d and 3 d 0.66% (trailing 24 h from f003659's 12 h old read; live read had no trailing day). Every quoted Morpho market and Spark hold live agent rows at all three horizons.
+
+Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00111 (aa586d, forecast 19.97%) faces an advert now at 18.97%. Next maturities a00105 and a00111 in about 2.5 d.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`.
