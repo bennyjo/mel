@@ -38235,3 +38235,13 @@ Quote: `core/cost.py` round trip 1.7 bps Morpho, 5.3 bps vault, 6.4 bps v3 pool,
 Forecasts: 7 recorded, all 3 d, all from the rule; the 1 d and 7 d slots were still live. Morpho f003697 c845da 3.84%, f003698 919a9b 3.86%, f003699 1efd13 4.96%, f003700 0309c0 3.18% (advert, each at the 0.90 target); f003701 aa586d 17.95% (19.30% spot x0.93, util 0.628). Vaults f003703 Steakhouse 3.40% (trailing day), f003702 Spark 3.80% (trailing week from f003664, no trailing day in it; the live read's trailing day also 3.80%). f003702's note was recorded as a bare "x" by a slip in my command; the number is the rule's and this line is its note. No forecast for 127353, `0x65dc90cd` or Arcadia Senior (every horizon live), or for venues with no readable rate.
 
 Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00111 (aa586d, forecast 19.97% gross) now faces an advert of 19.30%. Next maturities a00105 and a00111 in about 2.3 d.
+
+## Cycle 1830 - 2026-12-10 ~14:02-14:15 UTC - light
+
+Light tick (hour 14). Runner `cloud-4c88e14f`, lease acquired; clone unshallowed, `main` on `origin/main` (2a62699). Newest cycle commit (1829, 13:28) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 4 rows due. Settled 2 (f003646 agent, vault `0xde770c84`, 1 d, realized +3.79%, agent err +0.02 pts; f003645 baseline, Morpho `0x0309c0`, 1 d, realized +3.18%), voided 0, 1 next baseline recorded. f003563 (vault `0xd42174d3`) and f003641 (Morpho `0x9d53d5e3`/`7c820d6a`) left past the budget. Slowest line: `settle venue 1/4 0xde770c84fe66e063336b31737cfe9790f18c4087 read 204.9s baselines 0.2s elapsed 205.3s: f003646 settled` (largest baselines: venue 2/4 `0x9d53d5e3...0309c0` 98.5s). `settle budget: 307.2s used after 2 of 4 venues, 2 rows left for the next run`. rpc 382 http requests, 8823 rpc calls, 0 errors, 261 s.
+
+Score: ran; forecast beaten in 86/104, idle beaten in 57/104, mean |net_delta| 10.02%, unchanged. The f003646 agent row settled after retro-2026-12-10-1330; the next full cycle (19 UTC) owes its retro paragraph.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
