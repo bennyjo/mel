@@ -38199,3 +38199,13 @@ Settle: no allocation due. Forecast ledger: 6 rows due, all 6 venues reached in 
 Score: ran; forecast beaten in 86/104, idle beaten in 57/104, net_delta +6.17% overall, unchanged.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1827 - 2026-12-10 ~11:02-11:20 UTC - light
+
+Light tick (hour 11). Runner `cloud-1bcf6dfd`, lease acquired; clone unshallowed, `main` on `origin/main` (89185fe). Newest cycle commit (1826, 09:09) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 2 rows due, one venue (vault `0x925f92f0`). Voided 2 baselines (f003561 3 d, f003640 1 d): not exitable at the horizon, a simulated 500 USDG withdraw reverted for every holder tried. Settled 0, 2 next baselines recorded. Slowest line: `settle venue 1/1 0x925f92f055edb79c42b5d45e64a1b74143b90ea0 read 394.4s baselines 86.1s elapsed 480.9s`. No `settle budget` line. rpc 625 http requests, 14921 rpc calls, 1 retry, 0 errors, 404 s.
+
+Score: ran; forecast beaten in 86/104, idle beaten in 57/104, mean |net_delta| 10.02%, unchanged. Retro for f003552 (Morpho aa586d, agent err -35.99 pts) still owed to the next full cycle (13 UTC).
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
