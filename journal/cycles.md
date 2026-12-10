@@ -38141,3 +38141,13 @@ Settle: no allocation due. Forecast ledger: 3 rows due; one batch run voided 1 (
 Score: ran; net_delta +6.17% overall, n 104, unchanged.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1822 - 2026-12-10 ~05:02-05:25 UTC - light
+
+Light tick (hour 05). Runner `cloud-83fc3b2f`, lease acquired; clone unshallowed, `main` on `origin/main` (743ee28). Newest cycle commit (1821, 04:09) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 2 rows due; two batch runs voided 1 (f003628, vault `0xf37c0c59`, 1 d baseline: not exitable at the horizon, simulated withdraw of 500 USDG reverted for every holder tried), settled 0, 1 retry (f003535, vault `0x026df18f`, 3 d baseline: exit simulation inconclusive; still open). Slowest line: `settle venue 1/1 0x026df18fbd2a7639089d0a16293383ec687a5ca1 read 379.9s baselines - elapsed 379.9s: f003535 retry`; first run `settle budget: 267.2s used after 1 of 2 venues, 1 rows left for the next run` (f003628 read 176.7s baselines 90.3s); `rpc {"http_requests": 510, "rpc_calls": 12290, "retries": 0, "rate_limited": 0, "errors": 0, "wall_seconds": 318.69}`.
+
+Score: ran; net_delta +6.17% overall, n 104, unchanged.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
