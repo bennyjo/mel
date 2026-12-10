@@ -38179,3 +38179,13 @@ Forecasts: 6 recorded, all from the rule. f003685-f003687 Arcadia Senior `0xa5e1
 Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00111 (aa586d, forecast 19.97%) faces an advert now at 18.97%. Next maturities a00105 and a00111 in about 2.5 d.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`.
+
+## Cycle 1825 - 2026-12-10 ~08:03-08:15 UTC - light
+
+Light tick (hour 08). Runner `cloud-8f9f36d8`, lease acquired; clone unshallowed, `main` on `origin/main` (ec0d7bb). Newest cycle commit (1824, 07:24) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 8 rows due; settled 2 agent rows (f003554 realized +3.80%, err +0.03%; f003553 realized +3.54%, err -0.14%), voided 0. The 240 s budget stopped after 2 of 8 venues (venue reads took 205 s and 156 s on the public endpoint); 6 rows left for the next run (f003552 f003550 f003549 f003548 f003547 f003535).
+
+Score: ran; forecast beaten in 86/104, idle beaten in 57/104, net_delta +6.17% overall, unchanged.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
