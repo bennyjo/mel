@@ -38131,3 +38131,13 @@ Forecasts: 6 recorded, all Morpho, all from the rule on the quote. f003673 0309c
 Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. Next maturities a00105 and a00111 in about 2.8 d.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`.
+
+## Cycle 1821 - 2026-12-10 ~04:02-04:15 UTC - light
+
+Light tick (hour 04). Runner `cloud-027da776`, lease acquired; clone unshallowed, `main` on `origin/main` (c7a00df). Newest cycle commit (1820, 01:15) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 3 rows due; one batch run voided 1 (f003629, vault `0xe24cabdf`, 1 d baseline: not exitable at the horizon, simulated withdraw of 500 USDG reverted for every holder tried); settled 0; 1 next baseline recorded. 2 rows left for the next run (f003628, f003535) past the 240 s budget. Slowest line: `settle venue 1/3 0xe24cabdf76dd1c2576049167eb1755c84b985c36 read 288.7s baselines 89.7s elapsed 378.6s: f003629 void`; `settle budget: 378.6s used after 1 of 3 venues, 2 rows left for the next run`; `rpc {"http_requests": 500, "rpc_calls": 11936, "retries": 0, "rate_limited": 0, "errors": 0, "wall_seconds": 318.15}`.
+
+Score: ran; net_delta +6.17% overall, n 104, unchanged.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
