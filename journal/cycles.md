@@ -38209,3 +38209,13 @@ Settle: no allocation due. Forecast ledger: 2 rows due, one venue (vault `0x925f
 Score: ran; forecast beaten in 86/104, idle beaten in 57/104, mean |net_delta| 10.02%, unchanged. Retro for f003552 (Morpho aa586d, agent err -35.99 pts) still owed to the next full cycle (13 UTC).
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1828 - 2026-12-10 ~12:02-12:20 UTC - light
+
+Light tick (hour 12). Runner `cloud-dffed270`, lease acquired; clone unshallowed, `main` on `origin/main` (4d371fd). Newest cycle commit (1827, 11:11) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 2 baseline rows due. Settled 0, voided 0. f003563 (vault `0xd42174d3`, 3 d) retried: exit simulation inconclusive, none of the recent depositors still holds shares. f003641 (Morpho `0x9d53d5e3`) left for the next run past the budget. Slowest line: `settle venue 1/2 0xd42174d3db28b0fa2bd25381c3521b18ae9db490 read 412.1s baselines - elapsed 412.2s: f003563 retry`. `settle budget: 412.2s used after 1 of 2 venues, 1 rows left for the next run`. rpc 509 http requests, 12271 rpc calls, 0 errors, 351 s.
+
+Score: ran; forecast beaten in 86/104, idle beaten in 57/104, mean |net_delta| 10.02%, unchanged. Retro for f003552 still owed to the 13 UTC full cycle.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
