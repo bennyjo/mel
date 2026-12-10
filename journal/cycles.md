@@ -38291,3 +38291,13 @@ Quote: `core/cost.py` round trip 1.7 bps Morpho, 5.3 bps vault, 6.4 bps v3 pool,
 Forecasts: 1 recorded, f003709 Spark 1 d at 3.80% (rule: trailing 24 h from f003702's 13:22Z read; live read t24h 3.79%). Every quoted Morpho market, Steakhouse, `0x65dc90cd` and Arcadia Senior hold live agent rows at all three horizons. ArcadiaV2 Global `0xf37c0c59` 1 d and 3 d are free but skipped: its last three forecast rows (f003514, f003578, f003628) voided as not exitable, a 500 USDG withdraw reverting for every holder. Grove, `0x026df18f` and Flock have no readable event rate, so the rule returns nothing.
 
 Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00111 (aa586d, forecast 19.97% gross) now faces a 20.01% advert. Next maturities a00105 and a00111 in about 2.0 d.
+
+## Cycle 1835 - 2026-12-10 ~20:02-20:17 UTC - light
+
+Light tick (hour 20). Runner `cloud-2e11ccd4`, lease acquired; clone unshallowed, `main` on `origin/main` (dff1b0a). Newest cycle commit (1834, 19:16) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 8 rows due. Settled 2 (f003657 agent, Morpho c845da, 1 d, realized +3.83% vs forecast +3.85%, err -0.02 pts; f003652 baseline, vault `0x52e65b17`, 1 d, realized -98.10%, advertised was -113.50%: a second vault whose share price fell, same shape as f003651), voided 1 (f003653, Morpho aba3ac, free liquidity at exit 82.25 USDG under 2.0 x 250), 2 next baselines recorded. f003650 (vault `0xbeefff13`) retried: exit simulation inconclusive, no recent depositor still holds shares. f003649, f003647, f003563 and f003641 left past the budget. Slowest line: `settle venue 4/8 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 318.3s baselines - elapsed 448.2s: f003650 retry` (also venue 2/8 aba3ac baselines 101.7s). `settle budget: 448.2s used after 4 of 8 venues, 4 rows left for the next run`. rpc 516 http requests, 11921 rpc calls, 1 retry, 0 errors, 385 s.
+
+Score: ran; forecast beaten in 86/104, idle beaten in 57/104, mean |net_delta| 10.02%, unchanged. No allocation settled; the f003657 agent row is covered at the 01 UTC full cycle's retro paragraph.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
