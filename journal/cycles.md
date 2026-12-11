@@ -38413,3 +38413,13 @@ Quote: `core/cost.py` round trip 1.6 bps Morpho, 5.2 bps vault, 6.3 bps v3 pool 
 Forecasts: 5 recorded, all 1 d Morpho, freed by the 1840 settles: f003730 0309c0 3.18%, f003731 127353 3.66%, f003732 1efd13 4.96%, f003733 919a9b 3.86% (at target, advert), and f003734 aa586d 18.11% (spot x0.93, decay branch). Every other quoted venue already holds live agent rows. ArcadiaV2 Global `0xf37c0c59` 1 d and 3 d were free, but I skipped them as in 1839: its rows keep voiding as not exitable. Grove, `0x026df18f` and Flock have no readable rate.
 
 Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00105 and a00111 mature in about 1.5 d.
+
+## Cycle 1846 - 2026-12-11 ~10:02-10:20 UTC - light
+
+Light tick (hour 10). Runner `cloud-096af2ad`, lease acquired; clone unshallowed, `main` on `origin/main` (5f40b59). Newest cycle commit (1845, 07:26) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, two runs, nothing settled or voided. Both runs spent the whole budget on the first venue, vault `0xbeefff13` (f003592, 3 d baseline): exit simulation inconclusive, no depositor list readable, row left open (retry). Slowest line run 1: `settle venue 1/4 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 398.1s baselines - elapsed 398.2s`; `settle budget: 398.2s used after 1 of 4 venues, 3 rows left for the next run`; rpc 507 http, 12269 calls, 0 retries, 0 errors. Run 2: read 306.6s, same budget line, rpc 382 http, 9209 calls. Still due: f003689 f003688 f003685 (agent 1 d rows, Morpho venues `0x65dc90cd`, `0xbeeff033`, `0xa5e1e1f9`). The vault is ordered first and starves the cheap Morpho rows behind it; see the 1842 proposal.
+
+Score: ran; no allocation settled. Forecast beaten in 86/104, idle beaten in 57/104, net_delta +6.17% overall, unchanged. Retro owed: none new.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
