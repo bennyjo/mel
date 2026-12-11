@@ -38459,3 +38459,13 @@ Quote: `core/cost.py` round trip 1.6 bps Morpho, 5.2 bps vault, 6.3 bps v3 pool 
 Forecasts: 3 recorded, 1 d, freed by today's settles, all by the rule: f003736 `0xbeeff033` 3.32% (t24 from f003718), f003737 `0x65dc90cd` 0.54% (t7), f003738 Arcadia Senior 65.45% (t7, no override). ArcadiaV2 Global `0xf37c0c59` skipped again (rows keep voiding as not exitable); Grove, `0x026df18f`, Flock, `0xbeeff039` have no readable rate.
 
 Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00105 and a00111 mature in about 1.3 d.
+
+## Cycle 1850 - 2026-12-11 ~14:02-14:15 UTC - light
+
+Light tick (hour 14). Runner `cloud-36f78007`, lease acquired; clone unshallowed, `main` on `origin/main` (e1a2d2b). Newest cycle commit (1849, 13:26) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one run: 8 due; f003606 (baseline, Morpho `0x9d53d5e3:0x0309c02d`, 3 d) settled at realized +3.18%; 1 next baseline recorded. `settle venue 1/6 ... read 5.7s baselines 339.4s elapsed 345.3s`: the baseline recording after the exit read, not the read, used the budget this time; rpc 123 http, 2652 calls, 2 retries, 0 errors. Still due, 7 rows: f003607 f003696 f003608 f003695 f003605 f003694 f003592.
+
+Score: ran; no allocation settled. Forecast beaten in 86/104, idle beaten in 57/104, unchanged. Retro owed: none new.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
