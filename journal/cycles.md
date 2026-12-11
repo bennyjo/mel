@@ -38387,3 +38387,13 @@ Settle: no allocation due. Forecast ledger: ran settle twice. Run 1 settled 0, v
 Score: ran; no allocation settled.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1844 - 2026-12-11 ~06:02-06:25 UTC - light
+
+Light tick (hour 6). Runner `cloud-79b45b58`, lease acquired; clone unshallowed, `main` on `origin/main` (b7807f9). Newest cycle commit (1843, 05:13) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger run 1: voided f003666 (vault `0x37788ff0`, exit simulation inconclusive: none of the 50 largest recent depositors or 26 other addresses still held shares), 1 next baseline recorded. `settle venue 1/4 0x37788ff0... read 388.4s baselines 80.2s elapsed 468.9s`; budget stopped after 1 of 4 venues; rpc 624 http, 14961 calls, 0 retries, 0 errors. Run 2 hit the 590 s tool timeout with no output; the ledger shows two further rows settled or voided (open forecast rows 110 -> 108). Still due: f003563, f003641, f003665. Light ticks never retro; the retro owed from 1840 is carried to the hour-7 full cycle.
+
+Score: ran; no allocation settled.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
