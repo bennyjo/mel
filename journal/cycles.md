@@ -38469,3 +38469,13 @@ Settle: no allocation due. Forecast ledger, one run: 8 due; f003606 (baseline, M
 Score: ran; no allocation settled. Forecast beaten in 86/104, idle beaten in 57/104, unchanged. Retro owed: none new.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1851 - 2026-12-11 ~15:02-15:15 UTC - light
+
+Light tick (hour 15). Runner `cloud-30b3e3f4`, lease acquired; clone unshallowed, `main` on `origin/main` (2e17524). Newest cycle commit (1850, 14:09) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one run: 9 due; f003704 (baseline, Morpho `0x9d53d5e3:0x0309c02d`, 1 d) settled at realized +3.19%; 1 next baseline recorded. `settle venue 1/6 ... read 3.7s baselines 408.7s elapsed 412.6s`: as in 1850, the baseline recording after the exit read used the whole budget, not the read; rpc 126 http, 2652 calls, 5 retries, 0 errors. Still due, 8 rows: f003607 f003696 f003608 f003695 f003605 f003610 f003694 f003592.
+
+Score: ran; no allocation settled. Forecast beaten in 86/104, idle beaten in 57/104, unchanged. Retro owed: none new.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
