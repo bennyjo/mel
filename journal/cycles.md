@@ -38479,3 +38479,13 @@ Settle: no allocation due. Forecast ledger, one run: 9 due; f003704 (baseline, M
 Score: ran; no allocation settled. Forecast beaten in 86/104, idle beaten in 57/104, unchanged. Retro owed: none new.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1852 - 2026-12-11 ~16:02-16:30 UTC - light
+
+Light tick (hour 16). Runner `cloud-20732958`, lease acquired; clone unshallowed, `main` on `origin/main` (16b262c). Newest cycle commit (1851, 15:10) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 8 due; `forecast.py settle` hit the 600 s tool limit (piped through `tail`, so no `settle venue` lines were kept) and was stopped by me. Rows it wrote before the stop stayed in `journal/forecasts.jsonl`: 8 due became 3 due (open rows 113 to 112), so about 5 settled and some baselines were recorded; exact counts and the slowest venue line are not known. Still due: f003592 f003610 f003694. Lesson for the next tick: run settle without `| tail` so the per-venue lines survive a stop.
+
+Score: ran; no allocation settled. Lending 0-7 d interval still cannot tell the agent from the best baseline. Retro owed: none new from allocations; the forecast rows settled here are not agent rows.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
