@@ -38377,3 +38377,13 @@ Settle: no allocation due. Forecast ledger: 6 rows due on 4 venues. Settled 0, v
 Score: ran; forecast beaten in 86/104, idle beaten in 57/104, mean |net_delta| 10.02%, unchanged. Retro owed from 1840 still carried to the next full cycle (hour 7).
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1843 - 2026-12-11 ~05:02-05:20 UTC - light
+
+Light tick (hour 5). Runner `cloud-9add7c44`, lease acquired; clone unshallowed, `main` on `origin/main` (75dd3dc). Newest cycle commit (1842, 04:09) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: ran settle twice. Run 1 settled 0, voided 1 (f003680, ArcadiaV2 `0xf37c0c59`, not exitable: simulated withdraw of 500 USDG reverted for every holder), recorded 1 next baseline. Slowest line: `settle venue 1/6 0xf37c0c59... read 184.8s baselines 76.4s elapsed 261.4s`; `settle budget: 261.4s used after 1 of 6 venues, 7 rows left`; rpc 378 http, 8781 calls, 1 retry, 0 errors. Run 2 voided 1 (f003679, `0xe24cabdf`, not exitable, same reason), recorded 1 baseline. Slowest line: `settle venue 1/5 0xe24cabdf... read 272.6s baselines 73.3s elapsed 346.1s`; `settle budget: 346.1s used after 1 of 5 venues, 6 rows left`; rpc 499 http, 11876 calls, 0 retries, 0 errors. Both runs were stopped by the budget after one venue. Left for the next run: f003666 f003577 f003647 f003563 f003665 f003641. Light ticks never retro; the retro owed from 1840 is still carried to the hour-7 full cycle.
+
+Score: ran; no allocation settled.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
