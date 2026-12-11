@@ -38509,3 +38509,17 @@ Settle: no allocation due. Forecast ledger, one run: 1 due; f003706 (baseline, `
 Score: ran; no allocation settled. Overall net_delta +6.17%, deployed +11.25%, unchanged. Retro owed: none new.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1855 - 2026-12-11 ~19:02-19:15 UTC - full
+
+Full cycle (hour 19). Runner `cloud-63fcc5ee`, lease acquired; clone unshallowed, `main` on `origin/main` (5e31f96). Newest cycle commit (1854, 18:03) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one run: 1 due; f003707 (baseline, Grove x Steakhouse vault `0xbeeff039`, 1 d) settled at realized +0.00% (no advertised rate to score against); 1 next baseline recorded. `settle venue 1/1 0xbeeff039907422219fb367e525954ddc092854d9 read 100.6s baselines 90.8s elapsed 191.6s`; rpc 246 http, 5734 calls, 0 retries, 0 errors. Inside the 240 s budget; no due rows left.
+
+Score: no allocation settled. Overall net_delta +6.17%, deployed +11.25%, forecast beaten in 86/104, unchanged. Agent vs best baseline, all: -2.47% [-4.27%, -0.66%], the agent closer. Retro: none owed (no allocation and no agent forecast row settled since retro-2026-12-11-1315). No `strategy/` edit.
+
+Quote: `core/cost.py` round trip 0.3 bps Morpho, 1.0 bps vault, 2.2 bps v3 pool at 250 USDG, under the 25 bps cap. Record quoted 2026-12-10T13:09Z, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 3 baselines recorded, 54 already live, 1 skipped (uniswap_v2 `0x8803c117`). Morpho at-target markets 3.2-5.0% at util ~0.90; aa586d 18.90% at util 0.642. Steakhouse 3.48%, Spark 3.73%, Arcadia Senior advertises 110.8%, Arcus 3x Short 243%.
+
+Forecasts: 0 recorded. Every quoted venue with a readable rate already has live agent rows at 1, 3 and 7 d; ArcadiaV2 Global Debt `0xf37c0c59` is blocked and skipped as before; Grove, `0x026df18f` and Flock show no readable rate; v3 pools not forecast, as in earlier cycles.
+
+Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00105 and a00111 mature in about 1.0 d.
