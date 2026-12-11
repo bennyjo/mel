@@ -38347,3 +38347,13 @@ Quote: `core/cost.py` round trip 1.7 bps Morpho, 5.3 bps vault, 6.4 bps v3 pool 
 Forecasts: 1 recorded, f003719 Morpho c845da 1 d at 3.86% (rule: IRM spot at util 0.900). Every other quoted Morpho market, Steakhouse, Spark, `0x65dc90cd` and Arcadia Senior hold live agent rows at all three horizons. ArcadiaV2 Global `0xf37c0c59` 1 d and 3 d free but skipped, as in 1834: its last three forecast rows voided as not exitable. Grove, `0x026df18f` and Flock have no readable event rate, so the rule returns nothing.
 
 Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. Next maturities a00105 and a00111 in about 1.8 d.
+
+## Cycle 1840 - 2026-12-11 ~02:02-02:15 UTC - light
+
+Light tick (hour 2). Runner `cloud-6ac8ac7a`, lease acquired; clone unshallowed, `main` on `origin/main` (b86fbcd). Newest cycle commit (1839, 01:12) over 20 min old at tick start, no collision.
+
+Settle: no allocation due. Forecast ledger: 11 rows due. Settled 5 agent rows (f003673-f003674, f003676-f003678, Morpho 0x9d53d5e3 markets, 1 d; realized +3.18%, +3.65%, +4.94%, +3.86%, +18.80%; agent error -0.01% on four, -2.04% on f003678), voided 0, 0 next baselines recorded. f003666 (vault `0x37788ff0`) retried: exit simulation inconclusive, 290 s read. Budget stopped after 6 of 9 venues; f003577, f003647, f003563, f003665, f003641 left for the next run. Light ticks never retro, so the next full cycle owes the retro on these rows.
+
+Score: ran; forecast beaten in 86/104, idle beaten in 57/104, mean |net_delta| 10.02%, unchanged. No allocation settled.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
