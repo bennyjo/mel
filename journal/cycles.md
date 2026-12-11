@@ -38443,3 +38443,19 @@ Settle: no allocation due. Forecast ledger, one run, nothing settled or voided. 
 Score: ran; no allocation settled. Forecast beaten in 86/104, idle beaten in 57/104, net_delta +6.17% overall, unchanged. Retro owed: none new.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1849 - 2026-12-11 ~13:02-13:35 UTC - full
+
+Full cycle (hour 13). Runner `cloud-9ec5996a`, lease acquired; clone unshallowed, `main` on `origin/main` (8ec9408). Newest cycle commit (1848, 12:10) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 6 due. Instead of a batch run that would again spend its budget on vault `0xbeefff13` (f003592), I settled the three starved agent rows by id: f003685 (Arcadia Senior `0xa5e1e1f9`, 1 d) realized 5.55% vs forecast 74.72%; f003688 (Steakhouse `0xbeeff033`) 3.35% vs 3.43%; f003689 (`0x65dc90cd`) 0.15% vs 0.66%. 3 settled, 0 voided, 0 baselines recorded. Correction to cycles 1846-1848: these three are ERC-4626 vaults, not Morpho markets, and each exit read alone took 185-197 s, e.g. `settle venue 1/1 0x65dc90cd3a0bcde967c8ae6019d6790b616e78f7 read 197.4s baselines 0.1s elapsed 197.7s`; rpc 260 http, 6153 calls, 0 errors. So the starvation is every vault exit read on the cloud endpoint, not one vault (evidence for the 1842 proposal). Still due: f003592 (`0xbeefff13`), f003605 (`0xe24cabdf`), f003694 (Morpho), left for the next tick.
+
+Score: no allocation settled. Forecast beaten in 86/104, idle beaten in 57/104, net_delta +6.17% overall, unchanged.
+
+Retro: `retro-2026-12-11-1315` covers the three agent rows. f003685 was a rate miss: the trailing week averages Arcadia's weekly lump, which a 1 d window between lumps does not see. No `strategy/` edit; `forecast_rule.py` is held by E-2026-11-29-a and E-2026-12-07-a.
+
+Quote: `core/cost.py` round trip 1.6 bps Morpho, 5.2 bps vault, 6.3 bps v3 pool (50 USDG), under the 25 bps cap. Record quoted 2026-12-10T13:09Z, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 `0x8803c117`; Arcus 3x Short `0xadcceee8` over 1000%). Morpho unchanged: at-target markets 3.2-5.0%, aa586d 19.17% at util 0.643. Arcadia Senior advertises 110.8%.
+
+Forecasts: 3 recorded, 1 d, freed by today's settles, all by the rule: f003736 `0xbeeff033` 3.32% (t24 from f003718), f003737 `0x65dc90cd` 0.54% (t7), f003738 Arcadia Senior 65.45% (t7, no override). ArcadiaV2 Global `0xf37c0c59` skipped again (rows keep voiding as not exitable); Grove, `0x026df18f`, Flock, `0xbeeff039` have no readable rate.
+
+Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00105 and a00111 mature in about 1.3 d.
