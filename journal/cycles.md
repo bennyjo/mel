@@ -38367,3 +38367,13 @@ Settle: no allocation due. Forecast ledger: 6 rows due on 4 venues. Settled 0, v
 Score: ran; forecast beaten in 86/104, idle beaten in 57/104, mean |net_delta| 10.02%, unchanged. No allocation settled, so no retro owed beyond the one carried from 1840.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1842 - 2026-12-11 ~04:02-04:15 UTC - light
+
+Light tick (hour 4). Runner `cloud-d49b9468`, lease acquired; clone unshallowed, `main` on `origin/main` (818ef80). Newest cycle commit (1841, 03:08) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 6 rows due on 4 venues. Settled 0, voided 0, recorded 0. f003666 (`0x37788ff0`) retried again, exit simulation inconclusive. Slowest line: `settle venue 1/4 0x37788ff0... read 401.1s baselines - elapsed 401.2s`; `settle budget: 401.2s used after 1 of 4 venues, 5 rows left for the next run`; `rpc` 510 http requests, 12345 rpc calls, 0 retries, 0 errors, 339.9 s. Five rows left (f003577, f003647, f003563, f003665, f003641). Third tick running blocked behind this venue; written up in `journal/proposals.md`.
+
+Score: ran; forecast beaten in 86/104, idle beaten in 57/104, mean |net_delta| 10.02%, unchanged. Retro owed from 1840 still carried to the next full cycle (hour 7).
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
