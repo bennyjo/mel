@@ -38397,3 +38397,19 @@ Settle: no allocation due. Forecast ledger run 1: voided f003666 (vault `0x37788
 Score: ran; no allocation settled.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1845 - 2026-12-11 ~07:02-07:32 UTC - full
+
+Full cycle (hour 7). Runner `cloud-2349aaf4`, lease acquired; clone unshallowed, `main` on `origin/main` (df3fbb6). Newest cycle commit (1844, 06:20) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger run 1: 3 due on 2 venues. Voided f003563 and f003665 (Flock `0xd42174d3`, exit simulation inconclusive: no recent depositor still holds shares), 2 next baselines recorded. Slowest line: `settle venue 1/2 0xd42174d3db28b0fa2bd25381c3521b18ae9db490 read 403.8s baselines 78.3s elapsed 482.2s`; `settle budget: 482.2s used after 1 of 2 venues, 1 rows left for the next run`; rpc 622 http, 14885 calls, 0 retries, 0 errors, 407 s. Run 2 (4 venues, all Morpho): settled f003682, f003683 (+3.86%), f003684 (`0x5f009e07`, -97.92%), all baselines; voided f003641 (Morpho 7c820d, free liquidity 370.7 USDG under 2.0 x 250); 4 baselines recorded. Slowest: `settle venue 4/4 ...:0x7c820d6a... read 2.8s baselines 80.1s elapsed 245.2s`; rpc 368 http, 7933 calls, 0 errors, 200 s. Due list cleared. Vault exit reads (Flock 404 s, `0x37788ff0` 388 s last tick) still take most of the budget, as in the 1842 proposal.
+
+Score: forecast beaten in 86/104, idle beaten in 57/104, net_delta +6.17% overall, mean |net_delta| 10.02%, unchanged. Agent vs best baseline: -2.47% [-4.29%, -0.66%] overall, agent closer.
+
+Retro: `retro-2026-12-11-0715` covers the five 1 d Morpho agent rows from light tick 1840. Four at-target rows missed by about -0.01 pts. f003678 (aa586d, util 0.675) was a rate miss: forecast 20.84%, realized 18.80%. The x0.93 decay branch had the right sign but not enough size. No `strategy/` edit: `forecast_rule.py` is held by E-2026-11-29-a and E-2026-12-07-a.
+
+Quote: `core/cost.py` round trip 1.6 bps Morpho, 5.2 bps vault, 6.3 bps v3 pool (50 USDG), under the 25 bps cap. Record quoted 2026-12-10T13:09Z, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 `0x8803c117`; Arcus 3x Short `0xadcceee8` over 1000%). aa586d at 19.47% spot, util 0.643 (19.17% at 0.635 in 1839). At-target Morpho markets unchanged. Arcadia Senior advertises 94.3%; the rule caps it at its trailing week.
+
+Forecasts: 5 recorded, all 1 d Morpho, freed by the 1840 settles: f003730 0309c0 3.18%, f003731 127353 3.66%, f003732 1efd13 4.96%, f003733 919a9b 3.86% (at target, advert), and f003734 aa586d 18.11% (spot x0.93, decay branch). Every other quoted venue already holds live agent rows. ArcadiaV2 Global `0xf37c0c59` 1 d and 3 d were free, but I skipped them as in 1839: its rows keep voiding as not exitable. Grove, `0x026df18f` and Flock have no readable rate.
+
+Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00105 and a00111 mature in about 1.5 d.
