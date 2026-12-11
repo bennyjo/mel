@@ -38331,3 +38331,19 @@ Settle: no allocation due. Forecast ledger: 5 rows due. Settled 0, voided 1 (f00
 Score: ran; forecast beaten in 86/104, idle beaten in 57/104, mean |net_delta| 10.02%, unchanged. No allocation or agent row settled, so no retro owed.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1839 - 2026-12-11 ~01:02-01:20 UTC - full
+
+Full cycle (hour 1). Runner `cloud-c3b15e40`, lease acquired; clone unshallowed, `main` on `origin/main` (23e0d5e). Newest cycle commit (1838, 00:09) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger: 8 rows due on 6 venues. Settled 1 (f003668 baseline, Steakhouse `0xbeeff033`, 1 d, realized +3.36%), voided 1 (f003670 baseline, Morpho 0b6969: not exitable, free liquidity 10.00 USDG under 2.0 x 250), 2 next baselines recorded. Slowest line: `settle venue 2/6 0xbeeff033f34c046626b8d0a041844c5d1a5409dd read 106.5s baselines 74.9s elapsed 274.2s: f003668 settled` (venue 1/6, Morpho 0b6969, read 4.1s but baselines 88.4s). `settle budget: 274.2s used after 2 of 6 venues, 6 rows left for the next run` (f003666 f003577 f003647 f003563 f003665 f003641). rpc 369 http requests, 8373 rpc calls, 0 retries, 0 errors, 230 s. Not re-run: the quote needed the time.
+
+Score: forecast beaten in 86/104, idle beaten in 57/104, net_delta +6.17% overall, mean |net_delta| 10.02%, unchanged.
+
+Retro: `retro-2026-12-11-0110` covers f003657 (Morpho c845da 1 d, -0.02 pts, spot-at-target rule held), settled on light tick 1835. No `strategy/` edit: `forecast_rule.py` held by E-2026-11-29-a and E-2026-12-07-a, the chooser section by E-2026-12-06-a.
+
+Quote: `core/cost.py` round trip 1.7 bps Morpho, 5.3 bps vault, 6.4 bps v3 pool (50 USDG), under the 25 bps cap. Record quoted 13:09Z yesterday, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 54 live, 2 skipped (uniswap_v2 `0x8803c117`; Arcus 3x `0xadcceee8` over 1000%). aa586d at 19.17% spot, util 0.635 (20.01% at 0.646 in 1834). Morpho markets at target: c845da 3.86%, 919a9b 3.86%, 1efd13 4.96%, 0309c0 3.18%, 127353 3.66%. Arcadia Senior `0xa5e1e1f9` advertises 92.9% from 6 events over 3.8 d (a00105 open there, forecast 23.40%); the rule caps the tranche at its trailing week, so the advert is a lump, not a rate.
+
+Forecasts: 1 recorded, f003719 Morpho c845da 1 d at 3.86% (rule: IRM spot at util 0.900). Every other quoted Morpho market, Steakhouse, Spark, `0x65dc90cd` and Arcadia Senior hold live agent rows at all three horizons. ArcadiaV2 Global `0xf37c0c59` 1 d and 3 d free but skipped, as in 1834: its last three forecast rows voided as not exitable. Grove, `0x026df18f` and Flock have no readable event rate, so the rule returns nothing.
+
+Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. Next maturities a00105 and a00111 in about 1.8 d.
