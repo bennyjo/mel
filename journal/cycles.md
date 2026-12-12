@@ -38573,3 +38573,17 @@ Settle: no allocation due. Forecast ledger, two runs, nothing settled: f003716 (
 Score: ran; no allocation settled. Overall net_delta +6.17%, deployed +11.25%, unchanged. Retro owed: none new.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1861 - 2026-12-12 ~01:02-01:30 UTC - full
+
+Full cycle (hour 1). Runner `cloud-93bf4721`, lease acquired; clone unshallowed, `main` on `origin/main` (194342c). Newest cycle commit (1860, 00:14) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one run: 3 due. f003717 (baseline, Morpho aa586d, 1 d) voided, not exitable at the horizon (free liquidity 10.0 USDG against 2 x 250); f003716 (baseline, vault `0x026df18f`) retried a third time, exit simulation inconclusive (none of the 4 largest recent depositors or 16 other recent holders still hold shares); f003715 (`0xbeefff13`) not reached for the second run in a row, left for the next run. Slowest line: `settle venue 2/3 0x026df18fbd2a7639089d0a16293383ec687a5ca1 read 396.1s baselines - elapsed 487.7s`; `settle budget: 487.7s used after 2 of 3 venues, 1 rows left for the next run`; rpc 630 http, 14956 calls, 0 retries, 0 errors. 1 next baseline recorded. `0x026df18f`'s exit read alone has now used 284-423 s on four runs and starves the row behind it; evidence for the deep retro's table.
+
+Score: no allocation settled. Overall net_delta +6.17%, deployed +11.25%, forecast beaten in 86/104, unchanged. Retro: retro-2026-12-12-0115 for agent row f003709 (Spark 1 d, forecast 3.80%, realized 3.78%). Experiments: 3 open (E-2026-11-29-a, E-2026-12-06-a, E-2026-12-07-a); no `strategy/` edit.
+
+Quote: `core/cost.py` round trip at 250 USDG under the 25 bps cap. Record quoted 2026-12-10T13:09Z, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 `0x8803c117`). Morpho at-target markets 3.2-5.0% at util ~0.90; aa586d 18.20% at util 0.632. Steakhouse 3.47%, Spark 3.73%, Arcadia Senior advertises 129.3%, Arcus 3x Short 243%.
+
+Forecasts: 1 recorded, by the rule: f003762 Spark `0xde770c84` 1 d 3.80% (no trailing 24h, trailing 7d from f003760). Every other quoted venue with a readable rate already has live agent rows at all three horizons; ArcadiaV2 Global Debt `0xf37c0c59` skipped as before (rows keep voiding as not exitable); Grove, `0x026df18f`, Flock show no readable rate; v3 pools not forecast.
+
+Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00105 and a00111 mature in about 18 h.
