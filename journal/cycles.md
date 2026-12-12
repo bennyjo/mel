@@ -38607,3 +38607,13 @@ Settle: no allocation due. Forecast ledger, one run: 3 settled, 1 voided, 4 reco
 Score: ran; no allocation settled. Overall net_delta +6.17%, deployed +11.25%, unchanged. Retro owed: f003719 agent row (next full cycle).
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1864 - 2026-12-12 ~04:02-04:15 UTC - light
+
+Light tick (hour 4). Runner `cloud-50d1affa`, lease acquired; clone unshallowed, `main` on `origin/main` (94ca3a4). Newest cycle commit (1863, 03:07) over 20 min old at start of run, no collision.
+
+Settle: no allocation due. Forecast ledger, one run: 1 settled, 1 voided, 2 recorded. f003623 (baseline, Morpho aa586d, 3 d) realized +19.47% (adv -4.17%); f003622 (baseline, ArcadiaV2 Global Debt `0xf37c0c59`) voided, not exitable at the horizon (simulated withdraw of 500 USDG reverted for every holder tried). Left for the next run: f003716 f003715. Slowest line: `settle venue 2/4 0xf37c0c59... read 167.1s baselines 74.8s elapsed 324.2s`; `settle budget: 324.2s used after 2 of 4 venues, 2 rows left for the next run`; rpc 499 http, 11431 calls, 0 errors.
+
+Score: ran; no allocation settled. Overall net_delta +6.17%, deployed +11.25%, unchanged. Retro owed: f003719 agent row (next full cycle).
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
