@@ -38745,3 +38745,21 @@ Settle: no allocation due. Forecast ledger, one run (it passed the tool limit an
 Score: ran; no allocation settled. Overall net_delta +6.17%, deployed +11.25%, forecast beaten in 86/104, unchanged. Retro: none owed for allocations.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1877 - 2026-12-12 ~19:02-20:00 UTC - full
+
+Full cycle (hour 19). Runner `cloud-434468af`, lease acquired; clone unshallowed, `main` on `origin/main` (3f5e0b6). Newest cycle commit (1876, 18:22) over 20 min old, no collision.
+
+Settle: a00111 (Morpho aa586d, 3 d) settled at 17.80% net vs 19.97% forecast (advert 22.00% at entry), 0.337 USDG net. a00105 (Arcadia Senior, 7 d) settled at 45.80% net vs 23.40% forecast (advert 16.98%), 1.815 USDG net. Both matured inside this cycle and were settled once due. Forecast ledger, five runs, all inside the tool limit, due list cleared: 12 settled (f003656, f003749, f003632, f003731, f003659, f003660, f003750, f003455, f003630, f003723, f003738, f003716), 2 voided (f003751 Arcus 3x Short baseline: simulated 500 USDG withdraw reverted for every holder; f003715 `0xbeefff13` baseline: exit simulation inconclusive, no holder found), 11 baselines recorded. Slowest line: `settle venue 1/1 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 400.4s baselines 73.6s elapsed 474.2s`. Budget lines that printed: run 1 `251.9s used after 3 of 6 venues, 6 rows left`, run 2 `428.5s used after 2 of 6 venues, 7 rows left` (Arcus `0xadcceee8` read 173.1s), run 3 `329.8s used after 3 of 5 venues, 2 rows left`, run 4 `244.6s used after 1 of 2 venues, 1 rows left` (`0x026df18f` read 172.4s); rpc 0 errors, at most 1 retry per run. Vault exit reads (`0xbeefff13`, Arcus, `0x026df18f`, `0x65dc90cd`, `0xbeeff039`, Arcadia) took 86-400 s each; Morpho and pools read in under 5 s; baselines cost ~75 s per vault venue.
+
+Score: overall net_delta +6.24% (was +6.17%), deployed +11.21%, forecast beaten in 87/106. Retro: retro-2026-12-12-1950 (a00111 rate miss low, decay outran x0.93; a00105 rate miss high, weekly lump larger than the trailing week; agent rows f003733, f003731, f003738, with f003738 Arcadia 1 d the worst at 65.45% vs 8.87%). Experiments: 3 open (E-2026-11-29-a, E-2026-12-06-a, E-2026-12-07-a); no `strategy/` edit.
+
+Quote: `core/cost.py` round trip 0.3 bps Morpho, 1.0 bps vault at 250 USDG (gas 0.0201 gwei), under the 25 bps cap. Record quoted 2026-12-10T13:09Z (~54 h), no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 `0x8803c117`). Morpho at-target markets 3.2-5.0% at util ~0.90; aa586d 17.67-17.97% at util 0.635-0.641, still drifting down. Steakhouse 3.43%, Spark 3.73%, Arcadia Senior advertises 280.4% (trailing week 58.0%), Global Debt 8.39%, Arcus 3x Short -1480%.
+
+Forecasts: 4 recorded, all 1 d, by the rule: f003804 Morpho 919a9b 3.864% (spot, at target), f003805 Morpho 127353 3.654% (spot, at target), f003806 Steakhouse 3.22% (t24h from the 17:05 baseline; live t24h 3.21%), f003807 `0x65dc90cd` 0.12% (t24h from the 16:06 baseline; live 0.14%). Every other quoted venue with a readable rate has live agent rows at all three horizons.
+
+Allocated: a00112 Morpho aa586d, 250 USDG, 3 d, gross 16.71% (rule: spot 17.97% x0.93, util 0.641), net forecast 16.24%; a00113 Steakhouse `0xbeeff033`, 250 USDG, 7 d, gross 3.21% (rule: t24h), net forecast 2.65% (~5.1 bps, just over the 5 bps floor). Bankroll fully deployed (a00107, a00110, a00112, a00113), no idle row. Morpho at max_venue_share (500).
+
+Skipped: Arcadia Senior, whose advert reads 280% this cycle, over `max_plausible_apy` 2.0; the filter wants a second reading before allocating, though the rule's 7 d number (trailing week 58.0%) would have netted far more than Steakhouse. Dry run passed its exit simulation. If the advert is back under 200% next full cycle, it is the vault candidate. Spark already holds a00107 (one position per venue).
+
+Chain: Arcadia Senior's advertised rate has gone 17% (12-05) -> 111% (12-11) -> 129% (13Z) -> 280% (19Z) while realized 7 d holds run ~46%: the event-window advert on this tranche is dominated by its weekly lump, not a rate.
