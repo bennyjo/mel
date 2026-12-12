@@ -38587,3 +38587,13 @@ Quote: `core/cost.py` round trip at 250 USDG under the 25 bps cap. Record quoted
 Forecasts: 1 recorded, by the rule: f003762 Spark `0xde770c84` 1 d 3.80% (no trailing 24h, trailing 7d from f003760). Every other quoted venue with a readable rate already has live agent rows at all three horizons; ArcadiaV2 Global Debt `0xf37c0c59` skipped as before (rows keep voiding as not exitable); Grove, `0x026df18f`, Flock show no readable rate; v3 pools not forecast.
 
 Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00105 and a00111 mature in about 18 h.
+
+## Cycle 1862 - 2026-12-12 ~02:02-02:15 UTC - light
+
+Light tick (hour 2). Runner `cloud-70415762`, lease acquired; clone unshallowed, `main` on `origin/main` (832e2a9). Newest cycle commit (1861, 01:16) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one run: 2 settled, 0 voided, 1 recorded. f003719 (agent, Morpho aa586d, 1 d) realized +3.84% vs agent forecast within -0.02% (no retro on a light tick; owed to the next full cycle). f003718 (baseline, `0xbeeff033...`) realized +3.30%. f003716 (vault `0x026df18f`) retried a fourth time, exit simulation inconclusive; f003715 (`0xbeefff13...`) not reached, left for the next run. Slowest line: `settle venue 3/4 0x026df18fbd2a7639089d0a16293383ec687a5ca1 read 391.7s baselines - elapsed 560.2s`. `settle budget: 560.2s used after 3 of 4 venues, 1 rows left for the next run`; rpc 763 http, 18017 calls, 0 errors.
+
+Score: ran; no allocation settled. Overall net_delta +6.17%, deployed +11.25%, unchanged. Retro owed: f003719 agent row (next full cycle).
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
