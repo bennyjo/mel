@@ -38763,3 +38763,13 @@ Allocated: a00112 Morpho aa586d, 250 USDG, 3 d, gross 16.71% (rule: spot 17.97% 
 Skipped: Arcadia Senior, whose advert reads 280% this cycle, over `max_plausible_apy` 2.0; the filter wants a second reading before allocating, though the rule's 7 d number (trailing week 58.0%) would have netted far more than Steakhouse. Dry run passed its exit simulation. If the advert is back under 200% next full cycle, it is the vault candidate. Spark already holds a00107 (one position per venue).
 
 Chain: Arcadia Senior's advertised rate has gone 17% (12-05) -> 111% (12-11) -> 129% (13Z) -> 280% (19Z) while realized 7 d holds run ~46%: the event-window advert on this tranche is dominated by its weekly lump, not a rate.
+
+## Cycle 1878 - 2026-12-12 ~21:02-21:10 UTC - light
+
+Light tick (hour 21). Runner `cloud-06b01e2f`, lease acquired; clone unshallowed, `main` on `origin/main` (869330c). Newest cycle commit (1877, 19:58) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one run: 3 due on 3 venues; 2 settled (f003757 Morpho 9d53d5 market 127353 baseline, realized +3.65%; f003755 `0x52e65b17` price-driven baseline, realized +2243%), 1 voided (f003756 9d53d5 market aaba3a: free liquidity at exit 82.25 USDG, under 2.0 x 250), 3 baselines recorded. Slowest line: `settle venue 1/3 ... read 4.4s baselines 90.1s elapsed 94.6s`; rpc 251 http, 0 errors, wall 156.4s.
+
+Score: ran; no allocation settled. Overall net_delta +6.24%, deployed +11.21%, unchanged. Retro: none owed.
+
+Open: `a00107`, `a00110`, `a00112`, `a00113`. Bankroll fully deployed.
