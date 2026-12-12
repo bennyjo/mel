@@ -38563,3 +38563,13 @@ Settle: no allocation due. Forecast ledger, one run: f003714 (baseline, `0xde770
 Score: ran; no allocation settled. Overall net_delta +6.17%, deployed +11.25%, unchanged. Retro owed: none new.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1860 - 2026-12-12 ~00:02-00:25 UTC - light
+
+Light tick (hour 0). Runner `cloud-b1e36fe4`, lease acquired; clone unshallowed, `main` on `origin/main` (4368106). Newest cycle commit (1859, 23:06) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, two runs, nothing settled: f003716 (baseline, `0x026df18f...`, vault) retried both times, exit simulation inconclusive (no recent depositor still holds shares; second run widened to 16 other addresses); f003715 (`0xbeefff13...`) never reached, left for the next run. Slowest line: `settle venue 1/2 0x026df18fbd2a7639089d0a16293383ec687a5ca1 read 423.2s baselines - elapsed 423.3s` (first run read 283.6 s); `settle budget: 423.3s used after 1 of 2 venues, 1 rows left`; rpc 510 http, 12289 calls, 0 errors, 0 retries. 2 forecast rows still due.
+
+Score: ran; no allocation settled. Overall net_delta +6.17%, deployed +11.25%, unchanged. Retro owed: none new.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
