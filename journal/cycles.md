@@ -38651,3 +38651,13 @@ Quote: `core/cost.py` round trip 1.6 bps Morpho, 5.2 bps vault at 250 USDG, unde
 Forecasts: 1 recorded, by the rule: f003773 Morpho c845da 1 d 3.825% (spot advert, at target). Every other quoted venue with a readable rate already has live agent rows at all three horizons; ArcadiaV2 Global Debt `0xf37c0c59` skipped as before (its rows keep voiding as not exitable); Grove, `0x026df18f`, Flock show no readable rate; Arcus outside the rate bound; v3/v2 pools not forecast.
 
 Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00105 and a00111 mature in about 12.5 h.
+
+## Cycle 1868 - 2026-12-12 ~08:03-08:15 UTC - light
+
+Light tick (hour 8). Runner `cloud-aa6d173a`, lease acquired; clone unshallowed, `main` on `origin/main` (76f5779). Newest cycle commit (1867, ~07:25) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one run: 19 due on 14 venues; 4 settled (f003734, f003732, f003730, f003726), 1 voided (f003729, Morpho `0x7c820d6a`: free liquidity at exit 371.03 USDG, under 2.0 x 250), 2 baselines recorded. f003724 (Flock `0xd42174d3`) retried: exit simulation inconclusive. Slowest line: `settle venue 6/14 0xd42174d3... read 332.1s baselines - elapsed 427.1s`; `settle budget: 427.1s used after 6 of 14 venues, 13 rows left for the next run` (f003637 f003727 f003733 f003635 f003633 f003728 f003722 f003632 f003731 f003630 f003723 f003716 f003715). Flock exit read again ate most of the budget.
+
+Score: ran; no allocation settled. Overall net_delta +6.17%, deployed +11.25%, forecast beaten in 86/104, unchanged. Retro: none owed for allocations; agent forecast rows settled (f003734, f003732, f003730) go to the next full cycle's retro paragraph.
+
+Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
