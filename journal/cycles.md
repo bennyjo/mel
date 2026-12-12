@@ -38637,3 +38637,17 @@ Settle: no allocation due. Forecast ledger, one run: 0 settled, 0 voided, 0 reco
 Score: ran; no allocation settled. Overall net_delta +6.17%, deployed +11.25%, unchanged. Retro owed: f003719 agent row (next full cycle).
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1867 - 2026-12-12 ~07:02-07:25 UTC - full
+
+Full cycle (hour 7). Runner `cloud-de621750`, lease acquired; clone unshallowed, `main` on `origin/main` (e2de255). Newest cycle commit (1866, 06:09) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one run: 10 due on 9 venues; 0 settled, 0 voided, 0 recorded. f003724 (baseline, Flock Credit Vault `0xd42174d3`, 1 d) retried: exit simulation inconclusive (none of the 1 largest recent depositor or 1 other recent holder still holds shares). Slowest line: `settle venue 1/9 0xd42174d3db28b0fa2bd25381c3521b18ae9db490 read 399.5s baselines - elapsed 399.6s`; `settle budget: 399.6s used after 1 of 9 venues, 9 rows left for the next run` (f003637 f003635 f003633 f003722 f003632 f003630 f003723 f003716 f003715); rpc 509 http, 12271 calls, 0 retries, 0 errors. Fifth tick running where the first venue's vault exit read alone exceeds the budget; the freshest-first order puts a just-due vault row first and the Morpho/Arcadia rows behind it never get read. Not re-run: the same vault would go first again.
+
+Score: no allocation settled. Overall net_delta +6.17%, deployed +11.25%, forecast beaten in 86/104, unchanged. Retro: retro-2026-12-12-0715 for agent row f003719 (Morpho c845da, forecast 3.862%, realized 3.837%, a rate miss of 0.025 points). Experiments: 3 open (E-2026-11-29-a, E-2026-12-06-a, E-2026-12-07-a); no `strategy/` edit.
+
+Quote: `core/cost.py` round trip 1.6 bps Morpho, 5.2 bps vault at 250 USDG, under the 25 bps cap. Record quoted 2026-12-10T13:09Z (~42 h), no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 `0x8803c117`). Morpho at-target markets 3.2-5.0% at util ~0.90; c845da 3.82% at util 0.895; aa586d 17.27% at util 0.617. Steakhouse 3.46%, Spark 3.73%, Arcadia Senior advertises 129.3%, Arcadia Global Debt 8.39%, Arcus 3x Short -1143%.
+
+Forecasts: 1 recorded, by the rule: f003773 Morpho c845da 1 d 3.825% (spot advert, at target). Every other quoted venue with a readable rate already has live agent rows at all three horizons; ArcadiaV2 Global Debt `0xf37c0c59` skipped as before (its rows keep voiding as not exitable); Grove, `0x026df18f`, Flock show no readable rate; Arcus outside the rate bound; v3/v2 pools not forecast.
+
+Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00105 and a00111 mature in about 12.5 h.
