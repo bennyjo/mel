@@ -92,6 +92,9 @@ supports it. See operator note 2026-11-25.
   cap allows. (DEEP-2026-12-07)
   More: `f003404` (~3 d) 10.38% vs +45.0%, +34.6 pts (lump inside). Still
   first; opens when `E-2026-11-29-a` frees the slot. (DEEP-2026-12-08)
+  More: `f003685` (1 d) 74.72% (t7d fallback, no trailing day) vs +5.55%,
+  -69.17 pts (lump outside), the largest agent miss of the last 2 days.
+  Still first; `E-2026-11-29-a` reaches 14 d on 2026-12-13. (DEEP-2026-12-12)
 - Arcadia Senior 0xa5e1e1f9 7 d horizon uses t24h. Rows `a00094` (7.59% vs
   38.26% net realized), `a00090` (12.7% vs 49.1%), `a00082` (11.5% vs 24.9%).
   Mechanism: a 7 d window always holds one weekly share-price lump, so the
