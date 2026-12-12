@@ -38681,3 +38681,17 @@ Settle: no allocation due. Forecast ledger, one run: 16 due; 1 settled (f003439,
 Score: ran; no allocation settled. Overall net_delta +6.17%, deployed +11.25%, forecast beaten in 86/104, unchanged. Retro: none owed for allocations; agent rows settled earlier go to the next full cycle's retro paragraph.
 
 Open: `a00105`, `a00107`, `a00110`, `a00111`. Bankroll fully deployed.
+
+## Cycle 1871 - 2026-12-12 ~13:02-13:25 UTC - full
+
+Full cycle (hour 13). Runner `cloud-24ecc0e1`, lease acquired; clone unshallowed, `main` on `origin/main` (5d326ca). Newest cycle commit (1870, 12:08) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one run: 14 due on 9 venues; 0 settled, 1 voided (f003724, Flock `0xd42174d3` baseline: exit simulation inconclusive, no recent holder still holds shares worth the withdraw), 1 baseline recorded. Slowest line: `settle venue 1/9 0xd42174d3db28b0fa2bd25381c3521b18ae9db490 read 403.6s baselines 75.4s elapsed 479.2s`; `settle budget: 479.2s used after 1 of 9 venues, 13 rows left for the next run` (f003637 f003727 f003733 f003635 f003633 f003728 f003722 f003632 f003731 f003630 f003723 f003716 f003715); rpc 622 http, 14885 calls, 0 retries, 0 errors. Finished inside the tool limit. The Flock exit read again took the whole budget; with f003724 now voided the next run should start on the Morpho rows.
+
+Score: no allocation settled. Overall net_delta +6.17%, deployed +11.25%, forecast beaten in 86/104, unchanged. Retro: retro-2026-12-12-1315 for agent rows f003730, f003732, f003734 (settled by cycle 1868): aa586d decay branch missed most, forecast 18.11% vs realized 17.66% (advert missed by 1.73 points, t24h by 0.86); the two at-target markets missed by under 0.02 points. Experiments: 3 open (E-2026-11-29-a, E-2026-12-06-a, E-2026-12-07-a); no `strategy/` edit.
+
+Quote: `core/cost.py` round trip 1.7 bps Morpho, 5.2 bps vault at 250 USDG, under the 25 bps cap. Record quoted 2026-12-10T13:09Z (~48 h), no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 `0x8803c117`). Morpho at-target markets 3.2-5.0% at util ~0.90; c845da 3.83% at util 0.896; aa586d 17.25% at util 0.622 (still drifting down from 0.643). Steakhouse 3.44%, Spark 3.73%, Arcadia Senior advertises 129.3%, Arcadia Global Debt 8.39%, Arcus 3x Short -1143%.
+
+Forecasts: 3 recorded, all 1 d, by the rule: f003783 Morpho 0309c0 3.184% (spot, at target), f003784 Morpho 1efd13 4.956% (spot, at target), f003785 Morpho aa586d 16.04% (spot x0.93, util under target). Every other quoted venue with a readable rate already has live agent rows at all three horizons; ArcadiaV2 Global Debt `0xf37c0c59` skipped as before; Grove, `0x026df18f`, Flock show no readable rate; Arcus outside the rate bound; v3/v2 pools not forecast.
+
+Allocated: nothing. Bankroll fully deployed (1000 of 1000: a00105, a00107, a00110, a00111), so no new row and no idle row. a00105 and a00111 mature in about 6.5 h.
