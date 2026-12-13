@@ -38891,3 +38891,7 @@ Forecasts: 7 recorded, one per free horizon: f003843 `0x65dc90cd` 3 d 0.33%; f00
 Allocated: nothing. Bankroll fully deployed (a00107, a00110, a00112, a00113 = 1000 USDG), no idle row.
 
 Chain: nothing new beyond the slow vault exit reads (`0x0053333f` 424 s) already tracked under the 2026-12-07 operator note.
+
+## Cycle 1895 - 2026-12-13 ~14:02-14:15 UTC - light
+
+Runner `cloud-c125aef7`, lease acquired; clone unshallowed, `main` on `origin/main` (64bdc0a). No allocation due. Forecast ledger: 11 settled, 2 voided (f003475 `0x9d53d5e3` aba3ac 7 d: free liquidity at exit 82.25 USDG under 2.0 x 250), 3 next baselines recorded, 9 left past the 240 s budget. Two baseline rows (`0xa9188730` f003472, `0x52e65b17` f003469) realized +1099.65% / +1066.22% at 7 d against adverts about 8% off those figures' base, a price-moving rate rather than yield; baselines only. Slowest line: `settle venue 7/14 0x9d53d5e3...aba3ac... read 1.6s baselines 74.9s elapsed 234.4s`; `settle budget: 242.0s used after 9 of 14 venues, 9 rows left for the next run`; rpc 411 http, 8818 calls, 0 errors, wall 190.17s. Score unchanged: overall net_delta +6.24%. Agent rows settled here (f003698-f003701, f003783-f003785, f003697, f003699, f003700, f003703) land in the 19Z retro; agent errors near zero on the Morpho rows, f003701 aa586d 3 d -0.47%. No `strategy/` edit.
