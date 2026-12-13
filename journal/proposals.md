@@ -95,6 +95,11 @@ supports it. See operator note 2026-11-25.
   More: `f003685` (1 d) 74.72% (t7d fallback, no trailing day) vs +5.55%,
   -69.17 pts (lump outside), the largest agent miss of the last 2 days.
   Still first; `E-2026-11-29-a` reaches 14 d on 2026-12-13. (DEEP-2026-12-12)
+  More: `f003738` (1 d) 65.45% (t7d 67.16% fallback, no trailing day) vs
+  +8.87%, -56.6 pts (lump outside). The replayed min(t7d, advert) would not
+  have helped (advert 110.8%); a between-lump drift anchor would. Still
+  first, still behind the cap: `E-2026-11-29-a` grades COLLECTING at 14.0/14 d.
+  (DEEP-2026-12-13)
 - Arcadia Senior 0xa5e1e1f9 7 d horizon uses t24h. Rows `a00094` (7.59% vs
   38.26% net realized), `a00090` (12.7% vs 49.1%), `a00082` (11.5% vs 24.9%).
   Mechanism: a 7 d window always holds one weekly share-price lump, so the
