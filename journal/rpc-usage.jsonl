@@ -4201,3 +4201,15 @@
 {"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 365, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 8640, "ts": "2026-12-13T10:07:24Z", "wall_seconds": 213.86}
 {"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 365, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 8637, "ts": "2026-12-13T11:07:30Z", "wall_seconds": 200.05}
 {"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 514, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 12288, "ts": "2026-12-13T12:10:09Z", "wall_seconds": 352.11}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 366, "min_gap_end": 0.12, "rate_limited": 0, "retries": 1, "rpc_calls": 8637, "ts": "2026-12-13T13:07:26Z", "wall_seconds": 209.86}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 621, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 14767, "ts": "2026-12-13T13:15:47Z", "wall_seconds": 422.51}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 6, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 19, "ts": "2026-12-13T13:16:13Z", "wall_seconds": 2.18}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 170, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 4640, "ts": "2026-12-13T13:18:26Z", "wall_seconds": 111.31}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 143, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 3270, "ts": "2026-12-13T13:19:47Z", "wall_seconds": 61.27}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 240, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 5577, "ts": "2026-12-13T13:22:50Z", "wall_seconds": 131.9}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 241, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 5578, "ts": "2026-12-13T13:25:00Z", "wall_seconds": 100.7}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 240, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 5577, "ts": "2026-12-13T13:27:41Z", "wall_seconds": 131.85}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 114, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 2509, "ts": "2026-12-13T13:29:03Z", "wall_seconds": 62.47}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 114, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 2509, "ts": "2026-12-13T13:30:21Z", "wall_seconds": 63.41}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 115, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 2510, "ts": "2026-12-13T13:31:31Z", "wall_seconds": 56.02}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 240, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 5577, "ts": "2026-12-13T13:34:22Z", "wall_seconds": 142.01}
