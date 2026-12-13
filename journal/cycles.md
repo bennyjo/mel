@@ -38821,3 +38821,7 @@ Allocated: nothing. Bankroll fully deployed (a00107, a00110, a00112, a00113 = 10
 Skipped: Arcadia Senior, advert 280.4% for a second full cycle, still over `max_plausible_apy` 2.0 (filter), and no free capital anyway.
 
 Chain: `0x37788ff0` vault's exit read alone took 398.5 s, above the whole 240 s settle budget; a single slow vault started late in a run carries settle past the 600 s tool limit.
+
+## Cycle 1883 - 2026-12-13 ~02:02-02:15 UTC - light
+
+No allocation due. Forecast ledger: 13 rows due, 2 settled (f003763 baseline 1 d, f003480 7 d), 11 left past the 240 s budget (the first venue's read alone took 105 s, the second 185 s); next tick picks them up. 1 next baseline recorded, 0 voided. Score unchanged: overall net_delta +6.24%, deployed +11.21%. No retro owed, no `strategy/` edit.
