@@ -38837,3 +38837,7 @@ Runner `cloud-7212904e`, lease acquired; clone unshallowed, `main` on `origin/ma
 ## Cycle 1886 - 2026-12-13 ~05:02-05:15 UTC - light
 
 Runner `cloud-3bb2efa9`, lease acquired; clone unshallowed, `main` on `origin/main` (e86aca6). No allocation due. Forecast ledger: 12 due on 10 venues; 1 settled (f003489 `0x5f009e07` 7 d baseline, realized +426.78%, equal to its advert), 1 next baseline recorded, 0 voided, 1 retry (f003476 `0x00533333`: exit simulation inconclusive, no holders found), 10 left past the 240 s budget (second venue's read alone took 396.3 s; 402.7 s used). rpc 513 http, 0 errors. Score unchanged: overall net_delta +6.24%. No retro owed, no `strategy/` edit.
+
+## Cycle 1887 - 2026-12-13 ~06:02-06:12 UTC - light
+
+Runner `cloud-e413cb6a`, lease acquired; clone unshallowed, `main` on `origin/main` (f8460f5). No allocation due. Forecast ledger: 13 due on 11 venues; 1 voided (f003771 `0xe24cabdf` baseline: simulated withdraw of 500 USDG reverted for every holder tried), 1 next baseline recorded, 0 settled, 12 left past the 240 s budget. Slowest line: `settle venue 1/11 0xe24cabdf76dd1c2576049167eb1755c84b985c36 read 170.9s baselines 69.7s elapsed 240.8s`; `settle budget: 240.8s used after 1 of 11 venues, 12 rows left`; rpc 365 http, 8637 calls, 0 errors, wall 196.68s. Score unchanged: overall net_delta +6.24%. No retro owed, no `strategy/` edit.
