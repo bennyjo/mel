@@ -38857,3 +38857,7 @@ Forecasts: 1 recorded, f003833 `0x65dc90cd` 7 d 0.14% (rule's trailing 24 h; the
 Allocated: nothing. Bankroll fully deployed (a00107, a00110, a00112, a00113 = 1000 USDG), no idle row.
 
 Skipped: Arcadia Senior (advert 280.4%, over `max_plausible_apy`), and no free capital anyway.
+
+## Cycle 1889 - 2026-12-13 ~08:02-08:15 UTC - light
+
+Runner `cloud-32133c12`, lease acquired; clone unshallowed, `main` on `origin/main` (4ff76a3). No allocation due. Forecast ledger: 17 due on 15 venues; 1 settled (f003511 `0xbeeff033` 7 d baseline, realized +3.43%, agent err -0.25%), 1 voided (f003515 `0xf37c0c59` baseline: simulated withdraw of 500 USDG reverted for every holder tried), 0 baselines recorded, 15 left past the 240 s budget. Slowest line: `settle venue 2/15 0xbeeff033f34c046626b8d0a041844c5d1a5409dd read 191.9s baselines 0.3s elapsed 379.8s`; `settle budget: 379.8s used after 2 of 15 venues, 15 rows left for the next run`; rpc 522 http, 12361 calls, 0 errors, wall 316.36s. Score unchanged: overall net_delta +6.24%. No retro owed (no allocation or agent row settled), no `strategy/` edit.
