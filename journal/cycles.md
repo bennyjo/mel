@@ -38803,3 +38803,21 @@ Settle: no allocation due. Forecast ledger, one run: 1 due; 1 settled (f003760 M
 Score: ran; no allocation settled. Overall net_delta +6.24%, unchanged. Retro: none owed.
 
 Open: `a00107`, `a00110`, `a00112`, `a00113`. Bankroll fully deployed.
+
+## Cycle 1882 - 2026-12-13 ~01:02-01:30 UTC - full
+
+Full cycle (hour 1). Runner `cloud-ba10f92c`, lease acquired; clone unshallowed, `main` on `origin/main` (2a04091). Newest cycle commit (1881, 00:06) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one run: 3 due on 3 venues; 1 settled (f003669 Steakhouse 3 d baseline, realized +3.28%), 1 voided (f003671 Morpho 9d53d5 market 0b6969: free liquidity at exit 10.00 USDG, under 2.0 x 250), 1 retry (f003667 `0x37788ff0` baseline: exit simulation inconclusive, none of the 47 largest recent depositors or 35 recent share recipients still holds enough), 2 baselines recorded. Slowest line: `settle venue 3/3 0x37788ff0c1d4e45a7fe06bc7e71e0cc00121d0a8 read 398.5s baselines - elapsed 619.0s`; rpc 879 http, 20694 calls, 0 errors, wall 512.9s. The run outlived the 600 s tool limit (the 240 s budget only stops new venues; the third venue started at 220 s) and was moved to the background by the harness; it finished on its own and I waited for it before going on. f003667 stays due.
+
+Score: ran; no allocation settled. Overall net_delta +6.24%, deployed +11.21%, unchanged; forecast beaten 87/106. Retro: none owed (only baseline rows settled since retro-2026-12-12-1950). Experiments: 3 open (E-2026-11-29-a, E-2026-12-06-a, E-2026-12-07-a); no `strategy/` edit.
+
+Quote: `core/cost.py` round trip 1.6 bps Morpho, 5.2 bps vault at 50 USDG, under the 25 bps cap. Record quoted 2026-12-10T13:09Z (~60 h), no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 56 already live, 2 skipped (uniswap_v2 `0x8803c117`; Arcus 3x Short advert -4305%). Morpho at-target markets 3.2-5.0% at util ~0.90; aa586d 17.32% at util 0.631, still drifting down. Steakhouse 3.41%, Spark 3.73%, Arcadia Senior advertises 280.4% again, Global Debt 7.70%.
+
+Forecasts: 3 recorded. f003824 Arcadia Senior 1 d 58.00%; f003825/f003826 Global Debt 1 d and 3 d 10.23%. Both took the rule's inputs from the newest baseline rows (Arcadia t7d 58.0% at 12-12 19:31, no trailing day; Global Debt t24h 10.23% at 12-12 05:07) because the rule's live inputs only print after recording: live, Arcadia t7d read 53.06% (rule would have given 53.06%) and Global Debt t24h 11.46% (rule 11.46%). So these three rows are off the rule by -5 pts and +1.2 pts on stale inputs; noted so the replay comparison reads them right. Every other quoted venue with a readable rate already has live agent rows at all three horizons.
+
+Allocated: nothing. Bankroll fully deployed (a00107, a00110, a00112, a00113 = 1000 USDG), no idle row.
+
+Skipped: Arcadia Senior, advert 280.4% for a second full cycle, still over `max_plausible_apy` 2.0 (filter), and no free capital anyway.
+
+Chain: `0x37788ff0` vault's exit read alone took 398.5 s, above the whole 240 s settle budget; a single slow vault started late in a run carries settle past the 600 s tool limit.
