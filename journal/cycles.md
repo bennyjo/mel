@@ -38841,3 +38841,19 @@ Runner `cloud-3bb2efa9`, lease acquired; clone unshallowed, `main` on `origin/ma
 ## Cycle 1887 - 2026-12-13 ~06:02-06:12 UTC - light
 
 Runner `cloud-e413cb6a`, lease acquired; clone unshallowed, `main` on `origin/main` (f8460f5). No allocation due. Forecast ledger: 13 due on 11 venues; 1 voided (f003771 `0xe24cabdf` baseline: simulated withdraw of 500 USDG reverted for every holder tried), 1 next baseline recorded, 0 settled, 12 left past the 240 s budget. Slowest line: `settle venue 1/11 0xe24cabdf76dd1c2576049167eb1755c84b985c36 read 170.9s baselines 69.7s elapsed 240.8s`; `settle budget: 240.8s used after 1 of 11 venues, 12 rows left`; rpc 365 http, 8637 calls, 0 errors, wall 196.68s. Score unchanged: overall net_delta +6.24%. No retro owed, no `strategy/` edit.
+
+## Cycle 1888 - 2026-12-13 ~07:02-07:20 UTC - full
+
+Full cycle (hour 7). Runner `cloud-705d0e99`, lease acquired; clone unshallowed, `main` on `origin/main` (5149ce3). Newest cycle commit (1887, 06:07) over 20 min old, no collision.
+
+Settle: no allocation due. Forecast ledger, one run: 12 due on 10 venues; 1 voided (f003770 `0xf37c0c59` 1 d baseline: simulated withdraw of 500 USDG reverted for every holder tried), 1 next baseline recorded, 0 settled, 11 left past the 240 s budget. Slowest line: `settle venue 1/10 0xf37c0c5996503fdd2b5ccce36e659cd30393ae59 read 175.9s baselines 69.1s elapsed 245.2s`; `settle budget: 245.2s used after 1 of 10 venues, 11 rows left for the next run`; rpc 369 http, 8646 calls, 0 errors, wall 200.63s. Not re-run: the quote and a forecast record still needed the time.
+
+Score: no allocation settled. Overall net_delta +6.24%, deployed +11.21%, unchanged; forecast beaten 87/106. Retro: retro-2026-12-13-0715 on f003480 (agent 7 d, `0x65dc90cd`, forecast 0.44% vs realized 0.38%, settled in cycle 1883; the 1883 entry listed it among baselines, it is an agent row). Experiments: 3 open (E-2026-11-29-a, E-2026-12-06-a, E-2026-12-07-a); no `strategy/` edit.
+
+Quote: `core/cost.py` round trip 1.7 bps Morpho, 5.3 bps vault, under the 25 bps cap. Record quoted 2026-12-10T13:09Z (~66 h, inside the three-day line; the next full cycle should refresh). `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 56 already live, 2 skipped (uniswap_v2 `0x8803c117`; Arcus 3x Short advert -4305%). Board as at 01Z: Morpho at-target markets 3.2-5.0% at util ~0.90, aa586d 17.14% at util 0.632; Steakhouse 3.39%, Spark 3.73%, Arcadia Senior advertises 280.4%, Global Debt 7.70%.
+
+Forecasts: 1 recorded, f003833 `0x65dc90cd` 7 d 0.14% (rule's trailing 24 h; the newest baseline's 0.143% matched the live t24h 0.14%, so on the rule). Every other quoted lending venue with a readable rate already has live agent rows at all three horizons.
+
+Allocated: nothing. Bankroll fully deployed (a00107, a00110, a00112, a00113 = 1000 USDG), no idle row.
+
+Skipped: Arcadia Senior (advert 280.4%, over `max_plausible_apy`), and no free capital anyway.
