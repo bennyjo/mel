@@ -38925,3 +38925,7 @@ Forecasts: 12 recorded, every free horizon the rule can price: Morpho f003863 `c
 Allocated: nothing. Bankroll fully deployed (a00107, a00110, a00112, a00113 = 1000 USDG), no idle row. a00107 matures in about 18 h.
 
 Chain: nothing new beyond the slow Flock vault exit read (277 s), already tracked under the 2026-12-07 operator note.
+
+## Cycle 1901 - 2026-12-13 ~22:02-22:15 UTC - light
+
+Runner `cloud-4de25b4c`, lease acquired; clone unshallowed, `main` on `origin/main` (8f2bd9b). No allocation due. Forecast ledger: 17 due on 14 venues; 1 settled (f003818 `0x52e65b17` 1 d baseline, realized +287.76% against an advert of +283.75%, a price-moving rate), 1 voided (f003817 `0x9d53d5e3` aba3ac: free liquidity at exit 82.25 USDG under 2.0 x 250), 1 retry (f003815 `0xbeefff13`: exit simulation inconclusive, no recent depositor holds shares), 2 next baselines recorded, 14 left past the budget (f003814 f003811 f003810 f003527 f003807 f003806 f003805 f003816 f003804 f003802 f003761 f003487 f003667 f003800). Slowest line: `settle venue 3/14 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 281.8s baselines - elapsed 377.4s`; `settle budget: 377.4s used after 3 of 14 venues, 14 rows left for the next run`; rpc 501 http, 11740 calls, 0 errors, wall 316.53s. Score unchanged: overall net_delta +6.24%. Backlog of agent rows (f003804-f003807) grows behind the slow vault exit reads. No retro owed (no allocation or agent row settled), no `strategy/` edit.
