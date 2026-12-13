@@ -38869,3 +38869,7 @@ Runner `cloud-7bf8ed6c`, lease acquired; clone unshallowed, `main` on `origin/ma
 ## Cycle 1891 - 2026-12-13 ~10:02-10:12 UTC - light
 
 Runner `cloud-bee8f73e`, lease acquired; clone unshallowed, `main` on `origin/main` (a5548eb). No allocation due. Forecast ledger: 15 due on 13 venues; 1 settled (f003691 `0x026df18f` 3 d baseline, realized +3.02%), 1 next baseline recorded, 0 voided, 14 left past the 240 s budget. Slowest line: `settle venue 1/13 0x026df18f... read 182.1s baselines 76.0s elapsed 258.3s`; rpc 365 http, 8640 calls, 0 errors, wall 213.9s. Score unchanged: overall net_delta +6.24%. No retro owed, no `strategy/` edit.
+
+## Cycle 1892 - 2026-12-13 ~11:02-11:12 UTC - light
+
+Runner `cloud-24e2ce2b`, lease acquired; clone unshallowed, `main` on `origin/main` (14f039c). No allocation due. Forecast ledger: 15 due on 13 venues; 1 voided (f003693 `0x925f92f0` 3 d baseline: simulated withdraw of 500 USDG reverted for every holder tried), 1 next baseline recorded, 0 settled, 14 left past the 240 s budget. Slowest line: `settle venue 1/13 0x925f92f0... read 174.0s baselines 70.1s elapsed 244.2s`; rpc 365 http, 8637 calls, 0 errors, wall 200.05s. Score unchanged: overall net_delta +6.24%. No retro owed, no `strategy/` edit.
