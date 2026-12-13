@@ -38873,3 +38873,7 @@ Runner `cloud-bee8f73e`, lease acquired; clone unshallowed, `main` on `origin/ma
 ## Cycle 1892 - 2026-12-13 ~11:02-11:12 UTC - light
 
 Runner `cloud-24e2ce2b`, lease acquired; clone unshallowed, `main` on `origin/main` (14f039c). No allocation due. Forecast ledger: 15 due on 13 venues; 1 voided (f003693 `0x925f92f0` 3 d baseline: simulated withdraw of 500 USDG reverted for every holder tried), 1 next baseline recorded, 0 settled, 14 left past the 240 s budget. Slowest line: `settle venue 1/13 0x925f92f0... read 174.0s baselines 70.1s elapsed 244.2s`; rpc 365 http, 8637 calls, 0 errors, wall 200.05s. Score unchanged: overall net_delta +6.24%. No retro owed, no `strategy/` edit.
+
+## Cycle 1893 - 2026-12-13 ~12:02-12:15 UTC - light
+
+Runner `cloud-81ecad44`, lease acquired; clone unshallowed, `main` on `origin/main` (c9cfcfe). No allocation due. Forecast ledger: 14 due on 12 venues; 2 settled (f003509 `0x9d53d5e3` aa586d 7 d agent, realized +25.71%, agent err -85.63%; f003686 `0xa5e1e1f9` 3 d, realized +7.74%, agent err -66.98%), 0 voided, 0 baselines recorded, 12 left past the 240 s budget. Slowest line: `settle venue 2/12 0xa5e1e1f92a244f192943899eb5810e2bab372ea4 read 409.5s baselines 0.2s elapsed 414.6s`; `settle budget: 414.6s used after 2 of 12 venues, 12 rows left for the next run`; rpc 514 http, 12288 calls, 0 errors, wall 352.11s. Score unchanged: overall net_delta +6.24%. Both agent misses under-forecast the rate; retro goes to the 13Z full cycle. No `strategy/` edit.
