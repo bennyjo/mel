@@ -38937,3 +38937,17 @@ Runner `cloud-03af7887`, lease acquired; clone unshallowed, `main` on `origin/ma
 ## Cycle 1903 - 2026-12-14 ~00:02-00:15 UTC - light
 
 Runner `cloud-a63593ed`, lease acquired; clone unshallowed, `main` on `origin/main` (f19282c). No allocation due. Forecast ledger: 16 due on 13 venues; 1 settled (f003821 `0xde770c84` 1 d, realized +3.80%), 1 retry (f003815 `0xbeefff13`: exit simulation inconclusive, no recent depositor holds shares), 1 next baseline recorded, 0 voided, 14 left past the budget (f003814 f003811 f003810 f003527 f003807 f003806 f003805 f003816 f003804 f003802 f003761 f003487 f003667 f003800). Slowest line: `settle venue 2/13 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 275.3s baselines - elapsed 453.8s`; `settle budget: 453.8s used after 2 of 13 venues, 14 rows left for the next run`; rpc 623 http, 14787 calls, 0 errors, wall 378.74s. Score unchanged: overall net_delta +6.24%. Agent row f003527 and f003804-f003807 still stuck behind the slow Flock exit read. No retro owed, no `strategy/` edit.
+
+## Cycle 1904 - 2026-12-14 ~01:02-01:30 UTC - full
+
+Runner `cloud-0224bf93`, lease acquired; clone unshallowed, `main` on `origin/main` (ec1cd06). Allocations: nothing due. Forecast ledger: 15 due on 12 venues; 0 settled, 0 voided, 1 retry (f003815 `0xbeefff13`: exit simulation inconclusive, no recent depositor holds shares), 0 next baselines, 14 left past the budget (f003814 f003811 f003810 f003527 f003807 f003806 f003805 f003816 f003804 f003802 f003761 f003487 f003667 f003800). Slowest line: `settle venue 1/12 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 360.1s baselines - elapsed 360.2s`; `settle budget: 360.2s used after 1 of 12 venues, 14 rows left for the next run`; rpc 384 http, 9209 calls, 2 retries, 0 errors, wall 313.14s. The Turbo vault's exit read alone now spends the whole budget on every tick (275-433 s since cycle 1901), so the 13 rows behind it, agent rows f003527 and f003804-f003807 among them, have not moved for four ticks. Score unchanged: overall net_delta +6.24%.
+
+Retro: none owed (no allocation and no agent forecast row settled since `retro-2026-12-13-1915`). No `strategy/` edit (3 experiments open, cap reached).
+
+Quote: `cost.py` round trip 1.7 bps Morpho, 5.3 bps vault, under the 25 bps cap. Record last refreshed 2026-12-13 13Z, fresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 `0x8803c117`). Board unchanged in shape: Morpho at-target markets 3.18-4.96% at util 0.90, aa586d 15.39% at util 0.606; Steakhouse 3.34%, Spark 3.73%, Global Debt 8.49%, Arcadia Senior advertises 280%.
+
+Forecasts: 0 recorded. Every venue the rule prices already holds a live agent row at all three horizons; Grove, `0x026df18f`, Flock and Turbo have no advert and no 1000-USDG event in either trailing window (read live), so the rule returns nothing for them.
+
+Allocated: nothing. Bankroll fully deployed (a00107, a00110, a00112, a00113 = 1000 USDG), no idle row. a00107 matures in about 12.7 h.
+
+Chain: nothing new beyond the slow Turbo vault exit read, tracked under the 2026-12-07 operator note.
