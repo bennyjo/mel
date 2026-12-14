@@ -38971,3 +38971,17 @@ Runner `cloud-de865cb5`, lease acquired; clone unshallowed, `main` on `origin/ma
 ## Cycle 1909 - 2026-12-14 ~06:02-06:12 UTC - light
 
 Runner `cloud-d1d175e3`, lease acquired; clone unshallowed, `main` on `origin/main` (68fd2d9). No allocation due. Forecast ledger: 7 due on 5 venues; 1 settled (f003804 agent `0x9d53d5e3`:`0x919a9b6b` 1 d, realized +3.86%, err -0.01%), 1 voided (f003831 baseline `0xe24cabdf`: a simulated withdraw of 500 USDG reverted for every holder tried), 0 next baselines from the settled row, 5 left past the budget. Slowest line: `settle venue 1/5 0xe24cabdf76dd1c2576049167eb1755c84b985c36 read 172.2s baselines 67.1s elapsed 239.4s`; `settle budget: 242.6s used after 2 of 5 venues, 5 rows left for the next run`; rpc 372 http, 8659 calls, 0 errors, wall 197.45s. Score: overall net_delta +6.24%, unchanged. Retro owed to the next full cycle (f003824, f003527, f003806, f003805, f003538, f003804 agent rows settled). No `strategy/` edit.
+
+## Cycle 1910 - 2026-12-14 ~07:02-07:35 UTC - full
+
+Runner `cloud-1ebdc042`, lease acquired; clone unshallowed, `main` on `origin/main` (d205973). Allocations: nothing due. Forecast ledger: 7 due on 5 venues; 0 settled, 0 voided, 1 retry (f003725 Flock `0xd42174d3` 3 d: exit simulation inconclusive, no recent depositor still holds shares), 6 left past the budget (f003832 f003802 f003761 f003487 f003667 f003800). Slowest line: `settle venue 1/5 0xd42174d3db28b0fa2bd25381c3521b18ae9db490 read 287.1s baselines - elapsed 287.2s`; `settle budget: 287.2s used after 1 of 5 venues, 6 rows left for the next run`; rpc 383 http, 9210 calls, 0 retries, 0 errors, wall 241.2s. Score: overall net_delta +6.24%, unchanged.
+
+Retro: `retro-2026-12-14-0730.md` covers the six agent rows settled on ticks 1906-1909. The at-target Morpho markets were within a hundredth and Steakhouse a tenth under. f003824 (Arcadia Senior 1 d, 58.0% vs 18.62%) was a stale-input miss: the trailing week came from an old baseline, not a live read. No `strategy/` edit (3 experiments open, cap reached; `forecast_rule.py` is held).
+
+Quote: `cost.py` round trip 0.3 bps Morpho, 1.1 bps vault at 250 USDG, under the 25 bps cap. Record refreshed 2026-12-13 13Z, fresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 `0x8803c117`). Board: Morpho at-target markets 3.18-4.96% at util 0.90, aa586d 14.76% at util 0.596; Steakhouse 3.32%, Spark 3.73%, Global Debt 8.49%, Arcadia Senior advertises 39.1%.
+
+Forecasts: 5 recorded, rule numbers from the live quote and live trailing reads: f003888 Morpho `127353` 1 d 3.653%; f003889 `919a9b` 1 d 3.864%; f003890 `1efd13` 7 d 4.955%; f003891 Steakhouse 1 d 3.10% (live t24h); f003892 Arcadia Senior 1 d 8.32% (no 24h event, live t7d). Two free 1 d slots were not recorded. The `0x65dc90cd` record (rule 0.31%, live t7d) hung in its live exit read for over 9 minutes. The harness moved it to the background, so I killed it before it wrote a row, and skipped the `0xf37c0c59` record queued behind it (rule 28.56%, live t24h, vs t7d 11.42%). That vault's exit read took 189 s in cycle 1905.
+
+Allocated: nothing. Bankroll fully deployed (a00107, a00110, a00112, a00113 = 1000 USDG), no idle row. a00107 matures in about 6.7 h.
+
+Chain: `forecast.py record` on vault `0x65dc90cd` can exceed the 600 s tool limit in its exit read. That is the same slow vault-exit path the 2026-12-07 note tracks in settle, and it hits recording too.
