@@ -38997,3 +38997,17 @@ Runner `cloud-c965fe94`, lease acquired; clone unshallowed, `main` on `origin/ma
 ## Cycle 1913 - 2026-12-14 ~12:02-12:15 UTC - light
 
 Runner `cloud-0e47ba6d`, lease acquired; clone unshallowed, `main` on `origin/main` (cb11bbe). No allocation due. Forecast ledger: 7 due on 5 venues; 0 settled, 0 voided, 1 retry (f003725 Flock `0xd42174d3`: exit simulation inconclusive), 0 baselines recorded, 6 left past the budget (f003832 f003802 f003761 f003487 f003667 f003800). Slowest line: `settle venue 1/5 0xd42174d3db28b0fa2bd25381c3521b18ae9db490 read 397.4s baselines - elapsed 397.5s`; `settle budget: 397.5s used after 1 of 5 venues, 6 rows left for the next run`; rpc 509 http, 12271 calls, 0 errors, wall 336.35s. The Flock exit read consumed the whole budget again (cycles 1910-1912 too), so the same six rows stay due. Score: overall net_delta +6.24%, unchanged. No retro owed beyond the pending agent rows from 1911. No `strategy/` edit.
+
+## Cycle 1914 - 2026-12-14 ~13:02-13:25 UTC - full
+
+Runner `cloud-129f2211`, lease acquired; clone unshallowed, `main` on `origin/main` (e57409a). No allocation due (a00107 matures ~13:50). Forecast ledger: 8 due on 6 venues; 0 settled, 1 voided (f003839 baseline `0x925f92f0` 1 d: not exitable at the horizon, a simulated 500 USDG withdraw reverted for every holder tried), 1 next baseline recorded, 7 left past the budget (f003725 f003832 f003802 f003761 f003487 f003667 f003800). Slowest line: `settle venue 1/6 0x925f92f055edb79c42b5d45e64a1b74143b90ea0 read 207.8s baselines 78.5s elapsed 286.5s`; `settle budget: 286.5s used after 1 of 6 venues, 7 rows left for the next run`; rpc 365 http, 8637 calls, 0 errors, wall 242.23s. This tick the freshest-first order put `0x925f92f0` ahead of Flock, and its exit read plus baselines used the budget instead. Score: overall net_delta +6.24%, unchanged.
+
+Retro: `retro-2026-12-14-1315.md` covers agent row f003551 (settled in 1911, on target). No `strategy/` edit (two open experiments hold `forecast_rule.py`).
+
+Quote: `cost.py` round trip 1.7 bps Morpho, 5.4 bps vault, under the 25 bps cap. Record refreshed 2026-12-13 13Z, fresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 `0x8803c117`). Board: Morpho at-target markets 3.18-4.96% at util 0.90, `c845da` 3.37% at util 0.83, `aa586d` 14.63% at util 0.597; Steakhouse 3.30%, Spark 3.73%, Global Debt 8.49%, Senior Arcadia 7.55%.
+
+Forecasts: 2 recorded, rule numbers: f003896 Morpho `c845da` 7 d 3.368% (spot, under target); f003897 Global Debt `0xf37c0c59` 1 d 28.12% (live t24h 28.12% over a 28.3 h window, t7d 11.93%; the day window likely carries a share-price step). Exit read took 140 s. One free slot skipped: `0x65dc90cd` 1 d, whose record hung past 9 minutes in cycle 1910 (rule would be ~0.33% t7d).
+
+Allocated: nothing. Bankroll fully deployed (a00107, a00110, a00112, a00113 = 1000 USDG), no idle row.
+
+Chain: nothing new beyond the slow vault exit reads the 2026-12-07 note tracks; `0x925f92f0` now joins Flock as a venue whose exit read alone can use most of the settle budget.
