@@ -20,12 +20,16 @@ What it encodes (playbook "What the evidence says today"):
   decaying, so spot overstates later blocks (9 rows, all spot-high; the
   x0.90 haircut overshot at 1 d). Keyed on utilization at entry, never on an
   expected unpin (f003428). E-2026-12-07-a.
+- Arcadia Senior under 7 d with no trailing-day read: the trailing week
+  capped at 0.20, the between-lump level, not the lump-carrying week.
+  E-2026-12-14-a.
 """
 
 VAULT_HAIRCUT = 0.85
 MORPHO_DECAY_MARKETS = ("0xaa586d26",)
 MORPHO_TARGET_UTIL = 0.90
 MORPHO_DECAY = 0.93
+ARCADIA_NO_T24_CAP = 0.20
 ARCADIA_TRANCHES = {
     "0xa5e1e1f92a244f192943899eb5810e2bab372ea4",  # Arcadia Senior
 }
@@ -59,7 +63,18 @@ def forecast(snapshot: dict):
             # A 7 d window always holds one weekly share-price lump, so the
             # trailing day (between-lump drift) understates it (a00082,
             # a00090, a00094): at 7 d use the trailing week itself.
-            rate = t7 if horizon >= 10080 else min(rate, t7)
+            if horizon >= 10080:
+                rate = t7
+            elif t24 is None:
+                # No trailing day (no >= 1000 USDG Deposit/Withdraw anchor
+                # in 24 h): the t7d fallback carries the weekly lump, which
+                # a 1-3 d window usually misses (f002898, f003685, f003738:
+                # -21 to -69 pts). Lump-outside rows realize 5-27%; cap the
+                # week at the 0.20 between-lump level (pre-lump rows sat at
+                # 10-20%, so they keep t7d).
+                rate = min(t7, ARCADIA_NO_T24_CAP)
+            else:
+                rate = min(rate, t7)
         return max(rate, 0.0)
 
     if kind == "morpho_market":
