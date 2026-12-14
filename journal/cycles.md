@@ -38985,3 +38985,7 @@ Forecasts: 5 recorded, rule numbers from the live quote and live trailing reads:
 Allocated: nothing. Bankroll fully deployed (a00107, a00110, a00112, a00113 = 1000 USDG), no idle row. a00107 matures in about 6.7 h.
 
 Chain: `forecast.py record` on vault `0x65dc90cd` can exceed the 600 s tool limit in its exit read. That is the same slow vault-exit path the 2026-12-07 note tracks in settle, and it hits recording too.
+
+## Cycle 1911 - 2026-12-14 ~08:02-08:15 UTC - light
+
+Runner `cloud-eb3fffab`, lease acquired; clone unshallowed, `main` on `origin/main` (125dcd1). No allocation due. Forecast ledger: 8 due on 6 venues; 1 settled (f003551 agent `0x9d53d5e3`:`0xc845da65` 7 d, realized +3.84%, err -0.00%), 0 voided, 1 retry (f003725 Flock `0xd42174d3`: exit simulation inconclusive, no recent depositor still holds shares), 0 next baselines, 6 left past the budget (f003832 f003802 f003761 f003487 f003667 f003800). Slowest line: `settle venue 2/6 0xd42174d3db28b0fa2bd25381c3521b18ae9db490 read 393.7s baselines - elapsed 398.0s`; rpc 513 http, 12277 calls, 0 errors, wall 336.0s. The Flock exit read alone consumed the budget again. Score: overall net_delta +6.24%, unchanged. Retro owed to the next full cycle (f003551 agent row settled). No `strategy/` edit.
