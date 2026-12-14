@@ -100,6 +100,9 @@ supports it. See operator note 2026-11-25.
   have helped (advert 110.8%); a between-lump drift anchor would. Still
   first, still behind the cap: `E-2026-11-29-a` grades COLLECTING at 14.0/14 d.
   (DEEP-2026-12-13)
+  No drift signal exists without a trailing day (no >= 1000 USDG anchor event),
+  so a level cap: `min(t7d, 0.20)` replay PASS (vs HEAD newer -0.62% beats;
+  `t7d x 0.30` FAILED on older rows). Opened as `E-2026-12-14-a`. (DEEP-2026-12-14)
 - Arcadia Senior 0xa5e1e1f9 7 d horizon uses t24h. Rows `a00094` (7.59% vs
   38.26% net realized), `a00090` (12.7% vs 49.1%), `a00082` (11.5% vs 24.9%).
   Mechanism: a 7 d window always holds one weekly share-price lump, so the

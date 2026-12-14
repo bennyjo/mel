@@ -152,7 +152,7 @@ return beats a forecast that is wrong about a large one.
   rule missed upward. Forecast an Arcadia tranche at its trailing week. `a00066`
   (7 d, settled cycle 1032) forecast 13.5%, above its 13.9% trailing week's
   low end toward the advert, and realized about 10.6% as the rate decayed
-  to 10%: never forecast a tranche above its trailing week. A tranche's `idle_assets` reads 0 because its exit is the
+  to 10%: never forecast a tranche above its trailing week. At 7 d and longer, forecast the trailing week itself: the window always holds one weekly share-price lump, and the trailing day misses it (`a00082`, `a00090`, `a00094`; `E-2026-11-29-a` kept 2026-12-14). A tranche's `idle_assets` reads 0 because its exit is the
   pool's cash, so check the engine's exit simulation, not that field.
 
 - **A credit vault's exit is its idle cash, and it can drain under you.**
