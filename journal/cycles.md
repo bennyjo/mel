@@ -38951,3 +38951,7 @@ Forecasts: 0 recorded. Every venue the rule prices already holds a live agent ro
 Allocated: nothing. Bankroll fully deployed (a00107, a00110, a00112, a00113 = 1000 USDG), no idle row. a00107 matures in about 12.7 h.
 
 Chain: nothing new beyond the slow Turbo vault exit read, tracked under the 2026-12-07 operator note.
+
+## Cycle 1905 - 2026-12-14 ~02:02-02:30 UTC - light
+
+Runner `cloud-f7b65c5f`, lease acquired; clone unshallowed, `main` on `origin/main` (77ca15a). No allocation due. Forecast ledger: 17 due on 13 venues; 0 settled, 2 voided (f003825 agent `0xf37c0c59`: a simulated withdraw of 500 USDG reverted for every holder tried; f003815 baseline `0xbeefff13`: exit simulation inconclusive, no recent depositor holds shares), 1 next baseline recorded (f003880). Slowest line: `settle venue 1/13 0xf37c0c5996503fdd2b5ccce36e659cd30393ae59 read 188.9s baselines 0.2s elapsed 189.3s`; the run passed the 600 s tool limit, was moved to the background by the harness, and finished with exit 0 (its stderr tail was lost, so no `settle budget` or `rpc` line is pasted). The rows behind the slow exit reads (f003527, f003804-f003807 among them) are still due. Score unchanged: overall net_delta +6.24%. No retro owed, no `strategy/` edit.
