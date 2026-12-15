@@ -39185,3 +39185,9 @@ Forecasts: 1 agent row recorded, f003965 Morpho `c845da` 1 d 3.42% (spot advert)
 Opened: a00115, 250 USDG Morpho `1efd13`, 7 d, gross 4.96% (forecast net ~8.97 bps), refilling a00110 on the same evidence; a00116, 250 USDG Morpho `aa586d`, 3 d, gross 11.89% (rule: spot 12.79% x0.93, util under target; forecast net ~8.8 bps). Morpho contract share 500/1000; vaults a00113, a00114 still open. Bankroll fully deployed, so no idle row.
 
 Chain: nothing new.
+
+## Cycle 1942 - 2026-12-15 ~20:02-20:12 UTC - light
+
+Runner `cloud-73b2947e`, lease acquired; clone unshallowed, `main` on `origin/main` (3b2137f, 6 min old: collision guard, so light whatever the hour; 20Z is not a full-cycle hour anyway). No allocation due. Forecast ledger: 3 due on 3 venues, 3 settled (baselines f003812 `0xa5e1e1f9` +20.21%, f003809 `0x5f009e07` -90.68% equal to its advertised rate, f003808 `0x65dc90cd` +0.14%), 0 voided, 3 next baselines recorded. Slowest: settle venue 1/3 `0xa5e1e1f9` read 107.8s baselines 98.8s; venue 3/3 `0x65dc90cd` read 101.5s baselines 100.1s; 413.8 s total, no budget stop. No retro owed from this tick's baseline rows; allocation rows settled earlier are covered by the 19:50 retro.
+
+Chain: nothing new beyond the settle timings above.
