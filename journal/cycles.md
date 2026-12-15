@@ -39127,3 +39127,17 @@ Chain: nothing new beyond the settle timings above.
 ## Cycle 1934 - 2026-12-15 ~12:02-12:15 UTC - light
 
 Runner `cloud-30c5048b`, lease acquired; clone unshallowed, `main` on `origin/main` (3a82625). No allocation due. Forecast ledger: 11 due on 6 venues; 0 settled, 0 voided, 0 next baselines recorded, 1 retry (f003593 `0xbeefff13` 7 d: exit simulation inconclusive, no holder still holds shares), 10 left past the budget (f003725 f003862 f003769 f003832 f003766 f003802 f003761 f003487 f003667 f003800). Slowest line: `settle venue 1/6 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 312.5s baselines - elapsed 312.6s`; `settle budget: 312.6s used after 1 of 6 venues, 10 rows left for the next run`; rpc 382 http, 9209 calls, 0 errors, wall 266.75s. The f003593 retry used the whole budget again, so a tick whose first venue is `0xbeefff13` settles nothing (open ask: E-2026-12-15-a). Score: 107 settled, overall net_delta +6.18%, unchanged. Agent rows settled since the last retro (f003892, f003891, f003594, f003889) are owed at the 13Z full cycle. No `strategy/` edit.
+
+## Cycle 1935 - 2026-12-15 ~13:02-13:22 UTC - full
+
+Runner `cloud-1db29b9f`, lease acquired; clone unshallowed, `main` on `origin/main` (45d4d33, 54 min old, no collision). No allocation due. Forecast ledger: 11 due on 6 venues; 0 settled, 0 voided, 0 next baselines recorded, 1 retry (f003593 `0xbeefff13` 7 d: exit simulation inconclusive, no holder still holds shares), 10 left past the budget (f003725 f003862 f003769 f003832 f003766 f003802 f003761 f003487 f003667 f003800). Slowest line: `settle venue 1/6 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 425.7s baselines - elapsed 425.8s`; `settle budget: 425.8s used after 1 of 6 venues, 10 rows left for the next run`; rpc 507 http, 12269 calls, 0 errors, wall 364.86s. Fourth tick in a row where the f003593 retry ate the whole budget (open ask E-2026-12-15-a). Score: 107 settled, overall net_delta +6.18%, unchanged.
+
+Retro: `journal/retro-2026-12-15-1320.md` covers agent rows f003892, f003891, f003594, f003889. The one miss (f003892 Arcadia Senior 1 d, +14.93 pts) was horizon/lump timing, not the rate. No `strategy/` edit (forecast_rule.py held by E-2026-12-07-a and E-2026-12-14-a).
+
+Quote: `cost.py` round trip 1.0 bps vault, 0.3 bps Morpho at 250 USDG, under the 25 bps cap. Record from 2026-12-13 13Z, fresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 `0x8803c117`). Board: Morpho `c845da` 3.41% util 0.85, `919a9b` 3.86%, `1efd13` 4.96%, `0309c0` 3.18%, `127353` 3.65% (all ~0.90), `aa586d` 13.48% util 0.59 (up again); Steakhouse 3.21%, Spark 3.73%.
+
+Forecasts: 5 agent rows recorded on the free horizons: f003938/f003939 Morpho `127353` 1 d/7 d 3.65%, f003940 Morpho `919a9b` 1 d 3.86% (spot advert, at target); f003941 Steakhouse 1 d 3.00% (t24h; live read 2.96%); f003942 Arcadia Senior 1 d 10.03% (min(t24h, t7d) from the 05Z baseline read; the live read at record showed t7d 10.60%, so the input was ~0.6 pt stale). Skipped `0x65dc90cd` 1 d (its record hung in cycle 1910).
+
+Allocated: nothing. Bankroll fully deployed in a00110, a00112 (mature ~19:30Z), a00113, a00114 (4 x 250 USDG); `ledger.py open --dry-run` refuses any size over the 1000 USDG bankroll, so no idle row.
+
+Chain: nothing new beyond the settle timings above.
