@@ -39141,3 +39141,7 @@ Forecasts: 5 agent rows recorded on the free horizons: f003938/f003939 Morpho `1
 Allocated: nothing. Bankroll fully deployed in a00110, a00112 (mature ~19:30Z), a00113, a00114 (4 x 250 USDG); `ledger.py open --dry-run` refuses any size over the 1000 USDG bankroll, so no idle row.
 
 Chain: nothing new beyond the settle timings above.
+
+## Cycle 1936 - 2026-12-15 ~14:02-14:15 UTC - light
+
+Runner `cloud-506c0ee9`, lease acquired; clone unshallowed, `main` on `origin/main` (9a57d2a, 41 min old, no collision). 14Z is not a full-cycle hour. No allocation due. Forecast ledger: 13 due on 7 venues; 0 settled, 1 voided (f003895 baseline `0x925f92f0` 1 d: simulated 500 USDG withdraw reverted for every holder, not exitable at the horizon), 1 next baseline recorded. That venue alone used 300 s (219 s exit read, 81 s baselines), so the 240 s budget stopped the run after 1 of 7 venues; 12 rows left past the budget (f003593 f003725 f003862 f003769 f003832 f003897 f003766 f003802 f003761 f003487 f003667 f003800). Nothing opened, no strategy edit.
