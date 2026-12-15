@@ -39075,3 +39075,7 @@ Forecasts: 4 recorded at 1 d, rule numbers: f003919 Morpho `1efd13` 4.955% (spot
 Allocated: nothing. Bankroll fully deployed in a00110, a00112, a00113, a00114 (4 x 250 USDG); no free capital, so no idle row. First maturity a00110 in ~18 h.
 
 Chain: nothing new beyond the settle timings above.
+
+## Cycle 1926 - 2026-12-15 ~02:02-02:20 UTC - light
+
+Runner `cloud-06cfb586`, lease acquired; clone unshallowed, `main` on `origin/main` (d0b5f37, 43 min old, no collision). No allocation due. Forecast ledger: 9 due on 6 venues; 0 settled, 1 voided (f003840 baseline `0x0053333f` 1 d: exit simulation inconclusive, no holder found), 1 next baseline recorded, 8 left past the budget (f003725 f003862 f003832 f003802 f003761 f003487 f003667 f003800). Slowest line: `settle venue 1/6 0x0053333fcaff9486fa55877044f09137c1a52530 read 305.4s baselines 91.8s elapsed 397.3s`; `settle budget: 397.3s used after 1 of 6 venues`; rpc 495 http, 11830 calls, 0 errors, wall 337.67s. One venue used the whole budget again. Score: overall net_delta +6.18%, unchanged. No `strategy/` edit.
