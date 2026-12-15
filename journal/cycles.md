@@ -39165,3 +39165,9 @@ Chain: nothing new beyond the settle timings above.
 Runner `cloud-59d05b78`, lease acquired; clone unshallowed, `main` on `origin/main` (4e3a28a, 50 min old, no collision). 17Z is not a full-cycle hour. No allocation due. Forecast ledger: 9 due on 4 venues; 0 settled, 3 voided (f003769, f003832, f003897 `0xf37c0c59`: simulated 500 USDG withdraw reverted for every holder; f003897 is an agent row, 1 d), 2 next baselines recorded. Slowest line: `settle venue 1/4 0xf37c0c5996503fdd2b5ccce36e659cd30393ae59 read 199.4s baselines 84.0s elapsed 283.7s`; `settle budget: 283.7s used after 1 of 4 venues, 6 rows left for the next run` (f003766 f003802 f003761 f003487 f003667 f003800); rpc 378 http, 8838 calls, 0 errors, wall 237.9s. Score: 107 settled allocations, forecast beaten 88/107, unchanged. No strategy edit.
 
 Chain: nothing new beyond the settle timings above.
+
+## Cycle 1940 - 2026-12-15 ~18:02-18:12 UTC - light
+
+Runner `cloud-0cb98f6e`, lease acquired; clone unshallowed, `main` on `origin/main` (bd42ba2, 55 min old, no collision). 18Z is not a full-cycle hour. No allocation due. Forecast ledger: 6 due on 3 venues; 2 settled (baselines f003766 4320 m and f003802 1440 m, `0xa9188730`, realized -89.74% and -94.75%, both equal to the advertised rate they baselined), 4 voided (f003761 Morpho `0x9d53d5e3` 1 d: free liquidity at exit 10.0 USDG, under 2.0 x 250; f003487, f003667, f003800 `0x37788ff0`: exit simulation inconclusive, no recent depositor still holds shares), 6 next baselines recorded. Slowest line: `settle venue 3/3 0x37788ff0... read 306.4s baselines 103.9s elapsed 517.8s`; no budget line (all venues finished). Score: 107 settled, no strategy edit.
+
+Chain: nothing new beyond the settle timings above.
