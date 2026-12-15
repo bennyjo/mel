@@ -39191,3 +39191,9 @@ Chain: nothing new.
 Runner `cloud-73b2947e`, lease acquired; clone unshallowed, `main` on `origin/main` (3b2137f, 6 min old: collision guard, so light whatever the hour; 20Z is not a full-cycle hour anyway). No allocation due. Forecast ledger: 3 due on 3 venues, 3 settled (baselines f003812 `0xa5e1e1f9` +20.21%, f003809 `0x5f009e07` -90.68% equal to its advertised rate, f003808 `0x65dc90cd` +0.14%), 0 voided, 3 next baselines recorded. Slowest: settle venue 1/3 `0xa5e1e1f9` read 107.8s baselines 98.8s; venue 3/3 `0x65dc90cd` read 101.5s baselines 100.1s; 413.8 s total, no budget stop. No retro owed from this tick's baseline rows; allocation rows settled earlier are covered by the 19:50 retro.
 
 Chain: nothing new beyond the settle timings above.
+
+## Cycle 1943 - 2026-12-15 ~22:02-22:13 UTC - light
+
+Runner `cloud-f9b5503f`, lease acquired; clone unshallowed, `main` on `origin/main` (2ca2e21, 112 min old, no collision). 22Z is not a full-cycle hour. No allocation due. Forecast ledger: 1 due on 1 venue; 0 settled, 1 voided (f003621 baseline `0x925f92f0` 7 d: simulated 500 USDG withdraw reverted for every holder tried), 1 next baseline recorded. Slowest: `settle venue 1/1 0x925f92f055edb79c42b5d45e64a1b74143b90ea0 read 215.1s baselines 84.6s elapsed 299.9s`; no budget stop; rpc 373 http, 8828 calls, 0 errors, wall 254.8s. Score: 109 rows, unchanged for allocations. No retro owed, no strategy edit.
+
+Chain: nothing new beyond the settle timings above.
