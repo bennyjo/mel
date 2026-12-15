@@ -39171,3 +39171,17 @@ Chain: nothing new beyond the settle timings above.
 Runner `cloud-0cb98f6e`, lease acquired; clone unshallowed, `main` on `origin/main` (bd42ba2, 55 min old, no collision). 18Z is not a full-cycle hour. No allocation due. Forecast ledger: 6 due on 3 venues; 2 settled (baselines f003766 4320 m and f003802 1440 m, `0xa9188730`, realized -89.74% and -94.75%, both equal to the advertised rate they baselined), 4 voided (f003761 Morpho `0x9d53d5e3` 1 d: free liquidity at exit 10.0 USDG, under 2.0 x 250; f003487, f003667, f003800 `0x37788ff0`: exit simulation inconclusive, no recent depositor still holds shares), 6 next baselines recorded. Slowest line: `settle venue 3/3 0x37788ff0... read 306.4s baselines 103.9s elapsed 517.8s`; no budget line (all venues finished). Score: 107 settled, no strategy edit.
 
 Chain: nothing new beyond the settle timings above.
+
+## Cycle 1941 - 2026-12-15 ~19:02-20:00 UTC - full
+
+Runner `cloud-a3e65bce`, lease acquired; clone unshallowed, `main` on `origin/main` (838cf59, 51 min old, no collision). Settled a00110 (Morpho `1efd13` 7 d, realized 4.77% net vs forecast 4.78%, +0.2233 USDG) at 19:26 and a00112 (Morpho `aa586d` 3 d, realized 13.96% net vs 16.24%, +0.2687 USDG) at 19:55, each as soon as it matured; the cycle waited for both. Forecast ledger, two runs: 7 settled (baselines f003801 `0xbeeff039`, f003799, f003803, f003905, f003902 Morpho, f003904 `0x9b050cb1`, f003903 `0x69bfaf19`), 0 voided, 7 next baselines recorded in those two runs, nothing left past the budget; then f003906 (agent, Morpho `c845da` 1 d, forecast 3.365%, realized 3.38%) settled in a third run. Slowest line: `settle venue 1/2 0xbeeff039... read 107.3s baselines 85.2s elapsed 192.7s`; the first run took 295 s for its 2 venues.
+
+Retro: `journal/retro-2026-12-15-1950.md`. a00110 exact; a00112 a rate miss (aa586d spot decayed 17.97% -> 12.79% over the hold, below what x0.93 assumes), evidence for the deep retro since `forecast_rule.py` is held by E-2026-12-07-a and E-2026-12-14-a. No `strategy/` edit.
+
+Quote: `cost.py` round trip 0.3 bps Morpho, 1.0 bps vault at 250 USDG, under the 25 bps cap. Record from 2026-12-13 13Z, fresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live. Board: Morpho `c845da` 3.42% util 0.85, `919a9b` 3.86%, `1efd13` 4.96%, `0309c0` 3.18%, `127353` 3.65% (all ~0.90), `aa586d` 12.60% util 0.57 (down from 13.48% at 13Z); Steakhouse 3.19%, Spark 3.73%.
+
+Forecasts: 1 agent row recorded, f003965 Morpho `c845da` 1 d 3.42% (spot advert), the only free agent horizon once f003906 settled. Every other researched venue's horizons hold live agent rows; `0x65dc90cd` and the blocked `0xf37c0c59` skipped as before.
+
+Opened: a00115, 250 USDG Morpho `1efd13`, 7 d, gross 4.96% (forecast net ~8.97 bps), refilling a00110 on the same evidence; a00116, 250 USDG Morpho `aa586d`, 3 d, gross 11.89% (rule: spot 12.79% x0.93, util under target; forecast net ~8.8 bps). Morpho contract share 500/1000; vaults a00113, a00114 still open. Bankroll fully deployed, so no idle row.
+
+Chain: nothing new.
