@@ -39083,3 +39083,7 @@ Runner `cloud-06cfb586`, lease acquired; clone unshallowed, `main` on `origin/ma
 ## Cycle 1927 - 2026-12-15 ~04:02-04:15 UTC - light
 
 Runner `cloud-88ad323a`, lease acquired; clone unshallowed, `main` on `origin/main` (9bb9ff2). No allocation due. Forecast ledger: 16 due on 12 venues; 1 settled (f003883 baseline, +0.00%), 1 voided (f003767 baseline `0x9d53d5e3`/`aba3ac` 3 d: not exitable at the horizon, free liquidity 82.25 USDG under 2.0 x 250), 2 next baselines recorded, 14 left past the budget (f003765 f003882 f003764 f003881 f003880 f003725 f003862 f003832 f003766 f003802 f003761 f003487 f003667 f003800). Slowest line: `settle venue 1/12 0xbeeff039907422219fb367e525954ddc092854d9 read 93.3s baselines 79.3s elapsed 172.8s`; `settle budget: 247.3s used after 2 of 12 venues, 14 rows left for the next run`; rpc 366 http, 8369 calls, 0 errors, wall 202.9s. Score: overall net_delta +6.18%, unchanged. No `strategy/` edit.
+
+## Cycle 1928 - 2026-12-15 ~05:02-05:15 UTC - light
+
+Runner `cloud-c9dd8996`, lease acquired; clone unshallowed, `main` on `origin/main` (13ea695). No allocation due. Forecast ledger: two settle runs; 3 settled (f003768 +15.30%, f003765 -95.19%, f003882 +22.97%, all baseline rows), 1 voided (f003772 baseline `0xe24cabdf` 3 d: simulated withdraw of 500 USDG reverted for every holder tried), 4 next baselines recorded, 15 left past the budget. Slow venues: `0xa5e1e1f9` read 98.1 s + baselines 74.0 s; `0xe24cabdf` read 181.5 s + baselines 74.5 s. No agent forecast row or allocation settled, so no retro. Strategy untouched.
