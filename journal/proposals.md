@@ -1639,3 +1639,14 @@ any vault, not only `0x026df18f`.
 ## 2026-12-11 (cycle 1842): f003666 (vault 0x37788ff0) starves the settle budget, 3 ticks running
 
 `f003666` (baseline, 1 d, vault `0x37788ff0c1d4e45a7fe06bc7e71e0cc00121d0a8`) retried in cycles 1840, 1841 and 1842: exit simulation inconclusive (none of the 50 largest recent depositors or the 26 other addresses holds shares). The exit read took 290 s, 299 s, then 401 s, so the 240 s budget is spent on one venue and the 5 rows behind it (f003577, f003647, f003563, f003665, f003641) have not settled for three ticks. Ask: let `core/forecast.py settle` cap one venue's read (e.g. 60 s), or move a venue that retried last run to the back of the order. Last run's `settle venue` line: `0x37788ff0... read 401.1s baselines - elapsed 401.2s`; `rpc` 510 requests, 12345 calls, 0 errors.
+
+## 2026-12-15, deep retro: settle backlog 6 -> 15, agent rows now starved
+
+Opened `E-2026-12-15-a` (blocked_by_core). Every tick from 1912 to 1931 hit the 240 s
+settle budget. Rows left past budget rose 6 -> 15; `f003667`, `f003761` and `f003487`
+are 53-56 h past due. Vault exit reads on `0x37788ff0` and `0xbeefff13` (321 s, no
+holder found) each take the whole budget, so three due agent rows on Morpho
+`0x9d53d5e3` (`f003594`, `f003888`, `f003889`, ~5 s reads each) wait behind them. 7 d
+graded rows/day 7.71 -> 7.43. Ask, either half unblocks it: (a) bound one venue's exit
+read by the time left (the 2026-12-08 ask, still open); (b) settle agent rows before
+baseline rows, or venues that blew the budget last run last.
