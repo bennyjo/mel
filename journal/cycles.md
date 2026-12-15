@@ -39091,3 +39091,17 @@ Runner `cloud-c9dd8996`, lease acquired; clone unshallowed, `main` on `origin/ma
 ## Cycle 1929 - 2026-12-15 ~06:02-06:15 UTC - light
 
 Runner `cloud-12ad50f6`, lease acquired; clone unshallowed, `main` on `origin/main` (88baf51, no collision). No allocation due. Forecast ledger: 15 due on 10 venues; 2 settled (f003886 baseline Morpho `0x9d53d5e3`:`0x127353ba` 1 d +3.64%; f003885 baseline `0xbeeff033` 1 d +3.01%), 0 voided, 2 next baselines recorded, 13 left past the budget (f003764 f003881 f003880 f003725 f003862 f003769 f003832 f003766 f003802 f003761 f003487 f003667 f003800). Slowest line: `settle venue 2/10 0xbeeff033f34c046626b8d0a041844c5d1a5409dd read 93.7s baselines 137.7s elapsed 315.6s`; `settle budget: 315.6s used after 2 of 10 venues, 13 rows left for the next run`; rpc 373 http, 8374 calls, 3 retries, 0 errors, wall 265.06s. Score: overall net_delta +6.18%, unchanged. No `strategy/` edit.
+
+## Cycle 1930 - 2026-12-15 ~07:02-07:22 UTC - full
+
+Runner `cloud-406ecee8`, lease acquired; clone unshallowed, `main` on `origin/main` (c88037d, 54 min old, no collision). No allocation due. Forecast ledger: two settle runs, 14 due on 9 venues; 2 settled (f003764 baseline Spark `0xde770c84` 3 d +3.79%; f003881 baseline `0x026df18f` 1 d +3.06%), 1 voided (f003887 baseline `0xe24cabdf` 1 d: simulated withdraw of 500 USDG reverted for every holder tried), 3 next baselines recorded, 11 left past the budget (f003880 f003725 f003862 f003769 f003832 f003766 f003802 f003761 f003487 f003667 f003800). Slowest lines: `settle venue 1/9 0xe24cabdf76dd1c2576049167eb1755c84b985c36 read 177.8s baselines 82.1s elapsed 260.0s` (run 1, `settle budget: 260.0s used after 1 of 9 venues, 13 rows left`; rpc 372 http, 8780 calls, 0 errors, wall 215.08s) and `settle venue 2/8 0x026df18fbd2a7639089d0a16293383ec687a5ca1 read 110.2s baselines 101.0s elapsed 390.4s` (run 2, `settle budget: 390.4s used after 2 of 8 venues, 11 rows left`; rpc 497 http, 11440 calls, 2 retries, 0 errors, wall 329.11s). Score: overall net_delta +6.18%, unchanged.
+
+Retro: none. Nothing settled since `retro-2026-12-15-0115.md` but baseline rows; no allocation and no agent forecast row. No `strategy/` edit (forecast_rule.py held by E-2026-12-07-a and E-2026-12-14-a).
+
+Quote: `cost.py` round trip 1.5 bps Morpho, 4.9 bps vault, 6.0 bps v3 pool, under the 25 bps cap. Record from 2026-12-13 13Z, fresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (uniswap_v2 `0x8803c117`). Board: Morpho `c845da` 3.40% at util 0.84, `919a9b` 3.86%, `1efd13` 4.96%, `0309c0` 3.18%, `127353` 3.65% (all at ~0.90 target), `aa586d` 13.36% at util 0.58 (up from 12.83% / 0.56 at 01Z); Steakhouse `0xbeeff033` 3.23%, Spark 3.73%; Global Debt 12.87% (blocked).
+
+Forecasts: 0 recorded. Every horizon on the quoted filtered venues still has a live agent row (the 1 d rows from 2026-12-14 07Z come due this hour). Skipped `0x65dc90cd` 1 d again (its record hung in cycle 1910).
+
+Allocated: nothing. Bankroll fully deployed in a00110, a00112 (mature in ~12 h), a00113, a00114 (4 x 250 USDG); no free capital, so no idle row.
+
+Chain: nothing new beyond the settle timings above.
