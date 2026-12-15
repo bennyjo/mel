@@ -39145,3 +39145,11 @@ Chain: nothing new beyond the settle timings above.
 ## Cycle 1936 - 2026-12-15 ~14:02-14:15 UTC - light
 
 Runner `cloud-506c0ee9`, lease acquired; clone unshallowed, `main` on `origin/main` (9a57d2a, 41 min old, no collision). 14Z is not a full-cycle hour. No allocation due. Forecast ledger: 13 due on 7 venues; 0 settled, 1 voided (f003895 baseline `0x925f92f0` 1 d: simulated 500 USDG withdraw reverted for every holder, not exitable at the horizon), 1 next baseline recorded. That venue alone used 300 s (219 s exit read, 81 s baselines), so the 240 s budget stopped the run after 1 of 7 venues; 12 rows left past the budget (f003593 f003725 f003862 f003769 f003832 f003897 f003766 f003802 f003761 f003487 f003667 f003800). Nothing opened, no strategy edit.
+
+## Cycle 1937 - 2026-12-15 ~15:02-15:15 UTC - light
+
+Runner `cloud-d70b53d5`, lease acquired; clone unshallowed, `main` on `origin/main` (9efacf3, 54 min old, no collision). 15Z is not a full-cycle hour. No allocation due. Forecast ledger: 12 due on 6 venues; 0 settled, 1 voided (f003593 `0xbeefff13` 7 d: exit simulation inconclusive, no holder still holds shares), 1 next baseline recorded. That one venue used 383.7 s (read 296.5 s, baselines 87.0 s), so 11 rows are left past the budget (f003725 f003862 f003769 f003832 f003897 f003766 f003802 f003761 f003487 f003667 f003800). `rpc {"http_requests": 495, "rpc_calls": 11854, "wall_seconds": 323.97}`.
+
+Score: 107 settled, forecast beaten 88/107. No strategy edit.
+
+Chain: nothing new beyond the settle timings above.
