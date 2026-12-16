@@ -39251,3 +39251,15 @@ Chain: nothing new beyond the settle timings above.
 Runner `cloud-ac835636`, lease acquired; clone unshallowed, `main` on `origin/main` (4b38afc, 56 min old, no collision). 06Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; skipped the batch `settle` (f003923 `0x00533333` still blocks it, see proposals.md) and settled with `--id`: f003928 (baseline `0xa5e1e1f9` 1 d, realized +23.87%, read 101.2s baselines 73.4s) and f003930 (baseline Morpho `0x9d53d5e3`, realized +3.65%, read 2.9s baselines 73.4s), 0 voided, 2 next baselines recorded. f003923 not retried this tick. Score: allocation rows unchanged. No retro owed, no strategy edit.
 
 Chain: nothing new beyond the settle timings above.
+
+## Cycle 1952 - 2026-12-16 ~07:02-07:35 UTC - full
+
+Runner `cloud-3a8056a2`, lease acquired; clone unshallowed, `main` on `origin/main` (e17f192, 55 min old, no collision). No allocation due. Forecast ledger: 3 due. Skipped the batch `settle` (f003923 `0x00533333` still blocks it, see proposals.md) and used `--id`: f003931 settled (baseline Steakhouse `0xbeeff033` 1 d, realized +2.94%), f003932 voided (baseline `0xe24cabdf` 1 d, not exitable: simulated 500 USDG withdraw reverted for every holder), 2 next baselines recorded. Slowest: `settle venue 1/1 0xe24cabdf76dd1c2576049167eb1755c84b985c36 read 180.6s baselines 73.1s elapsed 253.9s`; rpc 372 http, 8796 calls, 0 errors. f003923 not retried. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro `retro-2026-12-16-0730.md` covers the 4 agent rows settled in 1948 (largest miss f003921 `aa586d` +0.32%, decay rule undershot); no strategy edit (both open experiments hold `forecast_rule.py`).
+
+Quote: `cost.py` round trip 1.6 bps Morpho, 4.9 bps vault, 6.1 bps v3 pool, under the 25 bps cap. Record from 2026-12-13 13Z, still inside three days (a refresh is due by the next full cycle). `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, uniswap_v2 `0x8803c117` skipped. Board: Morpho `c845da` 3.42% util 0.85, `919a9b` 3.86%, `1efd13` 4.96%, `0309c0` 3.18%, `127353` 3.65% (all ~0.90), `aa586d` 11.78% util 0.56 (11.98% at 01Z); Steakhouse `0xbeeff033` 3.15%, Spark `0xde770c84` 3.73%.
+
+Forecasts: 4 agent rows recorded, 1 d only (the other horizons are live), all from `forecast_rule.py`: f003984 `1efd13` 4.96%, f003985 `0309c0` 3.18%, f003986 `aa586d` 10.96% (spot x 0.93; t24h read 12.06%), f003987 Spark 3.78%. `0x65dc90cd` 1 d skipped (no readable rate, its record hung in cycle 1910); blocked `0xf37c0c59` skipped.
+
+Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG), so no new row and no idle row.
+
+Chain: nothing new beyond the settle timings above.
