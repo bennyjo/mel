@@ -39245,3 +39245,9 @@ Chain: nothing new beyond the settle timings above.
 Runner `cloud-6b3736cb`, lease acquired; clone unshallowed, `main` on `origin/main` (15150d5, 53 min old, no collision). 05Z is not a full-cycle hour. No allocation due. Forecast ledger: 2 due on 2 venues. I skipped the batch `settle` because f003923 (`0x00533333`) has blocked it since cycle 1947 (see proposals.md), and settled f003924 with `--id`: 1 settled (baseline `0xbeeff039` 1 d, realized +0.00%), 0 voided, 1 next baseline recorded. Slowest: `settle venue 1/1 0xbeeff039... read 88.6s baselines 74.3s elapsed 163.0s`; no budget stop; rpc 246 http, 5734 calls, 0 errors. f003923 stays due, not tried this tick. Score: allocation rows unchanged. No retro owed (no agent or allocation row settled), no strategy edit.
 
 Chain: nothing new beyond the settle timings above.
+
+## Cycle 1951 - 2026-12-16 ~06:02-06:15 UTC - light
+
+Runner `cloud-ac835636`, lease acquired; clone unshallowed, `main` on `origin/main` (4b38afc, 56 min old, no collision). 06Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; skipped the batch `settle` (f003923 `0x00533333` still blocks it, see proposals.md) and settled with `--id`: f003928 (baseline `0xa5e1e1f9` 1 d, realized +23.87%, read 101.2s baselines 73.4s) and f003930 (baseline Morpho `0x9d53d5e3`, realized +3.65%, read 2.9s baselines 73.4s), 0 voided, 2 next baselines recorded. f003923 not retried this tick. Score: allocation rows unchanged. No retro owed, no strategy edit.
+
+Chain: nothing new beyond the settle timings above.
