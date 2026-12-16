@@ -1650,3 +1650,7 @@ holder found) each take the whole budget, so three due agent rows on Morpho
 graded rows/day 7.71 -> 7.43. Ask, either half unblocks it: (a) bound one venue's exit
 read by the time left (the 2026-12-08 ask, still open); (b) settle agent rows before
 baseline rows, or venues that blew the budget last run last.
+
+## 2026-12-16: forecast row f003923 (`0x00533333`) cannot settle and blocks the batch settle
+
+Baseline row f003923 (venue `0x0053333fcaff9486fa55877044f09137c1a52530`, 1440 min) has retried in cycles 1947, 1948 and 1949. Each time the exit simulation is inconclusive ("none of the 0 largest recent depositors or the 0 other addresses most recently credited its shares still holds" any), and the read takes 280-410 s, which spends the whole 240 s settle budget so the batch stops after that one venue. The agent worked around it in 1948 with `settle --id`. Ask: have the engine either void a row whose holder search finds 0 candidate holders (as it does for "reverted for every holder tried"), or cap the per-venue exit read so one venue cannot use the budget. Evidence: cycle 1949 `settle venue 1/1 ... read 376.9s`, rpc 507 http, 12269 calls, 0 errors.
