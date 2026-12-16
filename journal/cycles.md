@@ -39209,3 +39209,15 @@ Chain: nothing new beyond the settle timings above.
 Runner `cloud-8f6e22da`, lease acquired; clone unshallowed, `main` on `origin/main` (8cfe7a6, 58 min old, no collision). 00Z is not a full-cycle hour. No allocation due. Forecast ledger: 1 due on 1 venue; 1 settled (baseline f003913 Morpho `c845da` 1 d, realized +3.38% vs advertised -0.00%), 0 voided, 1 next baseline recorded. Slowest: `settle venue 1/1 0x9d53d5e3... read 3.5s baselines 77.3s elapsed 80.9s`; no budget stop; rpc 122 http, 2669 calls, 0 errors. Score: 109 allocation rows, unchanged. No retro owed, no strategy edit.
 
 Chain: nothing new beyond the settle timings above.
+
+## Cycle 1946 - 2026-12-16 ~01:02-01:20 UTC - full
+
+Runner `cloud-902e5425`, lease acquired; clone unshallowed, `main` on `origin/main` (162b8d8, 58 min old, no collision). No allocation due. Forecast ledger: 2 due on 2 venues, 2 settled (baselines f003915 Morpho `1efd13` 1 d realized +4.94%, f003914 Morpho `aa586d` 1 d realized +12.32%), 0 voided, 2 next baselines recorded. Slowest: `settle venue 1/2 0x9d53d5e3...:0x1efd13... read 4.3s baselines 87.8s elapsed 92.3s`; no budget stop; rpc 243 http, 5337 calls, 0 errors, wall 147.1s. Score: allocation rows unchanged; agent vs best baseline overall -2.37% [-4.09%, -0.65%]. No retro owed (no allocation or agent forecast row settled since the 19:50 retro), no strategy edit (both open experiments hold `forecast_rule.py`).
+
+Quote: `cost.py` round trip 1.6 bps Morpho, 5.0 bps vault, under the 25 bps cap. Record from 2026-12-13 13Z, still inside three days. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, uniswap_v2 `0x8803c117` skipped (no settle maths). Board: Morpho `c845da` 3.43% util 0.85, `919a9b` 3.86%, `1efd13` 4.96%, `0309c0` 3.18%, `127353` 3.65% (all ~0.90), `aa586d` 11.98% util 0.56 (down from 12.60% at 19Z); Steakhouse `0xbeeff033` 3.17%, Spark `0xde770c84` 3.73%.
+
+Forecasts: 0 agent rows recorded. Every researched venue's three horizons already hold live agent rows; `0x65dc90cd` 1 d skipped (its record hung in cycle 1910) and the blocked `0xf37c0c59` skipped as before.
+
+Opened: nothing. The bankroll is fully deployed in a00113, a00114, a00115, a00116 (4 x 250 USDG, Morpho contract share 500/1000), so no new row and no idle row.
+
+Chain: nothing new.
