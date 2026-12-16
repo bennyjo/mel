@@ -39221,3 +39221,9 @@ Forecasts: 0 agent rows recorded. Every researched venue's three horizons alread
 Opened: nothing. The bankroll is fully deployed in a00113, a00114, a00115, a00116 (4 x 250 USDG, Morpho contract share 500/1000), so no new row and no idle row.
 
 Chain: nothing new.
+
+## Cycle 1947 - 2026-12-16 ~02:02-02:20 UTC - light
+
+Runner `cloud-3e646bf6`, lease acquired; clone unshallowed, `main` on `origin/main` (a850aac, 55 min old, no collision). 02Z is not a full-cycle hour. No allocation due. Forecast ledger: 9 due on 8 venues; two settle runs. Run 1: f003826 (agent `0xf37c0c59` 3 d) voided (not exitable: simulated 500 USDG withdraw reverted for every holder tried), 0 baselines recorded. Run 2: f003923 `0x00533333` retried (exit simulation inconclusive, no holders found), 0 settled. 8 rows still due for the next run (f003921 f003920 f003919 f003918 f003823 f003822 f003917 f003922). Slowest: `settle venue 1/8 0x0053333fcaff9486... read 412.8s baselines - elapsed 412.8s` (run 1: `0xf37c0c59` read 282.2s baselines 0.2s); both runs stopped on `settle budget` after 1 of 8 venues; rpc run 2: 507 http, 12269 calls, 0 errors, wall 351.9s. Score: allocation rows unchanged. No retro owed, no strategy edit.
+
+Chain: nothing new beyond the settle timings above.
