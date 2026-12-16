@@ -39263,3 +39263,9 @@ Forecasts: 4 agent rows recorded, 1 d only (the other horizons are live), all fr
 Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG), so no new row and no idle row.
 
 Chain: nothing new beyond the settle timings above.
+
+## Cycle 1953 - 2026-12-16 ~08:02-08:12 UTC - light
+
+Runner `cloud-4b0335e8`, lease acquired; clone unshallowed, `main` on `origin/main` (afa25a2, 42 min old, no collision). 08Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; skipped the batch `settle` (f003923 `0x00533333` still blocks it, see proposals.md) and settled with `--id`: f003639 (baseline `0xbeeff039` 7 d, realized +0.00%) and f003934 (baseline `0x026df18f` 1 d, realized +2.67%), 0 voided, 2 next baselines recorded. Slowest: `settle venue 1/1 0x026df18fbd2a7639... read 107.5s baselines 73.9s elapsed 181.8s`; rpc 247 http, 5734 calls, 0 errors. f003923 not retried. Score: allocation rows unchanged. No retro owed (no agent or allocation row settled), no strategy edit.
+
+Chain: nothing new beyond the settle timings above.
