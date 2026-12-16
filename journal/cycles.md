@@ -39269,3 +39269,9 @@ Chain: nothing new beyond the settle timings above.
 Runner `cloud-4b0335e8`, lease acquired; clone unshallowed, `main` on `origin/main` (afa25a2, 42 min old, no collision). 08Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; skipped the batch `settle` (f003923 `0x00533333` still blocks it, see proposals.md) and settled with `--id`: f003639 (baseline `0xbeeff039` 7 d, realized +0.00%) and f003934 (baseline `0x026df18f` 1 d, realized +2.67%), 0 voided, 2 next baselines recorded. Slowest: `settle venue 1/1 0x026df18fbd2a7639... read 107.5s baselines 73.9s elapsed 181.8s`; rpc 247 http, 5734 calls, 0 errors. f003923 not retried. Score: allocation rows unchanged. No retro owed (no agent or allocation row settled), no strategy edit.
 
 Chain: nothing new beyond the settle timings above.
+
+## Cycle 1954 - 2026-12-16 ~10:02-10:20 UTC - light
+
+Runner `cloud-db1169ac`, lease acquired; clone unshallowed, `main` on `origin/main` (018b96f, 81 min old, no collision). 10Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; skipped the batch `settle` (f003923 `0x00533333` still blocks it, see proposals.md). Tried f003837 (baseline `0x026df18f` 7 d) with `--id`: retried, exit simulation inconclusive (no holders found); `settle venue 1/1 0x026df18fbd2a7639... read 406.2s baselines - elapsed 406.3s`, rpc 512 http, 12285 calls, 0 errors, wall 344.8s. f003935 (baseline `0xbeefff13` 1 d) was started next but the tool moved the combined command to the background at the 600 s limit and I stopped it, so it is untried and stays due. 0 settled, 0 voided, 0 recorded. f003923 not retried. Score: allocation rows unchanged. No retro owed, no strategy edit.
+
+Chain: nothing new beyond the settle timings above; `0x026df18f` now also has an inconclusive exit simulation (it settled in 107 s at 08Z).
