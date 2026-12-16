@@ -26,12 +26,14 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 if __package__ in (None, ""):
     sys.path.insert(0, str(ROOT))
 
-from core import forecast, ledger, rpc, settle
+from core import forecast, ledger, rpc, settle, venues
+from core.tests.fake_endpoint import SlowEndpoint
 
 FIXTURES = Path(__file__).parent / "fixtures"
 SETTLE = json.loads((FIXTURES / "settle-state.json").read_text())
@@ -607,6 +609,137 @@ class TestSettleBudget(Case):
         self.assertTrue(lines[1].startswith(
             f"settle venue 1/2 {forecast.venue_key(calls[0][0])} read "))
         self.assertTrue(lines[1].endswith(f": {calls[0][0]['id']} settled"))
+
+
+class TestExitReadLimit(Case):
+    """DEEP-2026-12-15: a vault exit read took 280 to 410 s of a 240-second
+    run, so every row behind it waited, run after run. The vault reads here
+    go through the real holder search and transport, against an endpoint that
+    takes 25 s a request and never shows a holder: 325 s a vault, unbounded."""
+
+    MORPHO_KEY = forecast.venue_key(MORPHO_QUOTE)
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.slow = [dict(q, ts=ENTRY_TS) for q in (VAULT_OK, VAULT_STUCK)]
+        self.now = ENTRY_TS + (DAY + 5) * 60
+        self.end = SlowEndpoint(25)
+        self.read: list[str] = []
+
+    def quoter(self, group: list[dict]):
+        key = forecast.venue_key(group[0])
+        self.read.append(key)
+        if key == self.MORPHO_KEY:
+            rpc.block_number()
+            return {key: exit_quote(MORPHO_QUOTE, DAY + 2, MORPHO["exit_state"], EXIT_BLOCK)}, None
+        q = next(q for q in self.slow if forecast.venue_key(q) == key)
+        sim = venues.exit_simulation(key, 500_000_000, int(q["block"]), (),
+                                     {"total_assets": 10**12, "total_shares": 10**12})
+        return {key: exit_quote(q, DAY + 2, dict(q["settle_state"], exit_simulation=sim))}, None
+
+    def settle(self, quoter=None, **kw) -> dict:
+        with self.end.serving():
+            return forecast.settle_due(self.path, now_ts=self.now, quoter=quoter or self.quoter,
+                                       rebaseline=False, clock=self.end.clock, **kw)
+
+    def overdue(self, kind: str, hours: float) -> None:
+        rows = self.rows()
+        for r in rows:
+            if r["kind"] == kind:
+                r["entry_ts"] = int(r["entry_ts"]) - int(hours * 3600)
+        forecast.save(rows, self.path)
+
+    def actions(self, out: dict) -> dict[str, str]:
+        return {r["venue"]: r["action"] for r in out["results"]}
+
+    def test_a_venue_that_never_finishes_does_not_block_the_next(self):
+        self.agent(self.slow[0], [DAY], [0.04])
+        self.baselines(MORPHO_QUOTE)
+        self.overdue("morpho_market", 1)         # so the slow vault is read first
+        out = self.settle()
+        self.assertEqual(self.read, [forecast.venue_key(self.slow[0]), self.MORPHO_KEY])
+        self.assertEqual(self.actions(out), {self.read[0]: "retry", self.MORPHO_KEY: "settled"})
+        self.assertEqual(out["deferred"], [])
+
+    def test_a_due_agent_row_behind_slow_vaults_settles_in_the_same_run(self):
+        for q in self.slow:
+            self.baselines(q)
+        self.agent(MORPHO_QUOTE, [DAY], [0.04])
+        self.overdue("morpho_market", 1)         # least fresh, so it used to be read last
+        out = self.settle()
+        self.assertEqual(self.actions(out).get(self.MORPHO_KEY), "settled")
+        self.assertEqual(self.read[0], self.MORPHO_KEY)
+
+    def test_a_cut_off_read_is_retried_and_past_the_grace_void_as_inconclusive(self):
+        self.baselines(self.slow[0])
+        out = self.settle()
+        self.assertEqual([r["action"] for r in out["results"]], ["retry"])
+        self.assertIn("inconclusive", out["results"][0]["reason"])
+        self.assertEqual(self.end.now, forecast.EXIT_READ_SECONDS)
+
+        self.now += forecast.SETTLE_GRACE_MIN * 60
+        out = self.settle()
+        self.assertEqual([r["action"] for r in out["results"]], ["void"])
+        self.assertIn("inconclusive", out["results"][0]["reason"])
+        self.assertNotIn("not exitable", out["results"][0]["reason"])
+        self.assertNotIn("realized_gross_apy", out["results"][0])
+
+    def test_a_read_cut_by_the_end_of_the_run_is_deferred_even_past_the_grace(self):
+        """The second vault gets 90 s, not its 150. It never had its full
+        read, so its place in the queue must not void it."""
+        for q in self.slow:
+            self.baselines(q)
+        self.now += (forecast.SETTLE_GRACE_MIN + 60) * 60
+        with redirect_stderr(io.StringIO()) as err:
+            out = self.settle()
+        first, second = self.read
+        self.assertEqual(self.actions(out), {first: "void"})
+        left = [r for r in self.rows() if r["id"] in out["deferred"]]
+        self.assertEqual([(r["venue"], r["status"]) for r in left], [(second, "open")])
+        self.assertLessEqual(self.end.now, forecast.SETTLE_BUDGET_SECONDS + self.end.seconds)
+        self.assertIn(f"{left[0]['id']} deferred (the run had 90s left", err.getvalue())
+        self.assertIn("after 1 of 2 venues, 1 rows left for the next run", err.getvalue())
+
+    def test_a_single_id_settle_is_limited_too(self):
+        self.baselines(self.slow[0])
+        out = self.settle(row_id=self.rows()[0]["id"])
+        self.assertEqual([r["action"] for r in out["results"]], ["retry"])
+        self.assertEqual(self.end.now, forecast.EXIT_READ_SECONDS)
+
+    def test_vaults_with_only_baseline_rows_go_last_and_an_agents_vault_does_not(self):
+        self.baselines(self.slow[0])
+        self.agent(self.slow[1], [DAY], [0.04])
+        self.baselines(MORPHO_QUOTE)
+        order = list(forecast.settle_order(forecast.due(self.rows(), self.now)))
+        self.assertEqual(order, [forecast.venue_key(self.slow[1]), self.MORPHO_KEY,
+                                 forecast.venue_key(self.slow[0])])
+
+    def test_the_live_read_asks_the_ledgers_holders_and_skips_the_rate_scan(self):
+        """An agent row is recorded without a simulation, so it has no holder
+        of its own; the vault's other rows do, the newest first."""
+        vault = self.slow[0]
+        self.baselines(vault)
+        rows = self.rows()
+        sims = [{"ok": True, "holder": "0xOLD"}, {"ok": None, "holder": None},
+                {"ok": True, "holder": "0xNEW"}]
+        past = [dict(rows[0], entry_ts=ENTRY_TS + n, entry_state={"exit_simulation": s})
+                for n, s in enumerate(sims)]
+        target = dict(rows[0], entry_state={})
+        with mock.patch.object(venues, "load", return_value=[
+                {"address": vault["venue"], "kind": "erc4626_usdg_vault"}]), \
+                mock.patch.object(venues, "quote", return_value=[]) as quote:
+            forecast.exit_quotes([target], past)
+        self.assertEqual(quote.call_args.kwargs["exit_holders"],
+                         {vault["venue"].lower(): ["0xnew", "0xold"]})
+        self.assertIs(quote.call_args.kwargs["vault_rates"], False)
+
+    def test_the_next_baseline_still_carries_the_advertised_rate(self):
+        skipped = dict(self.slow[0], advertised_apy=None, rate_error=venues.RATE_SKIPPED)
+        event = {"apy": 0.037, "seconds": 500_000, "samples": 9, "from_block": 1, "to_block": 2}
+        with mock.patch.object(venues, "_vault_event_prices",
+                               return_value={skipped["venue"].lower(): event}):
+            self.baselines(skipped)
+        self.assertEqual({r["baselines"]["advertised"] for r in self.rows()}, {0.037})
 
 
 class TestRowProblems(Case):

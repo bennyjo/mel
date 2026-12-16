@@ -153,10 +153,25 @@ V3_TRAILING = ("a v3 pool has no share price, and the fee growth a trailing rate
 SETTLE_GRACE_MIN = 360
 
 # `settle` starts no new venue after this many seconds and leaves the rest due
-# for the next run. A venue already started runs to the end, and a vault read
-# can take minutes, so this sits well under the session's 600-second tool
-# limit (cycles 615 and 640 to 642 lost whole batches to it).
+# for the next run. An exit read stops when it runs out, but recording the last
+# venue's next baselines runs past it, so this sits well under the session's
+# 600-second tool limit (cycles 615 and 640 to 642 lost whole batches to it).
 SETTLE_BUDGET_SECONDS = 240
+
+# One venue's exit read in `settle` stops after this many seconds, or at the
+# end of the run's budget if that is sooner. On the runner's endpoint a
+# seven-day log scan takes about 90 s. The depositor scan is one, and every
+# week the wider holder scan reads is another. 150 s lets the depositor scan
+# finish with room for a slow endpoint and leaves 90 s of the budget. In the
+# cycle log from 2026-12-07 to 12-16 every vault read that ended in a retry
+# took 258 s or more, longer than the whole budget. A read cut here is
+# inconclusive and is retried.
+EXIT_READ_SECONDS = 150
+
+# How many holders already on file for a vault are asked before any scan. Of
+# the 45 vault rows that settled through a scanned holder from 2026-12-07 to
+# 12-16, 41 settled through one of the five newest in the ledger.
+EXIT_LEDGER_HOLDERS = 5
 
 # A row's `ts` is written after its live quote returns. Anything later than this
 # after `entry_ts` is not a forecast made at entry, and `core/validate.py` fails it.
@@ -804,6 +819,7 @@ def record_baselines(quotes: list[dict], path: Path = FORECASTS_PATH,
         if all(("baseline", venue_key(q), h) in held for h in HORIZONS):
             continue
         wanted.append(q)
+    venues.add_vault_rates(wanted)
     if trailing is None:
         trailing = trailing_baselines(wanted) if wanted else {}
     factors = haircut_factors()
@@ -937,9 +953,28 @@ def apply(row: dict, action: str, payload: object, now_ts: float | None = None) 
     return summary
 
 
-def exit_quotes(targets: list[dict]) -> tuple[dict[str, dict], str | None]:
+def ledger_holders(rows: list[dict], venue: str) -> list[str]:
+    """Holders whose simulated withdraw from `venue` passed when a row was
+    recorded or settled, the newest first, at most EXIT_LEDGER_HOLDERS."""
+    seen = []
+    for r in rows:
+        if str(r.get("venue", "")).lower() == venue.lower():
+            for ts, state in ((r.get("entry_ts"), r.get("entry_state")),
+                              (r.get("exit_ts"), r.get("exit_state"))):
+                sim = (state or {}).get("exit_simulation") or {}
+                if ts and sim.get("ok") and sim.get("holder"):
+                    seen.append((int(ts), sim["holder"].lower()))
+    seen.sort(key=lambda s: -s[0])
+    return list(dict.fromkeys(h for _, h in seen))[:EXIT_LEDGER_HOLDERS]
+
+
+def exit_quotes(targets: list[dict],
+                rows: list[dict] | tuple = ()) -> tuple[dict[str, dict], str | None]:
     """Live quotes for the venues of `targets`, in one board read, with a
-    vault withdraw simulated at the size the exit check needs."""
+    vault withdraw simulated at the size the exit check needs. `rows` is the
+    ledger, for the holders it already has on file. The quotes carry no vault
+    rate: that is another seven-day log scan and no settlement reads it, so
+    `record_baselines` reads it if a next row is due."""
     keys = {venue_key(r) for r in targets}
     record = [r for r in venues.load() if r.get("kind") in SETTLEABLE
               and venues._key(r) in keys]
@@ -947,16 +982,20 @@ def exit_quotes(targets: list[dict]) -> tuple[dict[str, dict], str | None]:
         return {}, "none of the due venues is in journal/venues.jsonl"
     size = max(Decimal(r["size_usdg"]) for r in targets)
     exit_usdg = float(size * Decimal(str(_cfg()["min_free_liquidity_multiple"])))
-    # A holder whose withdraw passed when a row was recorded is tried before
-    # the depositor scan; see `venues.exit_simulation`.
+    # A holder whose withdraw passed before, at a target's own entry or for
+    # any other row on the vault, is tried before the depositor scan; see
+    # `venues.exit_simulation`. An agent row is recorded without a simulation,
+    # so without the ledger's holders each one paid for a scan.
     holders: dict[str, list[str]] = {}
     for r in targets:
         h = ((r.get("entry_state") or {}).get("exit_simulation") or {}).get("holder")
         if h:
             holders.setdefault(r["venue"].lower(), []).append(h)
+    for venue in {r["venue"].lower() for r in targets if r["kind"] == "erc4626_usdg_vault"}:
+        holders.setdefault(venue, []).extend(ledger_holders(rows, venue))
     try:
         quotes = venues.quote(record, include_idle=False, exit_usdg=exit_usdg,
-                              exit_holders=holders)
+                              exit_holders=holders, vault_rates=False)
     except (rpc.RpcError, venues.VenueError) as err:
         return {}, f"the exit quote failed: {str(err)[:200]}"
     return {venue_key(q): q for q in quotes}, None
@@ -964,22 +1003,29 @@ def exit_quotes(targets: list[dict]) -> tuple[dict[str, dict], str | None]:
 
 def settle_order(targets: list[dict]) -> dict[str, list[str]]:
     """The due rows' ids by venue, in the order `settle_due` reads the
-    venues: the venue whose oldest due row is least overdue first, and a
-    venue holding a long-overdue row last. A row long past its horizon is
-    one earlier runs retried, most often because its exit could not be read
-    (an inconclusive vault exit simulation takes minutes). Read first, two
-    such venues used the whole budget on every run and left the rows that
-    had only just come due unread for hours (cycle 1658, DEEP-2026-12-02).
-    A venue read last is still due, and the next run with time reaches it.
-    Venues equally overdue keep the ledger's order."""
+    venues: vaults holding only baseline rows last, because a vault exit may
+    need a holder search of minutes while a Morpho market or a pool reads in
+    seconds, and the agent's own rows should not wait behind one.
+
+    Within each part, the venue whose oldest due row is least overdue goes
+    first, so a row retried for hours does not use the budget on every run
+    (cycle 1658, DEEP-2026-12-02). That order alone did not help once slow
+    vaults came due every day: a slow vault that has just come due is the
+    freshest venue, so it was read first, and each row it left behind was
+    more overdue on the next run and sank further (15 rows by 2026-12-15,
+    DEEP-2026-12-15). A venue read last is still due, and the next run with
+    time reaches it. Venues equally overdue keep the ledger's order."""
     by_venue: dict[str, list[str]] = {}
     oldest: dict[str, int] = {}
+    slow: dict[str, bool] = {}
     for row in targets:
         key = venue_key(row)
         by_venue.setdefault(key, []).append(row["id"])
         horizon_ts = int(row["entry_ts"]) + int(row["horizon_min"]) * 60
         oldest[key] = min(oldest.get(key, horizon_ts), horizon_ts)
-    return {k: by_venue[k] for k in sorted(by_venue, key=lambda k: -oldest[k])}
+        slow[key] = (slow.get(key, True) and row["kind"] == "erc4626_usdg_vault"
+                     and row["forecaster"] == "baseline")
+    return {k: by_venue[k] for k in sorted(by_venue, key=lambda k: (slow[k], -oldest[k]))}
 
 
 def settle_due(path: Path = FORECASTS_PATH, row_id: str | None = None,
@@ -996,7 +1042,13 @@ def settle_due(path: Path = FORECASTS_PATH, row_id: str | None = None,
     A run killed partway keeps every venue it finished. Past
     `budget_seconds` no new venue starts; the rows left are reported as
     `deferred` and stay due for the next run, unsettled rather than guessed.
-    Venues whose rows only just came due go first (`settle_order`).
+    Vaults with only baseline rows go last (`settle_order`).
+
+    One venue's exit read stops at EXIT_READ_SECONDS or at the end of the
+    budget, whichever is sooner. Stopped at EXIT_READ_SECONDS, it is an
+    inconclusive exit and takes the usual retry and grace. Stopped sooner, it
+    never had its full time, so its rows are `deferred`: a row past its grace
+    must not be voided for its place in the queue.
     `quoter` reads the exit quotes; tests hand in recorded ones.
 
     Progress goes to stderr as it happens, flushed, so a run stopped at the
@@ -1024,21 +1076,36 @@ def settle_due(path: Path = FORECASTS_PATH, row_id: str | None = None,
     recorded: list[dict] = []
     deferred: list[str] = []
     order = list(by_venue.items())
+
+    def stop(n: int, spent: float) -> list[str]:
+        left = [i for _, rest in order[n:] for i in rest]
+        _progress(f"settle budget: {spent:.1f}s used after {n} of {len(order)} "
+                  f"venues, {len(left)} rows left for the next run")
+        _progress(f"rpc {json.dumps(rpc.stats())}")
+        return left
+
     for n, (key, ids) in enumerate(order):
         spent = clock() - started
         if n and spent >= budget_seconds:
-            deferred = [i for _, rest in order[n:] for i in rest]
-            _progress(f"settle budget: {spent:.1f}s used after {n} of {len(order)} "
-                      f"venues, {len(deferred)} rows left for the next run")
-            _progress(f"rpc {json.dumps(rpc.stats())}")
+            deferred = stop(n, spent)
             break
         if not dry_run:
             # The previous venue's baselines were appended to the file since.
             rows = load(path)
         group = [find(rows, i) for i in ids]
         venue_started = clock()
-        quotes, failure = (quoter or exit_quotes)(group)
+        allowed = min(EXIT_READ_SECONDS, budget_seconds - spent)
+        with rpc.time_limit(allowed, clock) as limit:
+            quotes, failure = quoter(group) if quoter else exit_quotes(group, rows)
         read_seconds = clock() - venue_started
+        if limit.cut and allowed < EXIT_READ_SECONDS:
+            why = (f"the run had {allowed:.0f}s left, under the "
+                   f"{EXIT_READ_SECONDS}s an exit read may take")
+            _progress(progress_line(n + 1, len(order), key,
+                                    [{"id": i, "action": "deferred", "reason": why} for i in ids],
+                                    read_seconds, None, clock() - started))
+            deferred = stop(n, clock() - started)
+            break
         baseline_seconds = None
         done = []
         for row in group:

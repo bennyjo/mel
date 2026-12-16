@@ -328,6 +328,9 @@ def _price_from_sqrt(sqrt_price_x96: int, usdg_is_token0: bool,
 # Quotes
 # --------------------------------------------------------------------------
 
+RATE_SKIPPED = "vault rate not read: a settlement quote skips the rate scan"
+
+
 def quote(rows: list[dict], window_blocks: int = RATE_WINDOW_BLOCKS,
           include_idle: bool = True, exit_usdg: float | None = None,
           exit_holders: dict[str, list[str]] | None = None,
@@ -398,7 +401,7 @@ def quote(rows: list[dict], window_blocks: int = RATE_WINDOW_BLOCKS,
     scan_error = None
     if not vault_rates:
         vault_events = {}
-        scan_error = "vault rate not read: a settlement quote skips the rate scan"
+        scan_error = RATE_SKIPPED
     else:
         try:
             vault_events = _vault_event_prices(kinds["erc4626_usdg_vault"], later)
@@ -528,6 +531,8 @@ def simulate_withdraw(vault: str, assets_raw: int, holders: list[str],
         try:
             rpc.eth_call(vault, data, block=block, from_=h)
             return {"ok": True, "assets": str(assets_raw), "holder": h}
+        except rpc.TimeUp:
+            raise           # a holder not asked yet might have been paid
         except rpc.RpcError as exc:
             errors.append(f"{h[:10]}: {_revert_text(exc)}")
             reverted = reverted or "execution reverted" in str(exc)
@@ -546,14 +551,27 @@ EXIT_SIM_CALLERS = 3
 # ten balance batches.
 EXIT_WIDE_RECIPIENTS = 500
 # and starts no new week of logs after this many seconds. It keeps `block`
-# well inside the ten minutes of state the endpoint serves and one vault
-# under half of forecast.py's 240 s settle budget, which is only checked
-# between venues.
+# well inside the ten minutes of state the endpoint serves. It does not bound
+# the whole exit read: the seven-day depositor scan before it and a week
+# already started are outside it. forecast.py's EXIT_READ_SECONDS does.
 EXIT_WIDE_SECONDS = 90
 
 
 def exit_simulation(vault: str, assets_raw: int, block: int | str,
                     known: list[str] | tuple = (), totals: dict | None = None) -> dict:
+    """`_exit_simulation`, under whatever `rpc.time_limit` the caller set. A
+    read the limit stops is inconclusive: `ok` is None, never False and never
+    True, whatever the holders asked before it had answered."""
+    try:
+        return _exit_simulation(vault, assets_raw, block, known, totals)
+    except rpc.TimeUp as exc:
+        return {"ok": None, "assets": str(assets_raw), "holder": None, "errors": [],
+                "note": (f"inconclusive: the exit read was {exc}, so no caller could "
+                         "show whether the vault pays it")}
+
+
+def _exit_simulation(vault: str, assets_raw: int, block: int | str,
+                     known: list[str] | tuple = (), totals: dict | None = None) -> dict:
     """Whether a withdraw of `assets_raw` executes, simulated from `known`
     holders first and from a fresh depositor scan only when they cannot say.
 
@@ -855,6 +873,41 @@ def _vault_event_prices(rows: list[dict], head: int,
     return out
 
 
+def _set_vault_rate(q: dict, ev: dict | None) -> None:
+    """Write one vault's rate from `_vault_event_prices` into its quote."""
+    if ev:
+        q["advertised_apy"] = ev["apy"]
+        q["rate_window_seconds"] = ev["seconds"]
+        q["rate_samples"] = ev["samples"]
+        q["rate_source"] = (f"assets/shares from {ev['samples']} Deposit and Withdraw "
+                            f"events over {ev['seconds'] / 86400:.1f} days, blocks "
+                            f"{ev['from_block']}..{ev['to_block']}")
+    else:
+        q["rate_error"] = (f"no Deposit or Withdraw above {VAULT_RATE_MIN_ASSETS_USDG} "
+                           f"USDG far enough apart in the last "
+                           f"{VAULT_RATE_LOOKBACK_BLOCKS:,} blocks")
+
+
+def add_vault_rates(quotes: list[dict]) -> None:
+    """Scan the rates a `vault_rates=False` quote skipped, as of the block it
+    was read at. Settlement never reads them; only the next baseline rows do,
+    so they are read once a row has closed and not inside the exit read."""
+    by_block: dict[int, list[dict]] = {}
+    for q in quotes:
+        if q.get("rate_error") == RATE_SKIPPED:
+            by_block.setdefault(int(q["block"]), []).append(q)
+    for block, group in by_block.items():
+        try:
+            events = _vault_event_prices([{"address": q["venue"]} for q in group], block)
+        except rpc.RpcError as exc:
+            for q in group:
+                q["rate_error"] = f"vault rate scan throttled: {str(exc)[:120]}"
+            continue
+        for q in group:
+            del q["rate_error"]
+            _set_vault_rate(q, events.get(q["venue"].lower()))
+
+
 def _quote_vault(row: dict, then: dict, now: dict, block: int, ts: int, dt: int,
                  events: dict[str, dict] | None = None) -> dict:
     """Depth and settlement state from live reads, the rate from events.
@@ -883,18 +936,7 @@ def _quote_vault(row: dict, then: dict, now: dict, block: int, ts: int, dt: int,
         q["state_window_apy"] = (p1 / p0 - 1) * SECONDS_YEAR / dt
         q["state_window_resolution_apy"] = (1 / p0) * SECONDS_YEAR / dt
 
-    ev = (events or {}).get(a)
-    if ev:
-        q["advertised_apy"] = ev["apy"]
-        q["rate_window_seconds"] = ev["seconds"]
-        q["rate_samples"] = ev["samples"]
-        q["rate_source"] = (f"assets/shares from {ev['samples']} Deposit and Withdraw "
-                            f"events over {ev['seconds'] / 86400:.1f} days, blocks "
-                            f"{ev['from_block']}..{ev['to_block']}")
-    else:
-        q["rate_error"] = (f"no Deposit or Withdraw above {VAULT_RATE_MIN_ASSETS_USDG} "
-                           f"USDG far enough apart in the last "
-                           f"{VAULT_RATE_LOOKBACK_BLOCKS:,} blocks")
+    _set_vault_rate(q, (events or {}).get(a))
     return q
 
 

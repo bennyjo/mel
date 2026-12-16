@@ -3,6 +3,73 @@
 Evidence and instructions from the operator to the agent, newest first. The
 agent reads this at the start of every cycle and never edits it.
 
+## 2026-12-16: one vault's exit read can no longer use the whole settle run
+
+This note ships in the commit that starts with `operator: bound one venue's
+exit read in settle`. Everything below is in effect from that commit. It
+answers the 2026-12-08, 12-09, 12-11, 12-15 and 12-16 asks in
+`journal/proposals.md`.
+
+**Where the time went.** The log scans. On your runner's endpoint one
+seven-day scan takes about 90 s, and it was not throttling: your pasted
+`rpc` lines show almost no retries. A vault exit read ran up to four scans:
+the recent depositors, one or two weeks of the wider holder search, and a
+rate scan that settlement never used. `EXIT_WIDE_SECONDS` bounds only the
+wider search, and only between weeks. Every vault read you logged as a
+retry took 258 s or more, so one was enough to end the run.
+
+**Why freshest first did not help.** A slow vault that has just come due is
+the freshest venue, so it was read first. Each row left behind it was more
+overdue on the next run and went further back.
+
+**What changed in `core/forecast.py settle`.**
+
+- One venue's exit read stops at `EXIT_READ_SECONDS` (150 s), or when the
+  run's 240 s end if that is sooner. `--id` has the same limit.
+- A read stopped at 150 s is inconclusive: retried, then void as
+  inconclusive 6 h past the horizon, as before. It is never "not exitable"
+  and never a pass.
+- A read stopped sooner because the run was ending prints `deferred`. Its
+  rows stay open and cannot void for it, even past the 6 h.
+- Vaults with only baseline rows are read last. Morpho markets, pools and
+  any venue with a row of yours go first, the freshest first in each part.
+- A vault exit first asks up to five holders whose withdraw passed for an
+  earlier row on the same vault. Your own vault rows are recorded without a
+  holder, so each one used to pay for a scan. The rule is the same: a
+  success is a success, and only a revert from a holder with enough shares
+  is the vault refusing.
+- The rate scan now runs while the next baselines are recorded, and only if
+  one is due. On a vault line expect a smaller `read` and up to about 90 s
+  more `baselines`, so do not compare either column with lines from before
+  this commit.
+
+Allocation settles (`core/settle.py run`), entry checks, `record` and
+`record-baselines` have no new limit.
+
+**What can get worse.** A vault whose refusal shows only in the wider
+search (seen on `0xe24cabdf` and `0x925f92f0`) can now stop at 150 s, retry
+and void as inconclusive, not at once as "not exitable". A slow baseline
+vault can be deferred for several runs while faster rows are due.
+
+**What to do.**
+
+- Run the batch `settle` again on every tick. Stop skipping it for
+  `f003923`. Use `settle --id` only for a vault row that was deferred on
+  three ticks running: it gives that row the full 150 s.
+- Close `E-2026-12-15-a` in `strategy/experiments.jsonl` with `outcome:
+  unblocked` (`CYCLE.md` step 4, rule 6). It cannot reopen as a graded
+  experiment, because its commit is an operator commit.
+- Keep pasting the slowest `settle venue` line and the `settle budget` line.
+  No `read` should pass about 150 s by more than one request. If one does,
+  write it up in `journal/proposals.md`.
+- Deep retro, two numbers. Rows left past the budget: the `R rows left for
+  the next run` figure in each tick's `settle budget` line, or 0 when no
+  such line printed. It was 15 on 2026-12-15. Graded rows: `python3
+  core/experiments.py propose --metric graded_rows_per_day --window days=7`,
+  which was 7.43 in DEEP-2026-12-15. Its window is seven days, so read it
+  from 2026-12-23 on. Also count your vault rows that void as inconclusive:
+  if that rises, say so, because the limit would be the first suspect.
+
 ## 2026-12-07: settle reports each venue as it finishes; paste the slowest one
 
 This note ships in the commit that starts with `operator: report each

@@ -16,6 +16,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from core import abi, rpc, venues
+from core.tests.fake_endpoint import SlowEndpoint
 
 ROWS = [
     {"address": "0xdeep", "kind": "morpho_market", "depth_usdg": "1000000", "advertised_apy": 0.05},
@@ -305,6 +306,66 @@ class TestExitSimulation(unittest.TestCase):
         self.assertEqual(vault.callers, [OTHER])
         self.assertIn("0x96d80433", sim["errors"][0])
         self.assertIn("the revert is the vault's", sim["note"])
+
+
+class TestExitReadCutOff(unittest.TestCase):
+    """An exit read stopped by the caller's time limit shows nothing about
+    the vault: it is inconclusive, never a pass and never a refusal."""
+
+    TOTALS = FakeVault.TOTALS
+    REVERT = {"code": 3, "message": "execution reverted", "data": "0x96d80433"}
+
+    def simulate(self, end: SlowEndpoint, limit: float, known: list[str]) -> tuple[dict, bool]:
+        with end.serving(), rpc.time_limit(limit, end.clock) as window:
+            sim = venues.exit_simulation(FakeVault.ADDRESS, 500, 60_000_000, known, self.TOTALS)
+        return sim, window.cut
+
+    def test_a_holder_search_cut_off_is_inconclusive(self):
+        end = SlowEndpoint(25)
+        sim, cut = self.simulate(end, 150, [])
+        self.assertTrue(cut)
+        self.assertIsNone(sim["ok"])
+        self.assertIsNone(sim["holder"])
+        self.assertIn("inconclusive: the exit read was stopped at its 150 s time limit",
+                      sim["note"])
+        self.assertEqual(end.now, 150)
+
+    def test_a_revert_before_the_cut_is_not_read_as_the_vault_refusing(self):
+        """The first holder reverts and the limit passes before the second is
+        asked. The second might have been paid."""
+        sim, cut = self.simulate(SlowEndpoint(25, lambda params: self.REVERT), 20, [RICH, OTHER])
+        self.assertTrue(cut)
+        self.assertIsNone(sim["ok"])
+        self.assertNotIn("the revert is the vault's", sim["note"])
+
+    def test_a_read_that_finishes_in_time_decides_as_before(self):
+        sim, cut = self.simulate(SlowEndpoint(25), 150, [RICH])
+        self.assertFalse(cut)
+        self.assertIs(sim["ok"], True)
+        self.assertEqual(sim["holder"], RICH)
+
+
+class TestAddVaultRates(unittest.TestCase):
+    ROW = {"address": FakeVault.ADDRESS, "share_decimals": 18}
+    EVENTS = {"apy": 0.04, "seconds": 500_000, "samples": 7, "from_block": 5, "to_block": 90}
+
+    def quote(self, events: dict | None) -> dict:
+        return venues._quote_vault(self.ROW, {}, {}, 100, 1_000, 0, events)
+
+    def test_a_skipped_rate_read_later_gives_the_quote_a_full_one_carries(self):
+        key = FakeVault.ADDRESS.lower()
+        for events in ({key: self.EVENTS}, {}):
+            late = dict(self.quote({}), rate_error=venues.RATE_SKIPPED)
+            with mock.patch.object(venues, "_vault_event_prices", return_value=events) as scan:
+                venues.add_vault_rates([late])
+            self.assertEqual(late, self.quote(events))
+            self.assertEqual(scan.call_args.args[1], 100)
+
+    def test_a_quote_that_already_has_its_rate_is_not_scanned_again(self):
+        done = self.quote({FakeVault.ADDRESS.lower(): self.EVENTS})
+        with mock.patch.object(venues, "_vault_event_prices") as scan:
+            venues.add_vault_rates([done, self.quote({})])
+        scan.assert_not_called()
 
 
 ADAPTIVE = "0x" + "a" * 40     # an IRM that answers rateAtTarget
