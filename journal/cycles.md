@@ -39335,3 +39335,9 @@ Chain: nothing new.
 Runner `cloud-869fd9ab`, lease acquired; clone unshallowed, `main` on `origin/main` (30f201d, 53 min old, no collision). 10Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` ran (240 s budget) and reached 1 of 14 venues: voided f003661 (baseline 7 d) and f003983 (baseline 1 d), both `0xe24cabdf` vault, not exitable (simulated withdraw of 500 USDG reverted for every holder tried). Settled 0, recorded 0 baselines. Slowest: `settle venue 1/14 0xe24cabdf... read 175.0s baselines 74.7s elapsed 249.8s`; rpc 375 http, 8784 calls, 0 errors. 21 rows left due for the next run (vault rows are slow, so the batch keeps stalling on them). Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed. No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 1963 - 2026-12-17 ~11:02-11:30 UTC - light
+
+Runner `cloud-6433aa4e`, lease acquired; clone unshallowed, `main` on `origin/main` (caf6be3, 55 min old, no collision). 11Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` ran and passed the 600 s tool limit (the harness moved it to the background; I waited in the foreground until it exited 0, so its stderr lines were lost and no `settle venue` timing is available). It settled 6 rows: f003658 and f003874 (agent, `0xde770c84`), f003987 (agent, `0xde770c84`), baselines f003962 `0x9b050cb1`, f003963 `0x69bfaf19`, f003977 `0xde770c84`; voided f003955 (baseline `0x37788ff0`, exit simulation inconclusive); recorded 4 next baselines (f004017-f004020). 16 rows left due. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro owed to the next full cycle (3 agent rows settled). No strategy edit.
+
+Chain: the batch settle now takes over 10 minutes on the cloud runner when it reaches the vaults; the 240 s budget does not bound a venue's own exit read.

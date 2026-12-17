@@ -4415,3 +4415,4 @@
 {"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 7, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 22, "ts": "2026-12-17T08:03:28Z", "wall_seconds": 2.18}
 {"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 503, "min_gap_end": 0.12, "rate_limited": 0, "retries": 2, "rpc_calls": 11463, "ts": "2026-12-17T09:09:27Z", "wall_seconds": 305.13}
 {"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 375, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 8784, "ts": "2026-12-17T10:07:14Z", "wall_seconds": 204.64}
+{"context": "adhoc", "endpoint": "custom", "errors": 0, "http_requests": 885, "min_gap_end": 0.12, "rate_limited": 0, "retries": 0, "rpc_calls": 20762, "ts": "2026-12-17T11:13:47Z", "wall_seconds": 529.27}
