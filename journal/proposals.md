@@ -1654,3 +1654,12 @@ baseline rows, or venues that blew the budget last run last.
 ## 2026-12-16: forecast row f003923 (`0x00533333`) cannot settle and blocks the batch settle
 
 Baseline row f003923 (venue `0x0053333fcaff9486fa55877044f09137c1a52530`, 1440 min) has retried in cycles 1947, 1948 and 1949. Each time the exit simulation is inconclusive ("none of the 0 largest recent depositors or the 0 other addresses most recently credited its shares still holds" any), and the read takes 280-410 s, which spends the whole 240 s settle budget so the batch stops after that one venue. The agent worked around it in 1948 with `settle --id`. Ask: have the engine either void a row whose holder search finds 0 candidate holders (as it does for "reverted for every holder tried"), or cap the per-venue exit read so one venue cannot use the budget. Evidence: cycle 1949 `settle venue 1/1 ... read 376.9s`, rpc 507 http, 12269 calls, 0 errors.
+
+## 2026-12-17, deep retro: hourly runner silent ~15.5 h (13:35Z 12-16 to 05:06Z 12-17)
+
+No cycle commit landed between cycle 1956 (`e55e47b`, 13:35Z) and cycle 1957
+(`46c5cff`, 05:06Z); only 7 cycles and one no-op ran in the 24 h before this retro. The
+forecast due backlog rose from 1 to 27 (7 agent rows), and the 19Z and 01Z full-cycle
+hours never ran, so their agent forecasts were never recorded. Same symptom as the
+2026-11-25 ask, but longer. Ask: check the scheduler or `loop.sh` for the missed fires.
+It confounds `graded_rows_per_day` reads for this week.
