@@ -39323,3 +39323,9 @@ Chain: Morpho `aa586d` utilization swung back up 0.56 -> 0.77 in 18 h, lifting i
 Runner `cloud-9747f7a8`, lease acquired; clone unshallowed, `main` on `origin/main` (fdda358, 43 min old, no collision). 08Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` skipped (f003923 `0x00533333` still blocks it, see proposals.md); used `--id` on the fast Morpho `0x9d53d5e3` rows. Settled 3 agent rows (1 d): f003984 `1efd13` +4.95% (err -0.01%), f003985 `0309c0` +3.18% (err -0.01%), f003986 `aa586d` +15.69% (agent err +4.73%: utilization kept rising past the 0.93x spot haircut; t24h was closer at +3.62%). No retro owed until the next full cycle. Voided 0, recorded 0 baselines.
 
 Chain: nothing new.
+
+## Cycle 1961 - 2026-12-17 ~09:03-09:12 UTC - light
+
+Runner `cloud-e84a9bca`, lease acquired; clone unshallowed, `main` on `origin/main` (cc768af, 21 min old, no collision). 09Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` ran (240 s budget) and settled 4 rows on 3 venues: f003979 `0xbeeff039` baseline 1 d +0.00%, f003970 `0x52e65b17` baseline 1 d +53.64% (advertised +46.64%), f003872 `0xbeeff033` agent 3 d +3.00% (err -0.13%), f003982 `0xbeeff033` baseline 1 d +2.99%; 0 voided, 3 baselines recorded. 23 rows left due for the next run. Slowest: `settle venue 3/3 0xbeeff033... read 133.1s baselines 65.6s elapsed 368.4s`; `settle budget: 368.4s used after 3 of 17 venues, 23 rows left`; rpc 503 http, 11463 calls, 2 retries, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed until the next full cycle (f003872 is an agent row). No strategy edit.
+
+Chain: nothing new.
