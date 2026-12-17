@@ -39293,3 +39293,9 @@ Forecasts: 4 agent rows recorded, 1 d, all from `forecast_rule.py`: f003993 `127
 Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG), so no new row and no idle row.
 
 Chain: nothing new beyond the settle timings above; Morpho exit reads take ~3 s while vault exit reads take 120-190 s even when they settle.
+
+## Cycle 1957 - 2026-12-17 ~05:02-05:20 UTC - light
+
+Runner `cloud-a694f780`, lease acquired; clone unshallowed, `main` on `origin/main` (e55e47b, 15.5 h old, no collision). 05Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` skipped (f003923 `0x00533333` still blocks it, see proposals.md); used `--id` on the fast Morpho rows. Settled 6 agent rows: f003863 `c845da` +3.47%, f003864 `919a9b` +3.86%, f003866 `1efd13` +4.94%, f003868 `0309c0` +3.18%, f003870 `aa586d` +13.67% (agent err -1.73%, the largest miss), f003871 `127353` +3.65%; and baseline f003946 `919a9b` +3.86%. Voided f003672 (baseline Morpho `0x9d53d5e3`/`0b6969a5` 7 d, not exitable: free liquidity 10.0 USDG under 2.0 x 250). Reads 3 s each on Morpho; the void's baselines took 78 s. 0 voided besides that, next baselines recorded by the two long-baseline rows. Not tried: the slow inconclusive vaults (f003837, f003841, f003923, f003935, f003943), and agent vault rows f003658, f003843, f003849, f003872, f003874. Score: agent forecast error vs best baseline -2.34% overall (n 952), allocation rows unchanged. Retro owed to the next full cycle (agent rows settled), no strategy edit.
+
+Chain: nothing new beyond the settle timings above.
