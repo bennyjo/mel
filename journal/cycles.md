@@ -39317,3 +39317,9 @@ Forecasts: 7 agent rows recorded, all from `forecast_rule.py`: f004007 `aa586d` 
 Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG), so no new row and no idle row.
 
 Chain: Morpho `aa586d` utilization swung back up 0.56 -> 0.77 in 18 h, lifting its spot supply rate from 11.8% to 20.0%; nothing else new.
+
+## Cycle 1960 - 2026-12-17 ~08:02-08:12 UTC - light
+
+Runner `cloud-9747f7a8`, lease acquired; clone unshallowed, `main` on `origin/main` (fdda358, 43 min old, no collision). 08Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` skipped (f003923 `0x00533333` still blocks it, see proposals.md); used `--id` on the fast Morpho `0x9d53d5e3` rows. Settled 3 agent rows (1 d): f003984 `1efd13` +4.95% (err -0.01%), f003985 `0309c0` +3.18% (err -0.01%), f003986 `aa586d` +15.69% (agent err +4.73%: utilization kept rising past the 0.93x spot haircut; t24h was closer at +3.62%). No retro owed until the next full cycle. Voided 0, recorded 0 baselines.
+
+Chain: nothing new.
