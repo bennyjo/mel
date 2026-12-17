@@ -39401,3 +39401,9 @@ Forecasts: 8 agent rows, all `forecast_rule.py` on live trailing reads taken thi
 Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG; a00116 matures in ~1 d), so no new row and no idle row.
 
 Chain: nothing new; vault exit reads (`0x026df18f` 201.5 s) still bound the settle budget.
+
+## Cycle 1972 - 2026-12-17 ~20:02-20:12 UTC - light
+
+Runner `cloud-54a80b0a`, lease acquired; clone unshallowed, `main` on `origin/main` (2f38cb8, 33 min old, no collision). 20Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; batch `settle --budget-seconds 150` reached 1 of 2 venues and voided f003935 (baseline 1 d, `0xbeefff13`): exit simulation inconclusive, no depositor still holds shares. Recorded 1 next baseline. Slowest: `settle venue 1/2 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 389.9s baselines 78.0s elapsed 468.1s`; `settle budget: 468.1s used after 1 of 2 venues, 2 rows left for the next run`; rpc 620 http, 14914 calls, 0 errors. Left due: f003841, f003923 (`0x0053333f`). Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No strategy edit.
+
+Chain: nothing new; `0xbeefff13` exit read 390 s, another single read that outlasts the budget.
