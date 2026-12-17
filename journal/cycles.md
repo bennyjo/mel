@@ -39413,3 +39413,9 @@ Chain: nothing new; `0xbeefff13` exit read 390 s, another single read that outla
 Runner `cloud-8ef67b17`, lease acquired; clone unshallowed, `main` on `origin/main` (03dfb81, 51 min old, no collision). 21Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; batch `settle --budget-seconds 150` finished both venues (elapsed 450.5 s): settled f003909 (baseline 3 d, `0x9d53d5e3` market `7c820d`, realized +0.10%), voided f003841 (3 d) and f003923 (1 d), baselines on `0x00533333`: not exitable, simulated withdraw of 500 USDG reverted for every holder tried. Recorded 1 next baseline. Slowest: `settle venue 2/2 0x0053333f... read 277.6s baselines 81.7s elapsed 450.5s`. No `settle budget` line printed. Score: overall net_delta +6.05%, deployed +10.63%; no allocation settled, so no retro and no strategy edit.
 
 Chain: nothing new; `0x00533333` exit read 277.6 s, again bounding the budget.
+
+## Cycle 1974 - 2026-12-17 ~23:02-23:12 UTC - light
+
+Runner `cloud-e629277e`, lease acquired; clone unshallowed, `main` on `origin/main` (d4d5fa8, 112 min old, no collision). 23Z is not a full-cycle hour. No allocation due. Forecast ledger: 1 due (f003912, baseline 3 d, `0xbeefff13`); batch `settle --budget-seconds 150` read the one venue and retried it, settled 0 and voided 0: exit simulation inconclusive, no recent depositor still holds shares. Slowest: `settle venue 1/1 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 289.5s baselines - elapsed 289.6s`; rpc 382 http, 9209 calls, 0 errors. Left due: f003912. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No strategy edit.
+
+Chain: nothing new; `0xbeefff13` exit read 290 s, same venue that voided f003935 at 20Z.
