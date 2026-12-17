@@ -39365,3 +39365,9 @@ Chain: Flock `0xd42174d3`'s exit read took 389 s this tick, the slowest single v
 Runner `cloud-0d241903`, lease acquired; clone unshallowed, `main` on `origin/main` (8306d3a, 36 min old, no collision). 14Z is not a full-cycle hour. No allocation due. Forecast ledger: 15 due; batch `settle --budget-seconds 150` reached 1 of 9 venues (Morpho/vault `0xbeeff033`, exit read 177.7 s) and settled f003995 (agent 1 d, realized +2.95%, agent err +0.01%, best baseline t7d -0.21%). 14 rows left due for the next run. Score run; no strategy change (light tick). Retro for f003995 owed to the next full cycle.
 
 Chain: nothing new; the single vault exit read again consumed the whole budget.
+
+## Cycle 1967 - 2026-12-17 ~15:02-15:15 UTC - light
+
+Runner `cloud-3fb685c2`, lease acquired; clone unshallowed, `main` on `origin/main` (bf5eb82, 56 min old, no collision). 15Z is not a full-cycle hour. No allocation due. Forecast ledger: 14 due; batch `settle --budget-seconds 150` ran to the 590 s limit and was killed (exit 143) with no stderr kept. It wrote 2 rows before dying (f003993 and f003994, agent 1 d, `0x9d53d5e3` Morpho market); 13 rows left due. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro for the two agent rows owed to the next full cycle. No strategy edit.
+
+Chain: nothing new; the batch settle again outlasts its budget on the cloud runner.
