@@ -39329,3 +39329,9 @@ Chain: nothing new.
 Runner `cloud-e84a9bca`, lease acquired; clone unshallowed, `main` on `origin/main` (cc768af, 21 min old, no collision). 09Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` ran (240 s budget) and settled 4 rows on 3 venues: f003979 `0xbeeff039` baseline 1 d +0.00%, f003970 `0x52e65b17` baseline 1 d +53.64% (advertised +46.64%), f003872 `0xbeeff033` agent 3 d +3.00% (err -0.13%), f003982 `0xbeeff033` baseline 1 d +2.99%; 0 voided, 3 baselines recorded. 23 rows left due for the next run. Slowest: `settle venue 3/3 0xbeeff033... read 133.1s baselines 65.6s elapsed 368.4s`; `settle budget: 368.4s used after 3 of 17 venues, 23 rows left`; rpc 503 http, 11463 calls, 2 retries, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed until the next full cycle (f003872 is an agent row). No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 1962 - 2026-12-17 ~10:02-10:10 UTC - light
+
+Runner `cloud-869fd9ab`, lease acquired; clone unshallowed, `main` on `origin/main` (30f201d, 53 min old, no collision). 10Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` ran (240 s budget) and reached 1 of 14 venues: voided f003661 (baseline 7 d) and f003983 (baseline 1 d), both `0xe24cabdf` vault, not exitable (simulated withdraw of 500 USDG reverted for every holder tried). Settled 0, recorded 0 baselines. Slowest: `settle venue 1/14 0xe24cabdf... read 175.0s baselines 74.7s elapsed 249.8s`; rpc 375 http, 8784 calls, 0 errors. 21 rows left due for the next run (vault rows are slow, so the batch keeps stalling on them). Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed. No strategy edit.
+
+Chain: nothing new.
