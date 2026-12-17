@@ -39371,3 +39371,9 @@ Chain: nothing new; the single vault exit read again consumed the whole budget.
 Runner `cloud-3fb685c2`, lease acquired; clone unshallowed, `main` on `origin/main` (bf5eb82, 56 min old, no collision). 15Z is not a full-cycle hour. No allocation due. Forecast ledger: 14 due; batch `settle --budget-seconds 150` ran to the 590 s limit and was killed (exit 143) with no stderr kept. It wrote 2 rows before dying (f003993 and f003994, agent 1 d, `0x9d53d5e3` Morpho market); 13 rows left due. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro for the two agent rows owed to the next full cycle. No strategy edit.
 
 Chain: nothing new; the batch settle again outlasts its budget on the cloud runner.
+
+## Cycle 1968 - 2026-12-17 ~16:02-16:12 UTC - light
+
+Runner `cloud-87bd1336`, lease acquired; clone unshallowed, `main` on `origin/main` (2a8fcf0, 49 min old, no collision). 16Z is not a full-cycle hour. No allocation due. Forecast ledger: 13 due; batch `settle --budget-seconds 150` reached 2 of 7 venues: settled f003898 (baseline 3 d, `0x9d53d5e3` market `0309c0`, realized +3.18%), voided f003943 (baseline 1 d, `0x925f92f0`, not exitable: simulated withdraw of 500 USDG reverted for every holder tried); recorded 2 next baselines. Slowest: `settle venue 2/7 0x925f92f0... read 183.7s baselines 81.6s elapsed 354.0s`; rpc 494 http, 11465 calls, 0 errors. 11 rows left due. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro for the two agent rows settled 14Z/15Z owed to the next full cycle. No strategy edit.
+
+Chain: nothing new; vault exit reads again overrun the budget.
