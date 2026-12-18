@@ -39485,3 +39485,17 @@ Chain: nothing new.
 Runner `cloud-7354ff4a`, lease acquired; clone unshallowed, `main` on `origin/main` (92bac23, no collision). 12Z is not a full-cycle hour. No allocation due. Forecast ledger: 6 due (7 rows); `settle --budget-seconds 200` reached 2 of 5 venues in 408 s: settled f004021 (baseline 1 d, `0x5f009e07`, realized +122.06%, equal to its advertised rate); `0x37788ff0` f004020 retried (exit simulation inconclusive; the exit read alone took 391 s); voided 0. 5 left for the next run: f003926, f003927, f004005, f004015, f004019. rpc 520 http, 12395 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No agent rows settled, no retro owed, no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 1984 - 2026-12-18 ~13:02-13:20 UTC - full
+
+Runner `cloud-4e27bba4`, lease acquired; clone unshallowed, `main` on `origin/main` (0686609, 52 min old, no collision). 13Z is a full-cycle hour. No allocation due. Forecast ledger: 9 due; `settle --budget-seconds 200` reached 1 of 7 venues: voided baseline f004024 (Arcadia Debt `0xf37c0c59`, 1 d: a simulated 500 USDG withdraw reverted for every holder tried); settled 0; 1 next baseline recorded. Slowest: `settle venue 1/7 0xf37c0c59... read 176.7s baselines 73.9s elapsed 250.8s`; `settle budget: 250.8s used after 1 of 7 venues, 8 rows left for the next run`; rpc 376 http, 8780 calls, 0 errors. Left due: f004023, f004022, f004020, f004019, f003927, f004015, f003926, f004005. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%).
+
+Retro: `retro-2026-12-18-1310.md` for f004012 (agent 1 d, Morpho `c845da`, 3.47% forecast vs 3.46% realized; beat every baseline). No strategy edit; E-2026-12-07-a and E-2026-12-14-a still hold `forecast_rule.py`.
+
+Cost: round trip 1.6 bps Morpho, 5.1 bps vault, 6.2 bps v3 pool at 250 USDG, under the 25 bps cap. Record 48 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (Arcus HOOD 3x Long `0xe24cabdf`, advertised -1270%). Board unchanged from 07Z: Morpho `aa586d` 19.73% util 0.77, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.47% util 0.86, `0309c0` 3.18%; Spark 3.73%, Steakhouse 3.02%, Arcadia Senior 20.69%, Arcadia Debt 15.05%, v3 `0x52e65b17` 6.0%, `0x69bfaf19` 13.9%.
+
+Forecasts: 1 agent row recorded, f004070 (Morpho `c845da`, 1 d, 3.47%, the rule's spot rate); its 3 d and 7 d were refused as live (f004013, f003896). Every other quoted lending venue holds live agent rows at all three horizons; vaults with no rate and v3 pools get no number from the rule; `0x65dc90cd` 3 d skipped as unexitable.
+
+Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG; a00116 matures ~19:50Z), so no new row and no idle row.
+
+Chain: Arcadia Debt `0xf37c0c59` could not honour a simulated 500 USDG withdraw from any holder at the horizon, despite 66k USDG recorded depth.
