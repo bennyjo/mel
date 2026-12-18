@@ -39437,3 +39437,9 @@ Chain: nothing new; `0xbeefff13` exit read 383 s, the third tick running it alon
 Runner `cloud-c2fa393c`, lease acquired; clone unshallowed, `main` on `origin/main` (0cea00f, 53 min old, no collision). 05Z is not a full-cycle hour. No allocation due. Forecast ledger: 2 due; batch `settle --budget-seconds 150` finished both venues (elapsed 514 s): voided f003925 (baseline 3 d, `0x9d53d5e3` market `aba3ac`): free liquidity at exit 84.7 USDG, under 2.0 x 250; voided f003912 (baseline 3 d, `0xbeefff13`): exit simulation inconclusive, 0 candidate holders (the third tick on this row, already in the 2026-12-15 proposal). Recorded 2 next baselines. Scored; nothing to retro (no allocation or agent row settled).
 
 Chain: nothing new; `0xbeefff13` exit read 360 s again outlasts the budget.
+
+## Cycle 1977 - 2026-12-18 ~06:02-06:15 UTC - light
+
+Runner `cloud-24532092`, lease acquired; clone unshallowed, `main` on `origin/main` (545128a, 51 min old, no collision). 06Z is not a full-cycle hour. No allocation due. Forecast ledger: 4 due; batch `settle --budget-seconds 150` reached 1 of 4 venues: voided f003929 (baseline 3 d, Arcus HOOD 3x Long `0xe24cabdf`): not exitable, simulated withdraw of 500 USDG reverted for every holder tried. 0 baselines recorded. Slowest: `settle venue 1/4 0xe24cabdf76dd1c2576049167eb1755c84b985c36 read 176.1s baselines 72.7s elapsed 249.0s`; `settle budget: 249.0s used after 1 of 4 venues, 3 rows left for the next run`; rpc 374 http, 8775 calls, 0 errors. Left due: f003998, f003927, f003926. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro, no strategy edit.
+
+Chain: nothing new.
