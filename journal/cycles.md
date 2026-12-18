@@ -39523,3 +39523,17 @@ Chain: nothing new.
 Runner `cloud-85ca04cf`, lease acquired; clone unshallowed, `main` on `origin/main` (11d65c7, no collision). 18Z is not a full-cycle hour. No allocation due. Forecast ledger: 17 due; `settle --budget-seconds 200` reached 2 of 13 venues in 461 s: settled f004038 (baseline 1 d, `0xa5e1e1f9`, realized +17.42%); voided f003951 (`0xf37c0c59`, baseline 3 d: simulated 500 USDG withdraw reverted for every holder tried); 2 next baselines recorded. 15 left for the next run. Slowest: `settle venue 2/13 0xf37c0c59... read 193.5s baselines 83.5s elapsed 461.4s`; `settle budget: 461.4s used after 2 of 13 venues, 15 rows left for the next run`; rpc 623 http, 14539 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed, no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 1989 - 2026-12-18 ~19:02-19:25 UTC - full
+
+Runner `cloud-0998b5e5`, lease acquired; clone unshallowed, `main` on `origin/main` (f7c8157, 52 min old, no collision). 19Z is a full-cycle hour. No allocation due (a00116 matures ~19:50Z). Forecast ledger: 20 due; `settle --budget-seconds 200` reached 2 of 13 venues in 467 s: settled f003958 (baseline 3 d, Grove x Steakhouse `0xbeeff039`, realized +0.00%); `0x026df18f` f004040 retried (exit simulation inconclusive); voided 0; 1 next baseline recorded. 18 left for the next run. Slowest: `settle venue 2/13 0x026df18fbd2a7639089d0a16293383ec687a5ca1 read 280.9s baselines - elapsed 467.0s`; `settle budget: 467.0s used after 2 of 13 venues, 18 rows left for the next run`; rpc 632 http, 14951 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%).
+
+No retro: no allocation and no agent forecast row settled since `retro-2026-12-18-1310.md`. No strategy edit; E-2026-12-07-a and E-2026-12-14-a still hold `forecast_rule.py`.
+
+Cost: round trip 1.7 bps Morpho, 5.4 bps vault, 6.5 bps v3 pool at 250 USDG, under the 25 bps cap. Record ~54 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (Arcus HOOD 3x Long `0xe24cabdf`, advertised -1270%). Board: Morpho `aa586d` 20.08% util 0.78, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.52% util 0.87, `0309c0` 3.18%; Spark 3.73%, Steakhouse 3.00%, Arcadia Senior 20.69%, Arcadia Debt 16.40% (was 15.05%), v3 `0x52e65b17` 9.6%, `0x69bfaf19` 7.2%.
+
+Forecasts: 0 agent rows recorded. Every quoted Morpho market, Steakhouse, Spark and both Arcadia vaults hold live agent rows at all three horizons; vaults with no rate and v3 pools get no number from the rule; `0x65dc90cd` 3 d skipped as unexitable (as at 13Z).
+
+Opened: nothing. Dry-run of a 250 USDG idle row refused: 1000 USDG already open in a00113-a00116 equals `sim_bankroll_usdg` 1000, so no new row and no idle row. a00116's 250 USDG frees at ~19:50Z, for the 01Z cycle.
+
+Chain: nothing new.
