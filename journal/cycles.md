@@ -39505,3 +39505,9 @@ Chain: Arcadia Debt `0xf37c0c59` could not honour a simulated 500 USDG withdraw 
 Runner `cloud-6fcdf1f7`, lease acquired; clone unshallowed, `main` on `origin/main` (07ea1b4, no collision). 14Z is not a full-cycle hour. No allocation due. Forecast ledger: 14 due; `settle --budget-seconds 200` reached 1 of 11 venues in 426 s: `0x65dc90cd` f004033 retried (exit simulation inconclusive; the exit read alone took 425.9 s); settled 0, voided 0. 13 left for the next run. rpc 510 http, 12275 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed, no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 1986 - 2026-12-18 ~16:02-16:15 UTC - light
+
+Runner `cloud-034df33d`, lease acquired; clone unshallowed, `main` on `origin/main` (d1142d9, no collision). 16Z is not a full-cycle hour. No allocation due. Forecast ledger: 15 due; `settle --budget-seconds 200` reached 2 of 12 venues in 381 s: settled f003945 (baseline 3 d, Morpho `c845da`, realized +3.44%); `0x65dc90cd` f004033 retried (exit simulation inconclusive; the exit read alone took 284.4 s); voided 0; 1 next baseline recorded. 13 left for the next run. Slowest: `settle venue 2/12 0x65dc90cd... read 284.4s baselines - elapsed 380.8s`; `settle budget: 380.8s used after 2 of 12 venues, 13 rows left for the next run`; rpc 506 http, 11882 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed, no strategy edit.
+
+Chain: nothing new.
