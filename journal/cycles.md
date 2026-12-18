@@ -39517,3 +39517,9 @@ Chain: nothing new.
 Runner `cloud-7eea61c7`, lease acquired; clone unshallowed, `main` on `origin/main` (efcf5cd, no collision). 17Z is not a full-cycle hour. No allocation due. Forecast ledger: 17 due; `settle --budget-seconds 200` reached 2 of 13 venues in 367 s: settled f003947 (baseline 3 d, Morpho `919a9b`, realized +3.86%); voided f004035 (`0x925f92f0`, baseline 1 d: simulated 500 USDG withdraw reverted for every holder tried); 2 next baselines recorded. 15 left for the next run. Slowest: `settle venue 2/13 0x925f92f0... read 188.2s baselines 84.3s`; rpc 494 http, 11465 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed, no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 1988 - 2026-12-18 ~18:02-18:12 UTC - light
+
+Runner `cloud-85ca04cf`, lease acquired; clone unshallowed, `main` on `origin/main` (11d65c7, no collision). 18Z is not a full-cycle hour. No allocation due. Forecast ledger: 17 due; `settle --budget-seconds 200` reached 2 of 13 venues in 461 s: settled f004038 (baseline 1 d, `0xa5e1e1f9`, realized +17.42%); voided f003951 (`0xf37c0c59`, baseline 3 d: simulated 500 USDG withdraw reverted for every holder tried); 2 next baselines recorded. 15 left for the next run. Slowest: `settle venue 2/13 0xf37c0c59... read 193.5s baselines 83.5s elapsed 461.4s`; `settle budget: 461.4s used after 2 of 13 venues, 15 rows left for the next run`; rpc 623 http, 14539 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed, no strategy edit.
+
+Chain: nothing new.
