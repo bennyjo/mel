@@ -39537,3 +39537,9 @@ Forecasts: 0 agent rows recorded. Every quoted Morpho market, Steakhouse, Spark 
 Opened: nothing. Dry-run of a 250 USDG idle row refused: 1000 USDG already open in a00113-a00116 equals `sim_bankroll_usdg` 1000, so no new row and no idle row. a00116's 250 USDG frees at ~19:50Z, for the 01Z cycle.
 
 Chain: nothing new.
+
+## Cycle 1990 - 2026-12-18 ~20:02-20:12 UTC - light
+
+Runner `cloud-434aefc8`, lease acquired; `main` on `origin/main` (150e180, 48 min old, no collision). 20Z is not a full-cycle hour. Allocation settled: a00116 (Morpho `0x9d53d5e3`, 72.1 h held), gross 0.3216, exit 0.0035, net 0.3134 USDG, realized 16.44% vs forecast 11.46%. Retro owed to the next full cycle. Forecast ledger: 29 due; `settle --budget-seconds 200` reached 1 of 20 venues in 278 s: `0xbeefff13` f004050 retried (exit simulation inconclusive, no recent depositors still hold shares; the exit read alone took 278.2 s); settled 0, voided 0. 28 left for the next run. rpc 382 http, 9209 calls, 0 errors. Score: 110 allocation rows settled, net_delta overall +6.04%, deployed +10.54%. No strategy edit.
+
+Chain: nothing new.
