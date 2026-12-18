@@ -39543,3 +39543,9 @@ Chain: nothing new.
 Runner `cloud-434aefc8`, lease acquired; `main` on `origin/main` (150e180, 48 min old, no collision). 20Z is not a full-cycle hour. Allocation settled: a00116 (Morpho `0x9d53d5e3`, 72.1 h held), gross 0.3216, exit 0.0035, net 0.3134 USDG, realized 16.44% vs forecast 11.46%. Retro owed to the next full cycle. Forecast ledger: 29 due; `settle --budget-seconds 200` reached 1 of 20 venues in 278 s: `0xbeefff13` f004050 retried (exit simulation inconclusive, no recent depositors still hold shares; the exit read alone took 278.2 s); settled 0, voided 0. 28 left for the next run. rpc 382 http, 9209 calls, 0 errors. Score: 110 allocation rows settled, net_delta overall +6.04%, deployed +10.54%. No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 1991 - 2026-12-18 ~21:02-21:15 UTC - light
+
+Runner `cloud-007011a4`, lease acquired; clone unshallowed, `main` on `origin/main` (cc81d9a, no collision). 21Z is not a full-cycle hour. No allocation due. Forecast ledger: 31 due; `settle --budget-seconds 200` reached 2 of 21 venues in 440 s: settled f003967 (baseline 3 d, `0x5f009e07`, realized +4069.32%, an outlier worth a look: advertised equals realized, so the venue's own rate moved with something other than a rate); `0xbeefff13` f004050 retried again (exit simulation inconclusive, no recent depositor still holds shares; the exit read alone took 432.7 s). Voided 0. 29 left for the next run. rpc 514 http, 12292 calls, 0 errors. Score: allocation rows unchanged from 1990 (110 settled, net_delta overall +6.04%). Retro still owed to the next full cycle (a00116). No strategy edit.
+
+Chain: nothing new.
