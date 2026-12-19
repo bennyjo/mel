@@ -39555,3 +39555,17 @@ Chain: nothing new.
 Runner `cloud-3ab1c939`, lease acquired; clone unshallowed, `main` on `origin/main` (27ae85e, no collision). 00Z is not a full-cycle hour. No allocation due. Forecast ledger: 30 due; `settle --budget-seconds 200` reached 1 of 20 venues in 407 s: `0xbeefff13` f004050 retried again (exit simulation inconclusive, no recent depositor still holds shares; third tick running); settled 0, voided 0. 29 left for the next run. Slowest: `settle venue 1/20 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 407.2s baselines - elapsed 407.3s`; `settle budget: 407.3s used after 1 of 20 venues, 29 rows left for the next run`; rpc 507 http, 12269 calls, 0 errors. Score: allocation rows unchanged (110 settled, net_delta overall +6.04%, deployed +10.54%). Retro still owed to the next full cycle (a00116). No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 1993 - 2026-12-19 ~01:02-01:40 UTC - full
+
+Runner `cloud-3cfb113d`, lease acquired; clone unshallowed, `main` on `origin/main` (cef39be, 53 min old, no collision). 01Z is a full-cycle hour. No allocation due. Forecast ledger: 30 due; `settle --budget-seconds 200` reached 1 of 20 venues: `0xbeefff13` f004050 retried a fourth tick (exit simulation inconclusive, 0 candidate holders). Slowest: `settle venue 1/20 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 409.2s baselines - elapsed 409.3s`; `settle budget: 409.3s used after 1 of 20 venues, 29 rows left for the next run`; rpc 507 http, 12269 calls, 0 errors. Worked around with `settle --id`: settled agent rows f004026, f004027, f004042, f004043 (all flat Morpho markets, errors 0.00-0.02 pt); vault rows f004049, f004047, f004044 and Morpho-vault rows f003926/f003959/f003960/f004005/f004022/f004028 hit my per-id timeouts (150 s / 60 s) and stay due. Voided 0. Proposal written (f004050, 4 ticks). Score: 110 allocation rows settled, net_delta overall +6.04%, deployed +10.54%.
+
+Retro `retro-2026-12-19-0125.md`: a00116 (aa586d, forecast 11.89% gross, realized 16.44% net) missed on rate, upside: utilization rose over the hold instead of easing. No strategy edit; `forecast_rule.py` held by E-2026-12-07-a and E-2026-12-14-a.
+
+Cost: round trip 1.7 bps Morpho, 5.5 bps vault, 6.6 bps v3 at 250 USDG, under 25 bps. Record ~60 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 3 baseline rows recorded, 54 already live, 1 skipped (Arcus HOOD 3x Long `0xe24cabdf`, advertised -1270%). Board: Morpho `aa586d` 19.98% util 0.785, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.48% util 0.87, `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.99%, Arcadia Senior 20.69%, Arcadia Debt 16.40%; v3 `0x52e65b17` 23.7%, `0xa9188730` 66.8%, `0x69bfaf19` 20.4%.
+
+Forecasts: 5 agent rows recorded at 1 d (f004081-f004085: aa586d 18.58% by the decay rule, 1efd13 4.96%, 919a9b 3.86%, 0309c0 3.18%, 127353 3.65%, spot); every other quoted lending venue holds live agent rows at all horizons.
+
+Opened: a00117, Morpho `aa586d`, 250 USDG, 3 d, gross 18.58% (rule), net 18.07% / 13.7 bps, entry depth 600,795 USDG. It is the only free 250 USDG (a00116 freed it) and the highest-rate exitable venue with room under the caps: Morpho contract now 500 USDG (a00115 + a00117) = max_venue_share 0.5; Arcadia Senior already holds a00114 (market cap); Arcadia Debt voided a baseline on reverted withdraws (12-18). Bankroll fully deployed (a00113-a00115, a00117 = 1000), so no idle row.
+
+Chain: nothing new.

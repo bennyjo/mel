@@ -1671,3 +1671,7 @@ forecast due backlog rose from 1 to 27 (7 agent rows), and the 19Z and 01Z full-
 hours never ran, so their agent forecasts were never recorded. Same symptom as the
 2026-11-25 ask, but longer. Ask: check the scheduler or `loop.sh` for the missed fires.
 It confounds `graded_rows_per_day` reads for this week.
+
+## 2026-12-19 (cycle 1993): forecast row f004050 (`0xbeefff13`) cannot settle and blocks the batch settle, 4 ticks running
+
+Same shape as f003923 on 2026-12-16. Baseline row f004050 (vault `0xbeefff136e3684273e6aa75a1669b784b373a4fd`, 1440 min) has retried in cycles 1990, 1991, 1992 and 1993: the exit simulation is inconclusive ("none of the 0 largest recent depositors or the 0 other addresses most recently credited its shares still holds"), and the read takes 278-433 s, so the freshest-first batch stops after that venue every tick and 29 rows wait behind it. Evidence this cycle: `settle venue 1/20 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 409.2s baselines - elapsed 409.3s`; `settle budget: 409.3s used after 1 of 20 venues, 29 rows left for the next run`; rpc 507 http, 12269 calls, 0 errors. Worked around with `settle --id` on Morpho market rows (4 agent rows settled). Ask unchanged from 2026-12-16 and E-2026-12-15-a: void (or put last) a row whose holder search finds 0 candidates, or cap the per-venue exit read.
