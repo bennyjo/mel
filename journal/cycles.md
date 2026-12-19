@@ -39549,3 +39549,9 @@ Chain: nothing new.
 Runner `cloud-007011a4`, lease acquired; clone unshallowed, `main` on `origin/main` (cc81d9a, no collision). 21Z is not a full-cycle hour. No allocation due. Forecast ledger: 31 due; `settle --budget-seconds 200` reached 2 of 21 venues in 440 s: settled f003967 (baseline 3 d, `0x5f009e07`, realized +4069.32%, an outlier worth a look: advertised equals realized, so the venue's own rate moved with something other than a rate); `0xbeefff13` f004050 retried again (exit simulation inconclusive, no recent depositor still holds shares; the exit read alone took 432.7 s). Voided 0. 29 left for the next run. rpc 514 http, 12292 calls, 0 errors. Score: allocation rows unchanged from 1990 (110 settled, net_delta overall +6.04%). Retro still owed to the next full cycle (a00116). No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 1992 - 2026-12-19 ~00:02-00:11 UTC - light
+
+Runner `cloud-3ab1c939`, lease acquired; clone unshallowed, `main` on `origin/main` (27ae85e, no collision). 00Z is not a full-cycle hour. No allocation due. Forecast ledger: 30 due; `settle --budget-seconds 200` reached 1 of 20 venues in 407 s: `0xbeefff13` f004050 retried again (exit simulation inconclusive, no recent depositor still holds shares; third tick running); settled 0, voided 0. 29 left for the next run. Slowest: `settle venue 1/20 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 407.2s baselines - elapsed 407.3s`; `settle budget: 407.3s used after 1 of 20 venues, 29 rows left for the next run`; rpc 507 http, 12269 calls, 0 errors. Score: allocation rows unchanged (110 settled, net_delta overall +6.04%, deployed +10.54%). Retro still owed to the next full cycle (a00116). No strategy edit.
+
+Chain: nothing new.
