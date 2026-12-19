@@ -39631,3 +39631,9 @@ Chain: nothing new.
 Runner `cloud-0211b6ca`, lease acquired; clone unshallowed, `main` on `origin/main` (ec94160, operator commit with the bounded exit read; last `cycle N:` commit 52 min old, no collision). 10Z is not a full-cycle hour. No allocation due. Forecast ledger: 13 due; `settle --budget-seconds 200` reached 3 of 10 venues in 232 s (reads 3-4 s each, baselines ~75 s each): f004061 (Morpho `0309c0`, baseline, realized +3.18%) and f004060 (market `66306c`, baseline, +0.00%) settled; f004062 (market `0b6969`) voided (free liquidity at exit 10.0 USDG under 2x250); 4 baselines recorded; 11 left for the next run. No agent rows settled, so no retro owed.
 
 Chain: nothing new.
+
+## Cycle 2003 - 2026-12-19 ~11:02-11:25 UTC - light
+
+Runner `cloud-39cda507`, lease acquired; clone unshallowed, `main` on `origin/main` (fc6f36d, 52 min old, no collision). 11Z is not a full-cycle hour. No allocation due. Forecast ledger: 12 due; `settle` reached 6 of 9 venues in 264 s: 8 rows settled (f003776, f004030 agent; f004019, f003927, f004015, f003953, f004023, f004064 baseline; the huge realized rates on the baseline rows are lump-sum vault accruals on `0xa9188730`, `0x9b050cb1`, `0x52e65b17`), 0 voided, 7 baselines recorded; 5 left for the next run (f004063 f003949 f004025 f003956 f004020). Closed `E-2026-12-15-a` as `unblocked` per the 2026-12-16 operator note. Score read, no strategy edit. Validate passes.
+
+Chain: nothing new.
