@@ -109,6 +109,14 @@ supports it. See operator note 2026-11-25.
   trailing day (between-lump drift) understates it; candidate: at 7 d on this
   vault use t7d, not t24h. (retro-2026-11-28-1930) Opened as
   `E-2026-11-29-a` (replay PASS; DEEP-2026-11-29).
+  More, 7 d branch: `f003687` (7 d) 74.72% t7d vs +15.99%, -58.73 pts, and
+  `f003849` (3 d, pre-cap) 58.00% vs +22.65%, -35.35 pts (retro-2026-12-17-1910).
+  The 7 d branch (`E-2026-11-29-a`, kept) still passes a lump-heavy trailing
+  week straight through. Replayed `min(t7d, cap)` at >= 7 d: cap 0.20 `newer
+  -0.04% [-0.14%, +0.07%] ties`, 0.30 `-0.06% [-0.15%, +0.02%] ties`, 0.40
+  `-0.05% [-0.13%, +0.02%] ties`, older ties on all three. PASS but no gain
+  outside noise; not opened beside `E-2026-12-14-a` on the same venue. Rerank
+  when `E-2026-12-14-a` closes (2026-12-28). (DEEP-2026-12-18)
 - Vault 0x37788ff0 7 d rate decay. Row `f002640` (7 d). Miss: forecast
   5.79%, realized 4.54%, -1.25 pts. Mechanism: the rule carries the entry
   rate forward for a week and the rate decayed about a fifth over the hold.
@@ -1654,3 +1662,24 @@ baseline rows, or venues that blew the budget last run last.
 ## 2026-12-16: forecast row f003923 (`0x00533333`) cannot settle and blocks the batch settle
 
 Baseline row f003923 (venue `0x0053333fcaff9486fa55877044f09137c1a52530`, 1440 min) has retried in cycles 1947, 1948 and 1949. Each time the exit simulation is inconclusive ("none of the 0 largest recent depositors or the 0 other addresses most recently credited its shares still holds" any), and the read takes 280-410 s, which spends the whole 240 s settle budget so the batch stops after that one venue. The agent worked around it in 1948 with `settle --id`. Ask: have the engine either void a row whose holder search finds 0 candidate holders (as it does for "reverted for every holder tried"), or cap the per-venue exit read so one venue cannot use the budget. Evidence: cycle 1949 `settle venue 1/1 ... read 376.9s`, rpc 507 http, 12269 calls, 0 errors.
+
+## 2026-12-17, deep retro: hourly runner silent ~15.5 h (13:35Z 12-16 to 05:06Z 12-17)
+
+No cycle commit landed between cycle 1956 (`e55e47b`, 13:35Z) and cycle 1957
+(`46c5cff`, 05:06Z); only 7 cycles and one no-op ran in the 24 h before this retro. The
+forecast due backlog rose from 1 to 27 (7 agent rows), and the 19Z and 01Z full-cycle
+hours never ran, so their agent forecasts were never recorded. Same symptom as the
+2026-11-25 ask, but longer. Ask: check the scheduler or `loop.sh` for the missed fires.
+It confounds `graded_rows_per_day` reads for this week.
+
+## 2026-12-19 (cycle 1993): forecast row f004050 (`0xbeefff13`) cannot settle and blocks the batch settle, 4 ticks running
+
+Same shape as f003923 on 2026-12-16. Baseline row f004050 (vault `0xbeefff136e3684273e6aa75a1669b784b373a4fd`, 1440 min) has retried in cycles 1990, 1991, 1992 and 1993: the exit simulation is inconclusive ("none of the 0 largest recent depositors or the 0 other addresses most recently credited its shares still holds"), and the read takes 278-433 s, so the freshest-first batch stops after that venue every tick and 29 rows wait behind it. Evidence this cycle: `settle venue 1/20 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 409.2s baselines - elapsed 409.3s`; `settle budget: 409.3s used after 1 of 20 venues, 29 rows left for the next run`; rpc 507 http, 12269 calls, 0 errors. Worked around with `settle --id` on Morpho market rows (4 agent rows settled). Ask unchanged from 2026-12-16 and E-2026-12-15-a: void (or put last) a row whose holder search finds 0 candidates, or cap the per-venue exit read.
+
+## 2026-12-19, deep retro: settle backlog 7 -> 13 in a day, again on a zero-candidate exit sim
+
+Since the 2026-12-18 deep retro, 40 forecast rows resolved (47 the day before) and the due
+backlog rose 7 -> 13, oldest ~19.5 h past due. f004050 (`0xbeefff13`) held the whole budget
+for 4 ticks before it voided; `0x65dc90cd` reads take ~426 s. Ask unchanged
+(`E-2026-12-15-a`): void or defer a row whose holder search finds 0 candidates, and cap
+the per-venue exit read.

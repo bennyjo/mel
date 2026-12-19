@@ -39269,3 +39269,359 @@ Chain: nothing new beyond the settle timings above.
 Runner `cloud-4b0335e8`, lease acquired; clone unshallowed, `main` on `origin/main` (afa25a2, 42 min old, no collision). 08Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; skipped the batch `settle` (f003923 `0x00533333` still blocks it, see proposals.md) and settled with `--id`: f003639 (baseline `0xbeeff039` 7 d, realized +0.00%) and f003934 (baseline `0x026df18f` 1 d, realized +2.67%), 0 voided, 2 next baselines recorded. Slowest: `settle venue 1/1 0x026df18fbd2a7639... read 107.5s baselines 73.9s elapsed 181.8s`; rpc 247 http, 5734 calls, 0 errors. f003923 not retried. Score: allocation rows unchanged. No retro owed (no agent or allocation row settled), no strategy edit.
 
 Chain: nothing new beyond the settle timings above.
+
+## Cycle 1954 - 2026-12-16 ~10:02-10:20 UTC - light
+
+Runner `cloud-db1169ac`, lease acquired; clone unshallowed, `main` on `origin/main` (018b96f, 81 min old, no collision). 10Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; skipped the batch `settle` (f003923 `0x00533333` still blocks it, see proposals.md). Tried f003837 (baseline `0x026df18f` 7 d) with `--id`: retried, exit simulation inconclusive (no holders found); `settle venue 1/1 0x026df18fbd2a7639... read 406.2s baselines - elapsed 406.3s`, rpc 512 http, 12285 calls, 0 errors, wall 344.8s. f003935 (baseline `0xbeefff13` 1 d) was started next but the tool moved the combined command to the background at the 600 s limit and I stopped it, so it is untried and stays due. 0 settled, 0 voided, 0 recorded. f003923 not retried. Score: allocation rows unchanged. No retro owed, no strategy edit.
+
+Chain: nothing new beyond the settle timings above; `0x026df18f` now also has an inconclusive exit simulation (it settled in 107 s at 08Z).
+
+## Cycle 1955 - 2026-12-16 ~11:02-11:15 UTC - light
+
+Runner `cloud-3db1f181`, lease acquired; clone unshallowed, `main` on `origin/main` (738d435, 50 min old, no collision). 11Z is not a full-cycle hour. No allocation due. Forecast ledger: 6 due; skipped the batch `settle` (f003923 `0x00533333` still blocks it, see proposals.md) and used `--id` (it takes one id per call). Settled f003937 (baseline Morpho `0x9d53d5e3` 1 d, realized +0.12%, read 4.1s baselines 79.4s) and f003936 (baseline `0x5f009e07` 1 d, realized -72.79%, read 3.9s); voided f003838 (baseline `0x925f92f0` 3 d, not exitable: simulated 500 USDG withdraw reverted for every holder). 3 next baselines recorded. Slowest: `settle venue 1/1 0x925f92f055edb79c42b5d45e64a1b74143b90ea0 read 190.3s baselines 75.6s elapsed 266.3s`; rpc 372 http, 8796 calls, 0 errors. Not tried: f003837 (`0x026df18f`, inconclusive at 10Z), f003935 (`0xbeefff13`), f003923. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed (no allocation or agent row settled), no strategy edit.
+
+Chain: nothing new beyond the settle timings above.
+
+## Cycle 1956 - 2026-12-16 ~13:02-13:45 UTC - full
+
+Runner `cloud-0b4b7af4`, lease acquired; clone unshallowed, `main` on `origin/main` (b813e8f, 53 min old, no collision). No allocation due (`settle.py run`: nothing due). Forecast ledger: batch `settle` skipped (f003923 `0x00533333` still blocks it, see proposals.md); used `--id`. f003935 (baseline `0xbeefff13` 1 d) retried: exit simulation inconclusive (0 holders), `settle venue 1/1 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 432.5s baselines - elapsed 432.6s`, rpc 507 http, 12269 calls, 0 errors. Then 4 agent rows that matured during the cycle settled: f003938 Morpho `127353` +3.65%, f003940 Morpho `919a9b` +3.86% (3 s reads each), f003941 Steakhouse `0xbeeff033` +2.98% (read 146.9s), f003942 Arcadia Senior `0xa5e1e1f9` +23.78% (read 188.3s, agent err +13.75%, a share-price lump day). 4 settled, 0 voided, 0 next baselines recorded by settle. Not tried: f003837, f003841, f003923 (`0x00533333`/`0x026df18f`, slow inconclusive vaults), f003843 (agent, `0x65dc90cd` 3 d, no readable rate). Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro `retro-2026-12-16-1340.md` covers the 4 agent rows; no strategy edit (E-2026-12-07-a and E-2026-12-14-a hold `forecast_rule.py`).
+
+Quote: `cost.py` round trip 1.6 bps Morpho, 4.9 bps vault, 6.0 bps v3 pool, under the 25 bps cap. Record was 3 days old (2026-12-13 13Z), so `venues.py refresh` ran: 329 rows, 170 http, 4640 calls, 0 errors, 167 s. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 60 already live. Board: Morpho `c845da` 3.42% util 0.85, `919a9b` 3.87%, `1efd13` 5.00%, `0309c0` 3.18%, `127353` 3.65% (all ~0.90), `aa586d` 11.84% util 0.56; Steakhouse `0xbeeff033` 3.14%, Spark `0xde770c84` 3.73%, ArcadiaV2 Global `0xf37c0c59` 12.87% (blocked).
+
+Forecasts: 4 agent rows recorded, 1 d, all from `forecast_rule.py`: f003993 `127353` 3.65%, f003994 `919a9b` 3.87%, f003995 Steakhouse 2.94% (t24h), f003996 Arcadia Senior 11.63% (trailing week, no t24h). An earlier attempt on `127353`/`919a9b` before their 1 d rows settled was refused at every horizon (rows still live). Other venues' horizons are live.
+
+Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG), so no new row and no idle row.
+
+Chain: nothing new beyond the settle timings above; Morpho exit reads take ~3 s while vault exit reads take 120-190 s even when they settle.
+
+## Cycle 1957 - 2026-12-17 ~05:02-05:20 UTC - light
+
+Runner `cloud-a694f780`, lease acquired; clone unshallowed, `main` on `origin/main` (e55e47b, 15.5 h old, no collision). 05Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` skipped (f003923 `0x00533333` still blocks it, see proposals.md); used `--id` on the fast Morpho rows. Settled 6 agent rows: f003863 `c845da` +3.47%, f003864 `919a9b` +3.86%, f003866 `1efd13` +4.94%, f003868 `0309c0` +3.18%, f003870 `aa586d` +13.67% (agent err -1.73%, the largest miss), f003871 `127353` +3.65%; and baseline f003946 `919a9b` +3.86%. Voided f003672 (baseline Morpho `0x9d53d5e3`/`0b6969a5` 7 d, not exitable: free liquidity 10.0 USDG under 2.0 x 250). Reads 3 s each on Morpho; the void's baselines took 78 s. 0 voided besides that, next baselines recorded by the two long-baseline rows. Not tried: the slow inconclusive vaults (f003837, f003841, f003923, f003935, f003943), and agent vault rows f003658, f003843, f003849, f003872, f003874. Score: agent forecast error vs best baseline -2.34% overall (n 952), allocation rows unchanged. Retro owed to the next full cycle (agent rows settled), no strategy edit.
+
+Chain: nothing new beyond the settle timings above.
+
+## Cycle 1958 - 2026-12-17 ~06:02-06:20 UTC - light
+
+Runner `cloud-bdb735eb`, lease acquired; clone unshallowed, `main` on `origin/main` (46c5cff, 57 min old, no collision). 06Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` skipped (f003923 `0x00533333` still blocks it, see proposals.md); used `--id` on the fast Morpho `0x9d53d5e3` rows. Settled f003965 (agent `c845da` 1 d, realized +3.42%, agent err -0.01%), f003961 (baseline `0309c0`, +3.18%), f003964 (baseline `66306c`, +0.00%), f003972 (baseline `c845da`, +3.42%); voided f003954 (`0b6969a5`, free liquidity 10.0 USDG under 2.0 x 250) and f003971 (`aba3ac50`, 82.3 USDG under 2.0 x 250), both not exitable. Slowest: `settle venue 1/1 0x9d53d5e3...:0x0b6969a5... read 3.2s baselines 79.8s elapsed 83.2s`; rpc 120 http, 2667 calls, 0 errors. Not tried: f003973, f003974 (Morpho, same venue), the slow inconclusive vaults and the agent vault rows. Retro owed to the next full cycle (f003965 and the 05Z agent rows). No strategy edit.
+
+Chain: nothing new beyond the settle timings above.
+
+## Cycle 1959 - 2026-12-17 ~07:02-07:25 UTC - full
+
+Runner `cloud-2ea56712`, lease acquired; clone unshallowed, `main` on `origin/main` (d977755, 53 min old, no collision). No allocation due (`settle.py run`: nothing due). Forecast ledger: 25 due; batch `settle` skipped (f003923 `0x00533333` still blocks it, see proposals.md); used `--id` on the fast Morpho rows. Settled 3 baselines: f003973 `1efd13` +4.95%, f003974 `aa586d` +14.66%, f003981 `127353` +3.64%; 0 voided. Slowest: `settle venue 1/1 0x9d53d5e3...:0xaa586d26... read 2.9s baselines 87.3s elapsed 90.4s`; rpc 122 http, 2653 calls, 0 errors. Not tried: the slow inconclusive vaults and the agent vault rows (22 left due). Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro `retro-2026-12-17-0710.md` covers the 7 agent Morpho rows the 05Z/06Z ticks settled (largest miss f003870 `aa586d` -1.73 pt, a rate miss). No strategy edit (E-2026-12-07-a and E-2026-12-14-a hold `forecast_rule.py`).
+
+Quote: `cost.py` round trip 1.6 bps Morpho, 5.0 bps vault, 6.1 bps v3 pool, under the 25 bps cap. Record 18 h old, no refresh. `quote --rank-by rate --top 20 --min-depth 25000`: 0 baselines recorded, 55 already live, 2 skipped (a v2 pool, Arcus BTC 3x Short over the 1000% bound). Board: Morpho `aa586d` 20.02% at util 0.77 (up from 11.84% at util 0.56 at 13Z yesterday), `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.47% util 0.86, `0309c0` 3.18%; Spark 3.73%, Steakhouse 3.09%, ArcadiaV2 Global `0xf37c0c59` 13.16% (filtered).
+
+Forecasts: 7 agent rows recorded, all from `forecast_rule.py`: f004007 `aa586d` 3 d 18.62% (spot x0.93, util under target), f004008 `1efd13` 3 d 4.96%, f004009 `919a9b` 3 d 3.86%, f004010 `127353` 3 d 3.65%, f004011 `0309c0` 3 d 3.18%, f004012/f004013 `c845da` 1 d and 3 d 3.47%. Other horizons and the vaults are live.
+
+Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG), so no new row and no idle row.
+
+Chain: Morpho `aa586d` utilization swung back up 0.56 -> 0.77 in 18 h, lifting its spot supply rate from 11.8% to 20.0%; nothing else new.
+
+## Cycle 1960 - 2026-12-17 ~08:02-08:12 UTC - light
+
+Runner `cloud-9747f7a8`, lease acquired; clone unshallowed, `main` on `origin/main` (fdda358, 43 min old, no collision). 08Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` skipped (f003923 `0x00533333` still blocks it, see proposals.md); used `--id` on the fast Morpho `0x9d53d5e3` rows. Settled 3 agent rows (1 d): f003984 `1efd13` +4.95% (err -0.01%), f003985 `0309c0` +3.18% (err -0.01%), f003986 `aa586d` +15.69% (agent err +4.73%: utilization kept rising past the 0.93x spot haircut; t24h was closer at +3.62%). No retro owed until the next full cycle. Voided 0, recorded 0 baselines.
+
+Chain: nothing new.
+
+## Cycle 1961 - 2026-12-17 ~09:03-09:12 UTC - light
+
+Runner `cloud-e84a9bca`, lease acquired; clone unshallowed, `main` on `origin/main` (cc768af, 21 min old, no collision). 09Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` ran (240 s budget) and settled 4 rows on 3 venues: f003979 `0xbeeff039` baseline 1 d +0.00%, f003970 `0x52e65b17` baseline 1 d +53.64% (advertised +46.64%), f003872 `0xbeeff033` agent 3 d +3.00% (err -0.13%), f003982 `0xbeeff033` baseline 1 d +2.99%; 0 voided, 3 baselines recorded. 23 rows left due for the next run. Slowest: `settle venue 3/3 0xbeeff033... read 133.1s baselines 65.6s elapsed 368.4s`; `settle budget: 368.4s used after 3 of 17 venues, 23 rows left`; rpc 503 http, 11463 calls, 2 retries, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed until the next full cycle (f003872 is an agent row). No strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1962 - 2026-12-17 ~10:02-10:10 UTC - light
+
+Runner `cloud-869fd9ab`, lease acquired; clone unshallowed, `main` on `origin/main` (30f201d, 53 min old, no collision). 10Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` ran (240 s budget) and reached 1 of 14 venues: voided f003661 (baseline 7 d) and f003983 (baseline 1 d), both `0xe24cabdf` vault, not exitable (simulated withdraw of 500 USDG reverted for every holder tried). Settled 0, recorded 0 baselines. Slowest: `settle venue 1/14 0xe24cabdf... read 175.0s baselines 74.7s elapsed 249.8s`; rpc 375 http, 8784 calls, 0 errors. 21 rows left due for the next run (vault rows are slow, so the batch keeps stalling on them). Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed. No strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1963 - 2026-12-17 ~11:02-11:30 UTC - light
+
+Runner `cloud-6433aa4e`, lease acquired; clone unshallowed, `main` on `origin/main` (caf6be3, 55 min old, no collision). 11Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` ran and passed the 600 s tool limit (the harness moved it to the background; I waited in the foreground until it exited 0, so its stderr lines were lost and no `settle venue` timing is available). It settled 6 rows: f003658 and f003874 (agent, `0xde770c84`), f003987 (agent, `0xde770c84`), baselines f003962 `0x9b050cb1`, f003963 `0x69bfaf19`, f003977 `0xde770c84`; voided f003955 (baseline `0x37788ff0`, exit simulation inconclusive); recorded 4 next baselines (f004017-f004020). 16 rows left due. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro owed to the next full cycle (3 agent rows settled). No strategy edit.
+
+Chain: the batch settle now takes over 10 minutes on the cloud runner when it reaches the vaults; the 240 s budget does not bound a venue's own exit read.
+
+## Cycle 1964 - 2026-12-17 ~12:03-12:15 UTC - light
+
+Runner `cloud-3e6e04e9`, lease acquired; clone unshallowed, `main` on `origin/main` (f89a488, 49 min old, no collision). 12Z is not a full-cycle hour. No allocation due. Forecast ledger: batch `settle` ran (200 s budget, exited 0 with its stderr kept) and settled 3 baseline rows: f003991 `0x5f009e07` 1 d (realized +210175.90%, equal to its advertised rate: a price-driven venue, not a rate), f003990 `0x9d53d5e3` 1 d +0.08%, f003952 `0xa9188730` 1 d +1894.29% (adv +1874.52%); voided f003950 (baseline `0xf37c0c59`, not exitable: simulated withdraw of 500 USDG reverted for every holder tried). Recorded 0 baselines. Slowest: `settle venue 4/11 0xf37c0c59... read 168.2s baselines 74.6s elapsed 332.4s`; `settle budget: 332.4s used after 4 of 11 venues, 12 rows left for the next run`; rpc 508 http, 11486 calls, 0 retries, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed (only baselines settled; the 11Z agent rows' retro is still owed to the next full cycle). No strategy edit.
+
+Chain: nothing new; the vault exit read (`0xf37c0c59`, 168 s) again overruns the 240 s budget's intent.
+
+## Cycle 1965 - 2026-12-17 ~13:02-13:50 UTC - full
+
+Runner `cloud-f3c79299`, lease acquired; clone unshallowed, `main` on `origin/main` (3743e52, 54 min old, no collision). No allocation due (`settle.py run`: nothing due). Forecast ledger: 12 due; batch `settle --budget-seconds 180` reached 1 of 7 venues and voided f003948 (baseline 1 d, Flock `0xd42174d3`, exit simulation inconclusive: no recent depositor still holds); recorded 1 next baseline; settled 0. Slowest: `settle venue 1/7 0xd42174d3... read 389.2s baselines 73.8s elapsed 463.2s`; `settle budget: 463.2s used after 1 of 7 venues, 11 rows left for the next run`; rpc 621 http, 14899 calls, 0 retries, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro `retro-2026-12-17-1330.md` covers the 7 agent rows the 08Z/09Z/11Z ticks settled: six within 0.13 pt; f003986 `aa586d` 1 d +4.73 pt, a rate miss from utilization reversing 0.56 -> 0.77 after entry (opposite sign to f003870's). No strategy edit (E-2026-12-07-a and E-2026-12-14-a hold `forecast_rule.py`).
+
+Quote: `cost.py` round trip 1.6 bps Morpho, 5.2 bps vault, 6.3 bps v3 pool, under the 25 bps cap. Record 24 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 58 already live, 1 skipped (Arcus HOOD 3x Long `0xe24cabdf`, advertised -1270%). Board: Morpho `aa586d` 20.31% at util 0.78, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.44% util 0.86, `0309c0` 3.18%; Spark 3.73%, Steakhouse 3.07%, Arcadia Senior 20.69% advertised.
+
+Forecasts: 8 agent rows, all from `forecast_rule.py`: f004026 `1efd13` 1 d 4.96%, f004027 `0309c0` 1 d 3.18%, f004028 `aa586d` 1 d 18.89% (spot x0.93, util under target), f004029 Steakhouse 3 d 2.95% (t24), f004030-f004032 Spark 1/3/7 d 3.80% (t7, no t24), f004033 `0x65dc90cd` 1 d 0.22%. f004033 used the trailing week from the newest stored baseline (03Z yesterday); the live read showed t24 and t7 both 0.15%, so the rule on the live quote was 0.15%. A stale input, recorded as is (a live forecast is never revised); next cycle work the rule from the live quote, not a stored baseline. Other horizons and venues are live. The single `forecast.py record` call per vault took 63-138 s, so the forecast step alone ran ~10 min.
+
+Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG), so no new row and no idle row.
+
+Chain: Flock `0xd42174d3`'s exit read took 389 s this tick, the slowest single venue read logged so far; nothing else new.
+
+## Cycle 1966 - 2026-12-17 ~14:02-14:15 UTC - light
+
+Runner `cloud-0d241903`, lease acquired; clone unshallowed, `main` on `origin/main` (8306d3a, 36 min old, no collision). 14Z is not a full-cycle hour. No allocation due. Forecast ledger: 15 due; batch `settle --budget-seconds 150` reached 1 of 9 venues (Morpho/vault `0xbeeff033`, exit read 177.7 s) and settled f003995 (agent 1 d, realized +2.95%, agent err +0.01%, best baseline t7d -0.21%). 14 rows left due for the next run. Score run; no strategy change (light tick). Retro for f003995 owed to the next full cycle.
+
+Chain: nothing new; the single vault exit read again consumed the whole budget.
+
+## Cycle 1967 - 2026-12-17 ~15:02-15:15 UTC - light
+
+Runner `cloud-3fb685c2`, lease acquired; clone unshallowed, `main` on `origin/main` (bf5eb82, 56 min old, no collision). 15Z is not a full-cycle hour. No allocation due. Forecast ledger: 14 due; batch `settle --budget-seconds 150` ran to the 590 s limit and was killed (exit 143) with no stderr kept. It wrote 2 rows before dying (f003993 and f003994, agent 1 d, `0x9d53d5e3` Morpho market); 13 rows left due. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro for the two agent rows owed to the next full cycle. No strategy edit.
+
+Chain: nothing new; the batch settle again outlasts its budget on the cloud runner.
+
+## Cycle 1968 - 2026-12-17 ~16:02-16:12 UTC - light
+
+Runner `cloud-87bd1336`, lease acquired; clone unshallowed, `main` on `origin/main` (2a8fcf0, 49 min old, no collision). 16Z is not a full-cycle hour. No allocation due. Forecast ledger: 13 due; batch `settle --budget-seconds 150` reached 2 of 7 venues: settled f003898 (baseline 3 d, `0x9d53d5e3` market `0309c0`, realized +3.18%), voided f003943 (baseline 1 d, `0x925f92f0`, not exitable: simulated withdraw of 500 USDG reverted for every holder tried); recorded 2 next baselines. Slowest: `settle venue 2/7 0x925f92f0... read 183.7s baselines 81.6s elapsed 354.0s`; rpc 494 http, 11465 calls, 0 errors. 11 rows left due. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro for the two agent rows settled 14Z/15Z owed to the next full cycle. No strategy edit.
+
+Chain: nothing new; vault exit reads again overrun the budget.
+
+## Cycle 1969 - 2026-12-17 ~17:02-17:15 UTC - light
+
+Runner `cloud-18ae6e76`, lease acquired; clone unshallowed, `main` on `origin/main` (79a2352, 53 min old, no collision). 17Z is not a full-cycle hour. No allocation due. Forecast ledger: 13 due; batch `settle --budget-seconds 150` reached 3 of 7 venues and settled 6 rows: f003901 `0x9b050cb1` 3 d, f003900 `0x69bfaf19` 3 d (baselines), and on `0xa5e1e1f9` f003687 (agent 7 d, realized +15.99%, agent err -58.73%), f003849 (agent 3 d, err -35.35%), f003980 (baseline 1 d), f003996 (agent 1 d, realized +20.33%, err +8.70%). Recorded 3 next baselines. 7 rows left due. Slowest: `settle venue 3/7 0xa5e1e1f9... read 93.9s baselines 76.7s elapsed 179.3s`; `settle budget: 179.3s used after 3 of 7 venues, 7 rows left for the next run`; rpc 263 http, 5799 calls, 0 errors. Score: allocation rows unchanged (109 settled). Retro owed to the next full cycle (agent rows f003995, f003993, f003994, f003687, f003849, f003996; note f003687/f003849 missed by -59/-35 pt, a rate miss on `0xa5e1e1f9`). No strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1970 - 2026-12-17 ~18:02-18:15 UTC - light
+
+Runner `cloud-0c22a4ec`, lease acquired; clone unshallowed, `main` on `origin/main` (0d3566f, 56 min old, no collision). 18Z is not a full-cycle hour. No allocation due. Forecast ledger: 7 due; batch `settle --budget-seconds 150` reached 1 of 4 venues (`0x65dc90cd`, read 395.1 s, baselines 89.6 s, elapsed 484.9 s) and voided f003843 (agent 3 d) and f003978 (baseline 1 d): exit simulation inconclusive, no depositor holding shares found. Recorded 1 next baseline. 5 rows left due. rpc 627 http, 14924 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro owed to the next full cycle. No strategy edit.
+
+Chain: `0x65dc90cd` exit read took 395 s, a new slowest single read; its exit simulation finds no holders among recent depositors.
+
+## Cycle 1971 - 2026-12-17 ~19:02-19:30 UTC - full
+
+Runner `cloud-c7b34ee6`, lease acquired; clone unshallowed, `main` on `origin/main` (c6c9e3e, 51 min old, no collision). No allocation due (`settle.py run`: nothing due). Forecast ledger: 5 due; batch `settle --budget-seconds 150` reached 1 of 3 venues and settled f003837 (baseline 3 d, `0x026df18f`, realized +2.71%) and f003989 (baseline 1 d, +2.15%); recorded 2 next baselines. Slowest: `settle venue 1/3 0x026df18fbd2a7639089d0a16293383ec687a5ca1 read 201.5s baselines 80.0s elapsed 281.7s`; `settle budget: 281.7s used after 1 of 3 venues, 3 rows left for the next run`; rpc 375 http, 8802 calls, 1 retry, 0 errors. Left due: f003935, f003841, f003923. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro `retro-2026-12-17-1910.md` covers the agent rows the 14Z-18Z ticks settled: Steakhouse/Morpho three within 0.01 pt; Arcadia Senior f003687 (-58.7 pt), f003849 (-35.4 pt), f003996 (+8.7 pt) are rate misses on the lumpy share price, each level with the t7 baseline. No strategy edit (E-2026-12-07-a and E-2026-12-14-a hold `forecast_rule.py`).
+
+Quote: `cost.py` round trip 1.7 bps Morpho, 5.3 bps vault, 6.4 bps v3 pool at 50 USDG, under the 25 bps cap. Record 30 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 58 already live, 1 skipped (Arcus HOOD 3x Long `0xe24cabdf`, advertised -1270%). Board: Morpho `aa586d` 20.26% util 0.78, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.48% util 0.86, `0309c0` 3.18%; Spark 3.73%, Steakhouse 3.06%, Arcadia Senior 20.69% advertised, Arcadia Debt `0xf37c0c59` 14.15%.
+
+Forecasts: 8 agent rows, all `forecast_rule.py` on live trailing reads taken this cycle (fixing 1965's stale-baseline input): f004042 `919a9b` 1 d 3.86%, f004043 `127353` 1 d 3.65%, f004044-f004046 Arcadia Senior 1/3/7 d 13.00% (t7, no t24), f004047-f004048 Arcadia Debt `0xf37c0c59` 1/3 d 20.44% (t7, no t24), f004049 Steakhouse 1 d 2.95% (t24). Skipped `0x65dc90cd` 3 d (rule 0.15%): its exit read alone ran 395 s at 18Z and its last rows voided as unexitable. Other slots on quoted venues already hold live agent rows.
+
+Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG; a00116 matures in ~1 d), so no new row and no idle row.
+
+Chain: nothing new; vault exit reads (`0x026df18f` 201.5 s) still bound the settle budget.
+
+## Cycle 1972 - 2026-12-17 ~20:02-20:12 UTC - light
+
+Runner `cloud-54a80b0a`, lease acquired; clone unshallowed, `main` on `origin/main` (2f38cb8, 33 min old, no collision). 20Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; batch `settle --budget-seconds 150` reached 1 of 2 venues and voided f003935 (baseline 1 d, `0xbeefff13`): exit simulation inconclusive, no depositor still holds shares. Recorded 1 next baseline. Slowest: `settle venue 1/2 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 389.9s baselines 78.0s elapsed 468.1s`; `settle budget: 468.1s used after 1 of 2 venues, 2 rows left for the next run`; rpc 620 http, 14914 calls, 0 errors. Left due: f003841, f003923 (`0x0053333f`). Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No strategy edit.
+
+Chain: nothing new; `0xbeefff13` exit read 390 s, another single read that outlasts the budget.
+
+## Cycle 1973 - 2026-12-17 ~21:02-21:12 UTC - light
+
+Runner `cloud-8ef67b17`, lease acquired; clone unshallowed, `main` on `origin/main` (03dfb81, 51 min old, no collision). 21Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; batch `settle --budget-seconds 150` finished both venues (elapsed 450.5 s): settled f003909 (baseline 3 d, `0x9d53d5e3` market `7c820d`, realized +0.10%), voided f003841 (3 d) and f003923 (1 d), baselines on `0x00533333`: not exitable, simulated withdraw of 500 USDG reverted for every holder tried. Recorded 1 next baseline. Slowest: `settle venue 2/2 0x0053333f... read 277.6s baselines 81.7s elapsed 450.5s`. No `settle budget` line printed. Score: overall net_delta +6.05%, deployed +10.63%; no allocation settled, so no retro and no strategy edit.
+
+Chain: nothing new; `0x00533333` exit read 277.6 s, again bounding the budget.
+
+## Cycle 1974 - 2026-12-17 ~23:02-23:12 UTC - light
+
+Runner `cloud-e629277e`, lease acquired; clone unshallowed, `main` on `origin/main` (d4d5fa8, 112 min old, no collision). 23Z is not a full-cycle hour. No allocation due. Forecast ledger: 1 due (f003912, baseline 3 d, `0xbeefff13`); batch `settle --budget-seconds 150` read the one venue and retried it, settled 0 and voided 0: exit simulation inconclusive, no recent depositor still holds shares. Slowest: `settle venue 1/1 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 289.5s baselines - elapsed 289.6s`; rpc 382 http, 9209 calls, 0 errors. Left due: f003912. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No strategy edit.
+
+Chain: nothing new; `0xbeefff13` exit read 290 s, same venue that voided f003935 at 20Z.
+
+## Cycle 1975 - 2026-12-18 ~01:02-01:20 UTC - full
+
+Runner `cloud-92387f45`, lease acquired; clone unshallowed, `main` on `origin/main` (fe286da, 52 min old, no collision). No allocation due (`settle.py run`: nothing due). Forecast ledger: 2 due; batch `settle --budget-seconds 150` finished both venues: settled f003916 (baseline 3 d, Morpho `1efd13`, realized +4.94%), retried f003912 (baseline 3 d, `0xbeefff13`): exit simulation inconclusive, 0 candidate holders, second tick running (already the subject of the 2026-12-15 proposal and E-2026-12-15-a, so no new proposal). Recorded 1 next baseline. Slowest: `settle venue 2/2 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 383.0s baselines - elapsed 471.3s`; rpc 628 http, 14937 calls, 0 errors. Left due: f003912. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%, deployed +10.63%). No retro: no allocation and no agent forecast row settled since `retro-2026-12-17-1910.md`. No strategy edit (E-2026-12-07-a and E-2026-12-14-a hold `forecast_rule.py`).
+
+Quote: `cost.py` round trip 1.6 bps Morpho, 5.2 bps vault, 6.3 bps v3 pool at 50 USDG, under the 25 bps cap. Record 36 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 58 already live, 1 skipped (Arcus HOOD 3x Long `0xe24cabdf`, advertised -1270%). Board: Morpho `aa586d` 20.01% util 0.78, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.48% util 0.86, `0309c0` 3.18%; Spark 3.73%, Steakhouse 3.04%, Arcadia Senior 20.69% advertised, Arcadia Debt `0xf37c0c59` 14.15%, v3 `0x52e65b17` 10.3%, `0x69bfaf19` 31.3%, `0xa9188730` 32.2%.
+
+Forecasts: 0 agent rows recorded. Every quoted Morpho market, Steakhouse, Spark and both Arcadia vaults already hold live agent rows at all three horizons. The free slots are on vaults with no advertised, trailing-day or trailing-week rate (Grove x Steakhouse `0xbeeff039`, `0x026df18f`, Flock `0xd42174d3`, Steakhouse Turbo `0xbeefff13`), where `forecast_rule.py` returns no number, and `0x65dc90cd` 3 d (rule 0.15%), skipped again as unexitable (its rows voided at 18Z).
+
+Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG; a00116 matures in ~19 h), so no new row and no idle row.
+
+Chain: nothing new; `0xbeefff13` exit read 383 s, the third tick running it alone outlasts the budget.
+
+## Cycle 1976 - 2026-12-18 ~05:02-05:16 UTC - light
+
+Runner `cloud-c2fa393c`, lease acquired; clone unshallowed, `main` on `origin/main` (0cea00f, 53 min old, no collision). 05Z is not a full-cycle hour. No allocation due. Forecast ledger: 2 due; batch `settle --budget-seconds 150` finished both venues (elapsed 514 s): voided f003925 (baseline 3 d, `0x9d53d5e3` market `aba3ac`): free liquidity at exit 84.7 USDG, under 2.0 x 250; voided f003912 (baseline 3 d, `0xbeefff13`): exit simulation inconclusive, 0 candidate holders (the third tick on this row, already in the 2026-12-15 proposal). Recorded 2 next baselines. Scored; nothing to retro (no allocation or agent row settled).
+
+Chain: nothing new; `0xbeefff13` exit read 360 s again outlasts the budget.
+
+## Cycle 1977 - 2026-12-18 ~06:02-06:15 UTC - light
+
+Runner `cloud-24532092`, lease acquired; clone unshallowed, `main` on `origin/main` (545128a, 51 min old, no collision). 06Z is not a full-cycle hour. No allocation due. Forecast ledger: 4 due; batch `settle --budget-seconds 150` reached 1 of 4 venues: voided f003929 (baseline 3 d, Arcus HOOD 3x Long `0xe24cabdf`): not exitable, simulated withdraw of 500 USDG reverted for every holder tried. 0 baselines recorded. Slowest: `settle venue 1/4 0xe24cabdf76dd1c2576049167eb1755c84b985c36 read 176.1s baselines 72.7s elapsed 249.0s`; `settle budget: 249.0s used after 1 of 4 venues, 3 rows left for the next run`; rpc 374 http, 8775 calls, 0 errors. Left due: f003998, f003927, f003926. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro, no strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1978 - 2026-12-18 ~07:02-07:12 UTC - full
+
+Runner `cloud-e57fee2e`, lease acquired; clone unshallowed, `main` on `origin/main` (03c4543, 55 min old, no collision). No allocation due (`settle.py run`: nothing due). Forecast ledger: 8 due; two batch `settle --budget-seconds 150` passes each reached 2 venues: settled f004003 (baseline 1 d, Morpho `c845da`, realized +3.46%), f004006 (baseline 1 d, `127353`, +3.64%), f004004 (baseline 1 d, `1efd13`, +4.94%); voided f004002 (baseline 1 d, `aba3ac`): free liquidity at exit 84.7 USDG, under 2.0 x 250. Recorded 4 next baselines. Slowest: `settle venue 2/8 0x9d53d5e3...:0xaba3ac50... read 2.9s baselines 74.5s elapsed 155.7s`; `settle budget: 155.7s used after 2 of 8 venues, 6 rows left for the next run` (second pass: 151.7 s after 2 of 8, 7 left); rpc 242 http, 5274 calls, 0 errors per pass. On Morpho markets the exit read is 3 to 4 s and the baseline recording ~73 s per venue, so here the baseline phase, not the read, is what spends the budget. Left due: f004001, f004000, f003999, f003998, f003927, f003926, f004005. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%, deployed +10.63%). No retro: no allocation and no agent forecast row settled since `retro-2026-12-17-1910.md`. No strategy edit (E-2026-12-07-a and E-2026-12-14-a hold `forecast_rule.py`).
+
+Quote: `cost.py` round trip 1.6 bps Morpho, 5.1 bps vault, 6.2 bps v3 pool at 50 USDG, under the 25 bps cap. Record 42 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (Arcus HOOD 3x Long `0xe24cabdf`, advertised -1270%). Board: Morpho `aa586d` 19.90% util 0.78, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.45% util 0.86, `0309c0` 3.18%; Spark 3.73%, Steakhouse 3.03%, Arcadia Senior 20.69%, Arcadia Debt `0xf37c0c59` 15.05%, v3 `0x52e65b17` 6.5%, `0x69bfaf19` 11.7%.
+
+Forecasts: 0 agent rows recorded. Every quoted Morpho market, Steakhouse, Spark and both Arcadia vaults hold live agent rows at all three horizons; the free slots are on vaults with no advertised or trailing rate (`0xbeeff039`, `0x026df18f`, `0xd42174d3`, `0xbeefff13`) and on v3 pools, where `forecast_rule.py` returns no number, and `0x65dc90cd` 3 d, skipped as unexitable (as at 01Z).
+
+Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG; a00116 matures in ~13 h), so no new row and no idle row.
+
+Chain: nothing new; Morpho `aba3ac` still holds only 84.7 USDG free.
+
+## Cycle 1979 - 2026-12-18 ~08:02-08:08 UTC - light
+
+Runner `cloud-857b51df`, lease acquired; clone unshallowed, `main` on `origin/main` (4fa23f0, 51 min old, no collision). 08Z is not a full-cycle hour. No allocation due. Forecast ledger: 9 due; batch `settle --budget-seconds 150` reached 2 of 8 venues: settled f004012 (agent, 1 d, Morpho `c845da`, realized +3.46%, agent error -0.01%) and f003933 (baseline 3 d, `0xde770c84`, realized +3.80%); voided 0. Recorded 1 next baseline. Slowest: `settle venue 2/8 0xde770c84... read 88.7s baselines 72.1s elapsed 165.5s`; `settle budget: 165.5s used after 2 of 8 venues, 7 rows left for the next run`; rpc 252 http, 5712 calls, 0 errors. Left due: f004001, f004000, f003999, f003998, f003927, f003926, f004005. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). Retro owed to the next full cycle (f004012 agent row settled). No strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1980 - 2026-12-18 ~09:03-09:15 UTC - light
+
+Runner `cloud-18aecc70`, lease acquired; clone unshallowed, `main` on `origin/main` (6a87f88, deep-retro, no collision). 09Z is not a full-cycle hour. No allocation due. Forecast ledger: 7 due; `settle` reached 3 of 6 venues in 340 s (the last venue's baselines took 134 s): settled f004001 and f004000 (baseline 1 d, Morpho markets, realized +0.00% and +3.18%), voided f003999 (Morpho `0b6969`, free liquidity at exit 10.0 USDG under 2.0 x 250); 3 next baselines recorded. 4 left for the next run: f003998, f003927, f003926, f004005. Nothing opened, no agent rows settled, no retro owed.
+
+Chain: nothing new.
+
+## Cycle 1981 - 2026-12-18 ~10:02-10:12 UTC - light
+
+Runner `cloud-32315ee9`, lease acquired; clone unshallowed, `main` on `origin/main` (936e443, no collision). 10Z is not a full-cycle hour. No allocation due. Forecast ledger: 7 due; `settle --budget-seconds 200` reached 2 of 5 venues in 310 s: settled f004016 (baseline 1 d, `0xbeeff033`, realized +2.91%) and f004014 (baseline 1 d, `0xbeeff039`, realized +0.00%); voided 0; 2 next baselines recorded. 5 left for the next run: f003926, f003927, f003998, f004005, f004015. rpc 495 http, 11410 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No agent rows settled, no retro owed, no strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1982 - 2026-12-18 ~11:02-11:10 UTC - light
+
+Runner `cloud-a2af64ae`, lease acquired; clone unshallowed, `main` on `origin/main` (2cedda2, no collision). 11Z is not a full-cycle hour. No allocation due. Forecast ledger: 7 due; `settle --budget-seconds 200` reached 3 of 5 venues in 241 s: settled f004018 (baseline 1 d, `0xde770c84`, realized +3.80%), f004017 (baseline 1 d, v3 `0x69bfaf19`, realized +956.66% against advertised +920.99%, a pool-fee artifact, not a rate), f003998 (baseline 1 d, Morpho `919a9b`, +3.86%); voided 0; 3 next baselines recorded. 4 left for the next run: f003927, f004015, f003926, f004005. rpc 376 http, 8369 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No agent rows settled, no retro owed, no strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1983 - 2026-12-18 ~12:02-12:15 UTC - light
+
+Runner `cloud-7354ff4a`, lease acquired; clone unshallowed, `main` on `origin/main` (92bac23, no collision). 12Z is not a full-cycle hour. No allocation due. Forecast ledger: 6 due (7 rows); `settle --budget-seconds 200` reached 2 of 5 venues in 408 s: settled f004021 (baseline 1 d, `0x5f009e07`, realized +122.06%, equal to its advertised rate); `0x37788ff0` f004020 retried (exit simulation inconclusive; the exit read alone took 391 s); voided 0. 5 left for the next run: f003926, f003927, f004005, f004015, f004019. rpc 520 http, 12395 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No agent rows settled, no retro owed, no strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1984 - 2026-12-18 ~13:02-13:20 UTC - full
+
+Runner `cloud-4e27bba4`, lease acquired; clone unshallowed, `main` on `origin/main` (0686609, 52 min old, no collision). 13Z is a full-cycle hour. No allocation due. Forecast ledger: 9 due; `settle --budget-seconds 200` reached 1 of 7 venues: voided baseline f004024 (Arcadia Debt `0xf37c0c59`, 1 d: a simulated 500 USDG withdraw reverted for every holder tried); settled 0; 1 next baseline recorded. Slowest: `settle venue 1/7 0xf37c0c59... read 176.7s baselines 73.9s elapsed 250.8s`; `settle budget: 250.8s used after 1 of 7 venues, 8 rows left for the next run`; rpc 376 http, 8780 calls, 0 errors. Left due: f004023, f004022, f004020, f004019, f003927, f004015, f003926, f004005. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%).
+
+Retro: `retro-2026-12-18-1310.md` for f004012 (agent 1 d, Morpho `c845da`, 3.47% forecast vs 3.46% realized; beat every baseline). No strategy edit; E-2026-12-07-a and E-2026-12-14-a still hold `forecast_rule.py`.
+
+Cost: round trip 1.6 bps Morpho, 5.1 bps vault, 6.2 bps v3 pool at 250 USDG, under the 25 bps cap. Record 48 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (Arcus HOOD 3x Long `0xe24cabdf`, advertised -1270%). Board unchanged from 07Z: Morpho `aa586d` 19.73% util 0.77, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.47% util 0.86, `0309c0` 3.18%; Spark 3.73%, Steakhouse 3.02%, Arcadia Senior 20.69%, Arcadia Debt 15.05%, v3 `0x52e65b17` 6.0%, `0x69bfaf19` 13.9%.
+
+Forecasts: 1 agent row recorded, f004070 (Morpho `c845da`, 1 d, 3.47%, the rule's spot rate); its 3 d and 7 d were refused as live (f004013, f003896). Every other quoted lending venue holds live agent rows at all three horizons; vaults with no rate and v3 pools get no number from the rule; `0x65dc90cd` 3 d skipped as unexitable.
+
+Opened: nothing. The bankroll is fully deployed in a00113-a00116 (4 x 250 USDG; a00116 matures ~19:50Z), so no new row and no idle row.
+
+Chain: Arcadia Debt `0xf37c0c59` could not honour a simulated 500 USDG withdraw from any holder at the horizon, despite 66k USDG recorded depth.
+
+## Cycle 1985 - 2026-12-18 ~14:02-14:15 UTC - light
+
+Runner `cloud-6fcdf1f7`, lease acquired; clone unshallowed, `main` on `origin/main` (07ea1b4, no collision). 14Z is not a full-cycle hour. No allocation due. Forecast ledger: 14 due; `settle --budget-seconds 200` reached 1 of 11 venues in 426 s: `0x65dc90cd` f004033 retried (exit simulation inconclusive; the exit read alone took 425.9 s); settled 0, voided 0. 13 left for the next run. rpc 510 http, 12275 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed, no strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1986 - 2026-12-18 ~16:02-16:15 UTC - light
+
+Runner `cloud-034df33d`, lease acquired; clone unshallowed, `main` on `origin/main` (d1142d9, no collision). 16Z is not a full-cycle hour. No allocation due. Forecast ledger: 15 due; `settle --budget-seconds 200` reached 2 of 12 venues in 381 s: settled f003945 (baseline 3 d, Morpho `c845da`, realized +3.44%); `0x65dc90cd` f004033 retried (exit simulation inconclusive; the exit read alone took 284.4 s); voided 0; 1 next baseline recorded. 13 left for the next run. Slowest: `settle venue 2/12 0x65dc90cd... read 284.4s baselines - elapsed 380.8s`; `settle budget: 380.8s used after 2 of 12 venues, 13 rows left for the next run`; rpc 506 http, 11882 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed, no strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1987 - 2026-12-18 ~17:02-17:15 UTC - light
+
+Runner `cloud-7eea61c7`, lease acquired; clone unshallowed, `main` on `origin/main` (efcf5cd, no collision). 17Z is not a full-cycle hour. No allocation due. Forecast ledger: 17 due; `settle --budget-seconds 200` reached 2 of 13 venues in 367 s: settled f003947 (baseline 3 d, Morpho `919a9b`, realized +3.86%); voided f004035 (`0x925f92f0`, baseline 1 d: simulated 500 USDG withdraw reverted for every holder tried); 2 next baselines recorded. 15 left for the next run. Slowest: `settle venue 2/13 0x925f92f0... read 188.2s baselines 84.3s`; rpc 494 http, 11465 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed, no strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1988 - 2026-12-18 ~18:02-18:12 UTC - light
+
+Runner `cloud-85ca04cf`, lease acquired; clone unshallowed, `main` on `origin/main` (11d65c7, no collision). 18Z is not a full-cycle hour. No allocation due. Forecast ledger: 17 due; `settle --budget-seconds 200` reached 2 of 13 venues in 461 s: settled f004038 (baseline 1 d, `0xa5e1e1f9`, realized +17.42%); voided f003951 (`0xf37c0c59`, baseline 3 d: simulated 500 USDG withdraw reverted for every holder tried); 2 next baselines recorded. 15 left for the next run. Slowest: `settle venue 2/13 0xf37c0c59... read 193.5s baselines 83.5s elapsed 461.4s`; `settle budget: 461.4s used after 2 of 13 venues, 15 rows left for the next run`; rpc 623 http, 14539 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%). No retro owed, no strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1989 - 2026-12-18 ~19:02-19:25 UTC - full
+
+Runner `cloud-0998b5e5`, lease acquired; clone unshallowed, `main` on `origin/main` (f7c8157, 52 min old, no collision). 19Z is a full-cycle hour. No allocation due (a00116 matures ~19:50Z). Forecast ledger: 20 due; `settle --budget-seconds 200` reached 2 of 13 venues in 467 s: settled f003958 (baseline 3 d, Grove x Steakhouse `0xbeeff039`, realized +0.00%); `0x026df18f` f004040 retried (exit simulation inconclusive); voided 0; 1 next baseline recorded. 18 left for the next run. Slowest: `settle venue 2/13 0x026df18fbd2a7639089d0a16293383ec687a5ca1 read 280.9s baselines - elapsed 467.0s`; `settle budget: 467.0s used after 2 of 13 venues, 18 rows left for the next run`; rpc 632 http, 14951 calls, 0 errors. Score: allocation rows unchanged (109 settled, net_delta overall +6.05%).
+
+No retro: no allocation and no agent forecast row settled since `retro-2026-12-18-1310.md`. No strategy edit; E-2026-12-07-a and E-2026-12-14-a still hold `forecast_rule.py`.
+
+Cost: round trip 1.7 bps Morpho, 5.4 bps vault, 6.5 bps v3 pool at 250 USDG, under the 25 bps cap. Record ~54 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, 1 skipped (Arcus HOOD 3x Long `0xe24cabdf`, advertised -1270%). Board: Morpho `aa586d` 20.08% util 0.78, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.52% util 0.87, `0309c0` 3.18%; Spark 3.73%, Steakhouse 3.00%, Arcadia Senior 20.69%, Arcadia Debt 16.40% (was 15.05%), v3 `0x52e65b17` 9.6%, `0x69bfaf19` 7.2%.
+
+Forecasts: 0 agent rows recorded. Every quoted Morpho market, Steakhouse, Spark and both Arcadia vaults hold live agent rows at all three horizons; vaults with no rate and v3 pools get no number from the rule; `0x65dc90cd` 3 d skipped as unexitable (as at 13Z).
+
+Opened: nothing. Dry-run of a 250 USDG idle row refused: 1000 USDG already open in a00113-a00116 equals `sim_bankroll_usdg` 1000, so no new row and no idle row. a00116's 250 USDG frees at ~19:50Z, for the 01Z cycle.
+
+Chain: nothing new.
+
+## Cycle 1990 - 2026-12-18 ~20:02-20:12 UTC - light
+
+Runner `cloud-434aefc8`, lease acquired; `main` on `origin/main` (150e180, 48 min old, no collision). 20Z is not a full-cycle hour. Allocation settled: a00116 (Morpho `0x9d53d5e3`, 72.1 h held), gross 0.3216, exit 0.0035, net 0.3134 USDG, realized 16.44% vs forecast 11.46%. Retro owed to the next full cycle. Forecast ledger: 29 due; `settle --budget-seconds 200` reached 1 of 20 venues in 278 s: `0xbeefff13` f004050 retried (exit simulation inconclusive, no recent depositors still hold shares; the exit read alone took 278.2 s); settled 0, voided 0. 28 left for the next run. rpc 382 http, 9209 calls, 0 errors. Score: 110 allocation rows settled, net_delta overall +6.04%, deployed +10.54%. No strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1991 - 2026-12-18 ~21:02-21:15 UTC - light
+
+Runner `cloud-007011a4`, lease acquired; clone unshallowed, `main` on `origin/main` (cc81d9a, no collision). 21Z is not a full-cycle hour. No allocation due. Forecast ledger: 31 due; `settle --budget-seconds 200` reached 2 of 21 venues in 440 s: settled f003967 (baseline 3 d, `0x5f009e07`, realized +4069.32%, an outlier worth a look: advertised equals realized, so the venue's own rate moved with something other than a rate); `0xbeefff13` f004050 retried again (exit simulation inconclusive, no recent depositor still holds shares; the exit read alone took 432.7 s). Voided 0. 29 left for the next run. rpc 514 http, 12292 calls, 0 errors. Score: allocation rows unchanged from 1990 (110 settled, net_delta overall +6.04%). Retro still owed to the next full cycle (a00116). No strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1992 - 2026-12-19 ~00:02-00:11 UTC - light
+
+Runner `cloud-3ab1c939`, lease acquired; clone unshallowed, `main` on `origin/main` (27ae85e, no collision). 00Z is not a full-cycle hour. No allocation due. Forecast ledger: 30 due; `settle --budget-seconds 200` reached 1 of 20 venues in 407 s: `0xbeefff13` f004050 retried again (exit simulation inconclusive, no recent depositor still holds shares; third tick running); settled 0, voided 0. 29 left for the next run. Slowest: `settle venue 1/20 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 407.2s baselines - elapsed 407.3s`; `settle budget: 407.3s used after 1 of 20 venues, 29 rows left for the next run`; rpc 507 http, 12269 calls, 0 errors. Score: allocation rows unchanged (110 settled, net_delta overall +6.04%, deployed +10.54%). Retro still owed to the next full cycle (a00116). No strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1993 - 2026-12-19 ~01:02-01:40 UTC - full
+
+Runner `cloud-3cfb113d`, lease acquired; clone unshallowed, `main` on `origin/main` (cef39be, 53 min old, no collision). 01Z is a full-cycle hour. No allocation due. Forecast ledger: 30 due; `settle --budget-seconds 200` reached 1 of 20 venues: `0xbeefff13` f004050 retried a fourth tick (exit simulation inconclusive, 0 candidate holders). Slowest: `settle venue 1/20 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 409.2s baselines - elapsed 409.3s`; `settle budget: 409.3s used after 1 of 20 venues, 29 rows left for the next run`; rpc 507 http, 12269 calls, 0 errors. Worked around with `settle --id`: settled agent rows f004026, f004027, f004042, f004043 (all flat Morpho markets, errors 0.00-0.02 pt); vault rows f004049, f004047, f004044 and Morpho-vault rows f003926/f003959/f003960/f004005/f004022/f004028 hit my per-id timeouts (150 s / 60 s) and stay due. Voided 0. Proposal written (f004050, 4 ticks). Score: 110 allocation rows settled, net_delta overall +6.04%, deployed +10.54%.
+
+Retro `retro-2026-12-19-0125.md`: a00116 (aa586d, forecast 11.89% gross, realized 16.44% net) missed on rate, upside: utilization rose over the hold instead of easing. No strategy edit; `forecast_rule.py` held by E-2026-12-07-a and E-2026-12-14-a.
+
+Cost: round trip 1.7 bps Morpho, 5.5 bps vault, 6.6 bps v3 at 250 USDG, under 25 bps. Record ~60 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 3 baseline rows recorded, 54 already live, 1 skipped (Arcus HOOD 3x Long `0xe24cabdf`, advertised -1270%). Board: Morpho `aa586d` 19.98% util 0.785, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.48% util 0.87, `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.99%, Arcadia Senior 20.69%, Arcadia Debt 16.40%; v3 `0x52e65b17` 23.7%, `0xa9188730` 66.8%, `0x69bfaf19` 20.4%.
+
+Forecasts: 5 agent rows recorded at 1 d (f004081-f004085: aa586d 18.58% by the decay rule, 1efd13 4.96%, 919a9b 3.86%, 0309c0 3.18%, 127353 3.65%, spot); every other quoted lending venue holds live agent rows at all horizons.
+
+Opened: a00117, Morpho `aa586d`, 250 USDG, 3 d, gross 18.58% (rule), net 18.07% / 13.7 bps, entry depth 600,795 USDG. It is the only free 250 USDG (a00116 freed it) and the highest-rate exitable venue with room under the caps: Morpho contract now 500 USDG (a00115 + a00117) = max_venue_share 0.5; Arcadia Senior already holds a00114 (market cap); Arcadia Debt voided a baseline on reverted withdraws (12-18). Bankroll fully deployed (a00113-a00115, a00117 = 1000), so no idle row.
+
+Chain: nothing new.
+
+## Cycle 1994 - 2026-12-19 ~02:02-02:13 UTC - light
+
+Runner `cloud-d4c8a7b7`, lease acquired; clone unshallowed, `main` on `origin/main` (0267191, 27 min old, no collision). 02Z is not a full-cycle hour. No allocation due. Forecast ledger: 20 due; `settle --budget-seconds 200` reached 1 of 13 venues in 474 s: `0xbeefff13` f004050 voided (exit simulation inconclusive, 0 candidate holders; fifth tick running), 0 settled, 1 void, 1 baseline recorded; 19 left for the next run. Slowest: `settle venue 1/13 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 401.2s baselines 72.8s elapsed 474.3s`; `settle budget: 474.3s used after 1 of 13 venues, 19 rows left for the next run`; `rpc {"http_requests": 620, "rpc_calls": 14890, "retries": 0, "rate_limited": 0, "errors": 0, "wall_seconds": 399.38}`. Score: 110 settled, net_delta +10.54% deployed.
+
+Chain: nothing new.
+
+## Cycle 1995 - 2026-12-19 ~03:02-03:10 UTC - light
+
+Runner `cloud-1893903c`, lease acquired; clone unshallowed, `main` on `origin/main` (33e2e00, 51 min old, no collision). 03Z is not a full-cycle hour. No allocation due. Forecast ledger: 19 due; `settle --budget-seconds 200` reached 1 of 12 venues in 247 s: `0xbeeff033` f004049 settled (realized +2.90%, agent err -0.05%); 1 settled, 0 voided, 0 baselines recorded; 18 left for the next run. Slowest: `settle venue 1/12 0xbeeff033f34c046626b8d0a041844c5d1a5409dd read 246.4s baselines 0.2s elapsed 246.7s`; `settle budget: 246.7s used after 1 of 12 venues, 18 rows left for the next run`; `rpc {"http_requests": 260, "rpc_calls": 6202, "retries": 0, "rate_limited": 0, "errors": 0, "wall_seconds": 215.23}`. Score: net_delta +6.04% overall, 4 allocations open.
+
+Chain: nothing new.
+
+## Cycle 1996 - 2026-12-19 ~04:02-04:10 UTC - light
+
+Runner `cloud-63d114f8`, lease acquired; clone unshallowed, `main` on `origin/main` (672f8ae, 55 min old, no collision). 04Z is not a full-cycle hour. No allocation due. Forecast ledger: 20 due; `settle --budget-seconds 200` reached 2 of 13 venues in 226 s: f003976 settled (`0xbeeff033`, realized +2.94%, baseline); f003975 voided (Morpho `0b6969a5`, free liquidity at exit 10.0 USDG under 2x250); 2 baselines recorded; 18 left for the next run. Slowest: `settle venue 1/13 0xbeeff033f34c046626b8d0a041844c5d1a5409dd read 78.6s baselines 67.3s elapsed 146.1s`; `settle budget: 225.6s used after 2 of 13 venues, 18 rows left for the next run`; `rpc {"http_requests": 369, "rpc_calls": 8343, "retries": 0, "rate_limited": 0, "errors": 0, "wall_seconds": 180.88}`. Score: 110 settled, net_delta +6.04% overall, +10.54% deployed. No strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1997 - 2026-12-19 ~05:02-05:10 UTC - light
+
+Runner `cloud-19521cb0`, lease acquired; clone unshallowed, `main` on `origin/main` (578c0ea, 55 min old, no collision). 05Z is not a full-cycle hour. No allocation due. Forecast ledger: 18 due; `settle --budget-seconds 200` reached 2 of 11 venues in 335 s: f003966 (`0xa5e1e1f9`, realized +19.54%) and f004044 (realized +16.87%, agent err +3.87%) settled; f004047 (`0xf37c0c59`) voided (simulated withdraw of 500 USDG reverted for every holder); 1 baseline recorded; 15 left for the next run. Slowest: `settle venue 1/11 0xf37c0c5996503fdd2b5ccce36e659cd30393ae59 read 173.7s baselines 0.2s elapsed 174.1s`; `settle budget: 335.5s used after 2 of 11 venues, 15 rows left for the next run`; `rpc {"http_requests": 509, "rpc_calls": 11862, "retries": 0, "rate_limited": 0, "errors": 0, "wall_seconds": 273.86}`. Score: 110 allocation rows settled, net_delta +6.04% overall, +10.54% deployed. No strategy edit.
+
+Chain: nothing new.
+
+## Cycle 1998 - 2026-12-19 ~06:02-06:10 UTC - light
+
+Runner `cloud-46fcc917`, lease acquired; clone unshallowed, `main` on `origin/main` (9a3d23a, 53 min old, no collision). 06Z is not a full-cycle hour. No allocation due. Forecast ledger: 15 due; `settle --budget-seconds 200` reached 1 of 9 venues in 253 s: f003753 (`0xadcceee8`) voided (simulated withdraw of 500 USDG reverted for every holder tried); 0 settled, 1 voided, 0 baselines recorded; 14 left for the next run. Slowest: `settle venue 1/9 0xadcceee8e422050f890522fa798f8a93a4857083 read 180.7s baselines 72.2s elapsed 253.1s`. `settle budget: 253.1s used after 1 of 9 venues, 14 rows left for the next run`; `rpc {"http_requests": 375, "rpc_calls": 8769, "retries": 0, "rate_limited": 0, "errors": 0}`. Score unchanged in direction: overall net_delta +6.04%, deployed +10.54%.
+
+Chain: nothing new.
+
+## Cycle 1999 - 2026-12-19 ~07:02-07:35 UTC - full
+
+Runner `cloud-b8de1af8`, lease acquired; clone unshallowed, `main` on `origin/main` (8c2950b, 55 min old, no collision). 07Z is a full-cycle hour. No allocation due. Forecast ledger: 15 due; `settle --budget-seconds 200` reached 2 of 9 venues in 530 s: f004055 (Morpho `c845da`, baseline, realized +3.49%) settled; f004040 (`0x026df18f`) voided (exit simulation inconclusive: none of the 10 holders tried still holds enough); 2 baselines recorded; 13 left for the next run. Slowest: `settle venue 2/9 0x026df18fbd2a7639089d0a16293383ec687a5ca1 read 372.1s baselines 72.1s elapsed 529.7s`; `settle budget: 529.7s used after 2 of 9 venues, 13 rows left for the next run`; `rpc {"http_requests": 747, "rpc_calls": 17533, "retries": 0, "rate_limited": 0, "errors": 0, "wall_seconds": 439.45}`. Score: 110 allocation rows settled, net_delta +6.04% overall, +10.54% deployed.
+
+Retro `retro-2026-12-19-0715.md`: no allocation settled; agent rows f004049 (Steakhouse, -0.05 pt) and f004044 (Arcadia Senior, +3.87 pt, rate: weekly-lump timing the rule can't see). No strategy edit; `forecast_rule.py` held by E-2026-12-07-a and E-2026-12-14-a.
+
+Cost: round trip 1.8 bps Morpho, 5.6 bps vault, 6.7 bps v3 at 250 USDG, under 25 bps. Record was ~66 h old: `venues.py refresh` (329 rows, 169 s). `quote --rank-by depth --top 20 --min-depth 25000`: 0 baseline rows recorded, 57 already live, 1 skipped (Arcus HOOD 3x Long `0xe24cabdf`, advertised +3052%). Board: Morpho `aa586d` 19.88% util 0.784, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.51% util 0.87, `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.98%, Arcadia Senior 20.69%, Arcadia Debt 24.74% (blocked); v3 `0x52e65b17` 3.90%, `0x69bfaf19` 1.90%.
+
+Forecasts: 3 agent rows recorded, all by the rule: f004092 Steakhouse 1 d 2.88% (t24), f004093 Arcadia Senior 1 d 17.58% (no t24/t7 read, advert x 0.85), f004094 `0x65dc90cd` 3 d 0.15%. Every other quoted lending venue holds live agent rows at its free horizons.
+
+Opened: nothing. Bankroll fully deployed (a00113-a00115, a00117 = 1000 USDG), so no allocation and no idle row; a00113 matures ~20Z.
+
+Chain: nothing new.
+
+## Cycle 2000 - 2026-12-19 ~08:02-08:09 UTC - light
+
+Runner `cloud-3ab8e5a2`, lease acquired; clone unshallowed, `main` on `origin/main` (4e971a2, 36 min old, no collision). 08Z is not a full-cycle hour. No allocation due. Forecast ledger: 16 due; `settle --budget-seconds 200` reached 3 of 10 venues in 240 s: f004058 and f004057 (Morpho `0x9d53d5e3` markets `1efd13`, `127353`, baseline, realized +4.94% and +3.64%) settled; f004056 (market `aba3ac`) voided (free liquidity at exit 84.66 USDG under 2x250); 3 baselines recorded; 13 left for the next run. Slowest: `settle venue 3/10 ... aba3ac read 2.9s baselines 80.4s elapsed 240.0s`; baselines recording (~75 s/venue) is the time sink, not the exit read; `rpc {"http_requests": 362, "rpc_calls": 7910, "retries": 0, "rate_limited": 0, "errors": 0}`. Score: overall net_delta +6.04%, deployed +10.54%. No strategy edit.
+
+Chain: nothing new.
+
+## Cycle 2001 - 2026-12-19 ~09:02-09:15 UTC - light
+
+Runner `cloud-a267ef9c`, lease acquired; clone unshallowed, `main` on `origin/main` (18843c5, 21 min old deep-retro commit, last `cycle N:` commit 55 min old, no collision). 09Z is not a full-cycle hour. No allocation due. Forecast ledger: 13 due; `settle --budget-seconds 200` reached 1 of 7 venues in 445 s (read 372 s, baselines 73 s): `0x65dc90cd` f003968, f004033, f004039 voided (exit simulation inconclusive: no recent depositor still holds enough); 0 settled, 3 voided, 2 baselines recorded; 10 left for the next run. Score: agent beats best baseline overall (-2.29 pt, CI excludes 0).
+
+Chain: nothing new.
