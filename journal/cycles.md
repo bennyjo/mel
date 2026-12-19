@@ -39657,3 +39657,9 @@ Forecasts: 2 agent rows recorded, both by the rule: f004120 Spark 1 d 3.80% (t7)
 Opened: nothing. Bankroll fully deployed (a00113-a00115, a00117 = 1000 USDG), so no allocation and no idle row.
 
 Chain: f004068, a full-range v3 baseline on `0x5f009e07`, realized +11.75 USDG on 250 in 25 h (annualised +984,405,694%): 0.05 USDG fees, the rest the position revalued as ETH went 1437.6 -> 1561.5 USDG (+8.6%). The settle detail books that revaluation under `impermanent_loss_usdg` with a positive sign; it is price exposure, not a rate, and it dominates the v3 baseline means in the score.
+
+## Cycle 2006 - 2026-12-19 ~14:02-14:12 UTC - light
+
+Runner `cloud-44e527e5`, lease acquired; clone unshallowed, `main` on `origin/main` (f9f6af9, 45 min old, no collision). 14Z is not a full-cycle hour. No allocation due. Forecast ledger: 8 due; `settle` reached 2 of 6 venues in 265 s: f004070 (agent, Morpho `c845da`, 1 d, realized +3.50% vs forecast +3.53%, err +0.03%) settled; f004069 (`0xf37c0c59`, baseline) voided (simulated withdraw of 500 USDG reverted for every holder tried); 1 baseline recorded; 6 left for the next run (f003992 f004063 f003949 f004025 f003956 f004020). The `0xf37c0c59` read took 106 s, baselines 155 s (under the 150 s exit limit). Agent row settled, so the next full cycle owes its retro. Score: overall net_delta +6.04%, deployed +10.54%. No strategy edit.
+
+Chain: nothing new.
