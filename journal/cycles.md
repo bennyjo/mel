@@ -39619,3 +39619,9 @@ Chain: nothing new.
 Runner `cloud-3ab8e5a2`, lease acquired; clone unshallowed, `main` on `origin/main` (4e971a2, 36 min old, no collision). 08Z is not a full-cycle hour. No allocation due. Forecast ledger: 16 due; `settle --budget-seconds 200` reached 3 of 10 venues in 240 s: f004058 and f004057 (Morpho `0x9d53d5e3` markets `1efd13`, `127353`, baseline, realized +4.94% and +3.64%) settled; f004056 (market `aba3ac`) voided (free liquidity at exit 84.66 USDG under 2x250); 3 baselines recorded; 13 left for the next run. Slowest: `settle venue 3/10 ... aba3ac read 2.9s baselines 80.4s elapsed 240.0s`; baselines recording (~75 s/venue) is the time sink, not the exit read; `rpc {"http_requests": 362, "rpc_calls": 7910, "retries": 0, "rate_limited": 0, "errors": 0}`. Score: overall net_delta +6.04%, deployed +10.54%. No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2001 - 2026-12-19 ~09:02-09:15 UTC - light
+
+Runner `cloud-a267ef9c`, lease acquired; clone unshallowed, `main` on `origin/main` (18843c5, 21 min old deep-retro commit, last `cycle N:` commit 55 min old, no collision). 09Z is not a full-cycle hour. No allocation due. Forecast ledger: 13 due; `settle --budget-seconds 200` reached 1 of 7 venues in 445 s (read 372 s, baselines 73 s): `0x65dc90cd` f003968, f004033, f004039 voided (exit simulation inconclusive: no recent depositor still holds enough); 0 settled, 3 voided, 2 baselines recorded; 10 left for the next run. Score: agent beats best baseline overall (-2.29 pt, CI excludes 0).
+
+Chain: nothing new.
