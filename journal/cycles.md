@@ -39625,3 +39625,9 @@ Chain: nothing new.
 Runner `cloud-a267ef9c`, lease acquired; clone unshallowed, `main` on `origin/main` (18843c5, 21 min old deep-retro commit, last `cycle N:` commit 55 min old, no collision). 09Z is not a full-cycle hour. No allocation due. Forecast ledger: 13 due; `settle --budget-seconds 200` reached 1 of 7 venues in 445 s (read 372 s, baselines 73 s): `0x65dc90cd` f003968, f004033, f004039 voided (exit simulation inconclusive: no recent depositor still holds enough); 0 settled, 3 voided, 2 baselines recorded; 10 left for the next run. Score: agent beats best baseline overall (-2.29 pt, CI excludes 0).
 
 Chain: nothing new.
+
+## Cycle 2002 - 2026-12-19 ~10:02-10:12 UTC - light
+
+Runner `cloud-0211b6ca`, lease acquired; clone unshallowed, `main` on `origin/main` (ec94160, operator commit with the bounded exit read; last `cycle N:` commit 52 min old, no collision). 10Z is not a full-cycle hour. No allocation due. Forecast ledger: 13 due; `settle --budget-seconds 200` reached 3 of 10 venues in 232 s (reads 3-4 s each, baselines ~75 s each): f004061 (Morpho `0309c0`, baseline, realized +3.18%) and f004060 (market `66306c`, baseline, +0.00%) settled; f004062 (market `0b6969`) voided (free liquidity at exit 10.0 USDG under 2x250); 4 baselines recorded; 11 left for the next run. No agent rows settled, so no retro owed.
+
+Chain: nothing new.
