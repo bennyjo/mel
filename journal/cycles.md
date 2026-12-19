@@ -39569,3 +39569,9 @@ Forecasts: 5 agent rows recorded at 1 d (f004081-f004085: aa586d 18.58% by the d
 Opened: a00117, Morpho `aa586d`, 250 USDG, 3 d, gross 18.58% (rule), net 18.07% / 13.7 bps, entry depth 600,795 USDG. It is the only free 250 USDG (a00116 freed it) and the highest-rate exitable venue with room under the caps: Morpho contract now 500 USDG (a00115 + a00117) = max_venue_share 0.5; Arcadia Senior already holds a00114 (market cap); Arcadia Debt voided a baseline on reverted withdraws (12-18). Bankroll fully deployed (a00113-a00115, a00117 = 1000), so no idle row.
 
 Chain: nothing new.
+
+## Cycle 1994 - 2026-12-19 ~02:02-02:13 UTC - light
+
+Runner `cloud-d4c8a7b7`, lease acquired; clone unshallowed, `main` on `origin/main` (0267191, 27 min old, no collision). 02Z is not a full-cycle hour. No allocation due. Forecast ledger: 20 due; `settle --budget-seconds 200` reached 1 of 13 venues in 474 s: `0xbeefff13` f004050 voided (exit simulation inconclusive, 0 candidate holders; fifth tick running), 0 settled, 1 void, 1 baseline recorded; 19 left for the next run. Slowest: `settle venue 1/13 0xbeefff136e3684273e6aa75a1669b784b373a4fd read 401.2s baselines 72.8s elapsed 474.3s`; `settle budget: 474.3s used after 1 of 13 venues, 19 rows left for the next run`; `rpc {"http_requests": 620, "rpc_calls": 14890, "retries": 0, "rate_limited": 0, "errors": 0, "wall_seconds": 399.38}`. Score: 110 settled, net_delta +10.54% deployed.
+
+Chain: nothing new.
