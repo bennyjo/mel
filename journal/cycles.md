@@ -39669,3 +39669,9 @@ Chain: nothing new.
 Runner `cloud-992cbc32`, lease acquired; clone unshallowed, `main` on `origin/main` (5cdd644, 55 min old, no collision). 15Z is not a full-cycle hour. No allocation due. Forecast ledger: 7 due; `settle` reached 3 of 5 venues in 370 s: f003786 (Morpho `aa586d`, baseline, 7 d, +16.12%) and f004063 (`0xbeeff033`, baseline, +2.92%) settled; f003992 (`0x925f92f0`) stopped again at the 150 s exit-read limit, retry (second run in a row); 2 baselines recorded; 4 left for the next run (f003949 f004025 f003956 f004020). No agent row settled, none voided. Open allocations a00113-a00117 unchanged, none matured. No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2008 - 2026-12-19 ~16:02-16:12 UTC - light
+
+Runner `cloud-ee08373e`, lease acquired; clone unshallowed, `main` on `origin/main` (da5b940, 53 min old, no collision). 16Z is not a full-cycle hour. No allocation due. Forecast ledger: 6 due; `settle` reached 3 of 4 venues in 406 s: f003789 (Morpho `919a9b`, baseline, 7 d, +3.86%) settled; f003949 and f004025 (`0xd42174d3`, baseline) voided, simulated withdraw of 500 USDG reverted for every holder tried; f003992 (`0x925f92f0`) stopped at the 150 s exit-read limit a third run in a row, retry; 3 baselines recorded; 2 left (f003956 f004020, `0x37788ff0`). No agent row settled, no retro owed. Score unchanged: overall net_delta +6.04%, deployed +10.54%. No strategy edit.
+
+Chain: nothing new.
