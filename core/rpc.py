@@ -33,6 +33,7 @@ Usage:
 from __future__ import annotations
 
 import atexit
+import contextlib
 import json
 import os
 import random
@@ -72,6 +73,11 @@ GAP_DECAY = 0.93        # per clean request
 
 class RpcError(Exception):
     """A JSON-RPC error the client will not retry."""
+
+
+class TimeUp(RpcError):
+    """The caller's `time_limit` ran out before the read finished. It says
+    nothing about the chain: not a revert, not an answer."""
 
 
 class RateLimited(Exception):
@@ -203,6 +209,46 @@ def forbid_network(reason: str = "this command is declared offline") -> None:
     _forbidden = reason
 
 
+class _Limit:
+    def __init__(self, seconds: float, clock) -> None:
+        self.seconds, self.clock = seconds, clock
+        self.until = clock() + seconds
+        self.cut = False        # True once a request was refused for time
+
+    def left(self, ahead: float = 0.0) -> float:
+        """Seconds left after waiting `ahead` more; `TimeUp` when none are."""
+        left = self.until - self.clock() - ahead
+        if left <= 0:
+            self.cut = True
+            raise TimeUp(f"stopped at its {self.seconds:.0f} s time limit")
+        return left
+
+
+_limit: _Limit | None = None
+
+
+@contextlib.contextmanager
+def time_limit(seconds: float, clock=time.monotonic):
+    """Bound every request made inside the `with` block by one deadline. Past
+    it, or when a pacing or backoff wait would cross it, a request raises
+    `TimeUp` instead of being sent. The check sits here because one read can
+    be hundreds of requests deep in a log scan, and one request can retry for
+    minutes. Yields the limit; its `cut` says whether it stopped anything."""
+    global _limit
+    outer, _limit = _limit, _Limit(seconds, clock)
+    try:
+        yield _limit
+    finally:
+        _limit = outer
+
+
+def _wait(seconds: float) -> None:
+    """Sleep, unless the time limit would pass first."""
+    if _limit:
+        _limit.left(seconds)
+    time.sleep(seconds)
+
+
 def _post(body: object) -> object:
     """One HTTP POST, with the pacing and backoff the public endpoint needs."""
     global _last_request_at, _min_gap
@@ -228,10 +274,13 @@ def _post(body: object) -> object:
         with _lock:  # one request in flight, always
             gap = _min_gap - (time.time() - _last_request_at)
             if gap > 0:
-                time.sleep(gap)
+                _wait(gap)
+            # At least a second, so a nearly spent limit still sends a request
+            # that can be answered.
+            timeout = min(TIMEOUT, max(1.0, _limit.left())) if _limit else TIMEOUT
             start = time.time()
             try:
-                with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+                with urllib.request.urlopen(request, timeout=timeout) as response:
                     raw = response.read()
                 status = 200
             except urllib.error.HTTPError as exc:
@@ -273,7 +322,7 @@ def _post(body: object) -> object:
 
         STATS.retries += 1
         if attempt < MAX_ATTEMPTS - 1:
-            time.sleep(min(MAX_BACKOFF, delay) * random.uniform(0.7, 1.3))
+            _wait(min(MAX_BACKOFF, delay) * random.uniform(0.7, 1.3))
             delay *= 2
 
     STATS.errors += 1

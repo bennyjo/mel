@@ -12,6 +12,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
 from core import rpc
+from core.tests.fake_endpoint import SlowEndpoint
 
 
 class TestEndpointLabel(unittest.TestCase):
@@ -42,6 +43,34 @@ class TestEndpointLabel(unittest.TestCase):
             text = log.read_text()
         self.assertNotIn("SECRET-KEY", text)
         self.assertEqual(json.loads(text)["endpoint"], "custom")
+
+
+class TestTimeLimit(unittest.TestCase):
+    """One read can be hundreds of requests, and one request can retry for
+    minutes, so the limit is checked at each request and each wait."""
+
+    def test_a_scan_stops_at_the_limit_and_says_it_was_cut(self):
+        with SlowEndpoint(20).serving() as end:
+            with self.assertRaises(rpc.TimeUp), rpc.time_limit(100, end.clock) as limit:
+                rpc.scan_logs(1, 10_000_000, "0x" + "a" * 40, span=10_000)
+        self.assertTrue(limit.cut)
+        self.assertEqual(end.requests, 5)
+
+    def test_a_throttled_request_does_not_back_off_past_the_limit(self):
+        with SlowEndpoint(1, throttled=True).serving() as end:
+            with self.assertRaises(rpc.TimeUp), rpc.time_limit(10, end.clock):
+                rpc.block_number()
+        # A request sent just inside the limit may still finish; no wait crosses it.
+        self.assertLessEqual(end.now, 10 + end.seconds)
+
+    def test_a_read_inside_the_limit_is_untouched_and_the_limit_ends_with_its_block(self):
+        with SlowEndpoint(20).serving() as end:
+            with rpc.time_limit(100, end.clock) as limit:
+                rpc.block_number()
+            self.assertFalse(limit.cut)
+            for _ in range(10):         # 200 s more, with no limit set
+                rpc.block_number()
+        self.assertEqual(end.requests, 11)
 
 
 if __name__ == "__main__":
