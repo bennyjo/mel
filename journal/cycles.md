@@ -39599,3 +39599,17 @@ Chain: nothing new.
 Runner `cloud-46fcc917`, lease acquired; clone unshallowed, `main` on `origin/main` (9a3d23a, 53 min old, no collision). 06Z is not a full-cycle hour. No allocation due. Forecast ledger: 15 due; `settle --budget-seconds 200` reached 1 of 9 venues in 253 s: f003753 (`0xadcceee8`) voided (simulated withdraw of 500 USDG reverted for every holder tried); 0 settled, 1 voided, 0 baselines recorded; 14 left for the next run. Slowest: `settle venue 1/9 0xadcceee8e422050f890522fa798f8a93a4857083 read 180.7s baselines 72.2s elapsed 253.1s`. `settle budget: 253.1s used after 1 of 9 venues, 14 rows left for the next run`; `rpc {"http_requests": 375, "rpc_calls": 8769, "retries": 0, "rate_limited": 0, "errors": 0}`. Score unchanged in direction: overall net_delta +6.04%, deployed +10.54%.
 
 Chain: nothing new.
+
+## Cycle 1999 - 2026-12-19 ~07:02-07:35 UTC - full
+
+Runner `cloud-b8de1af8`, lease acquired; clone unshallowed, `main` on `origin/main` (8c2950b, 55 min old, no collision). 07Z is a full-cycle hour. No allocation due. Forecast ledger: 15 due; `settle --budget-seconds 200` reached 2 of 9 venues in 530 s: f004055 (Morpho `c845da`, baseline, realized +3.49%) settled; f004040 (`0x026df18f`) voided (exit simulation inconclusive: none of the 10 holders tried still holds enough); 2 baselines recorded; 13 left for the next run. Slowest: `settle venue 2/9 0x026df18fbd2a7639089d0a16293383ec687a5ca1 read 372.1s baselines 72.1s elapsed 529.7s`; `settle budget: 529.7s used after 2 of 9 venues, 13 rows left for the next run`; `rpc {"http_requests": 747, "rpc_calls": 17533, "retries": 0, "rate_limited": 0, "errors": 0, "wall_seconds": 439.45}`. Score: 110 allocation rows settled, net_delta +6.04% overall, +10.54% deployed.
+
+Retro `retro-2026-12-19-0715.md`: no allocation settled; agent rows f004049 (Steakhouse, -0.05 pt) and f004044 (Arcadia Senior, +3.87 pt, rate: weekly-lump timing the rule can't see). No strategy edit; `forecast_rule.py` held by E-2026-12-07-a and E-2026-12-14-a.
+
+Cost: round trip 1.8 bps Morpho, 5.6 bps vault, 6.7 bps v3 at 250 USDG, under 25 bps. Record was ~66 h old: `venues.py refresh` (329 rows, 169 s). `quote --rank-by depth --top 20 --min-depth 25000`: 0 baseline rows recorded, 57 already live, 1 skipped (Arcus HOOD 3x Long `0xe24cabdf`, advertised +3052%). Board: Morpho `aa586d` 19.88% util 0.784, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.51% util 0.87, `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.98%, Arcadia Senior 20.69%, Arcadia Debt 24.74% (blocked); v3 `0x52e65b17` 3.90%, `0x69bfaf19` 1.90%.
+
+Forecasts: 3 agent rows recorded, all by the rule: f004092 Steakhouse 1 d 2.88% (t24), f004093 Arcadia Senior 1 d 17.58% (no t24/t7 read, advert x 0.85), f004094 `0x65dc90cd` 3 d 0.15%. Every other quoted lending venue holds live agent rows at its free horizons.
+
+Opened: nothing. Bankroll fully deployed (a00113-a00115, a00117 = 1000 USDG), so no allocation and no idle row; a00113 matures ~20Z.
+
+Chain: nothing new.
