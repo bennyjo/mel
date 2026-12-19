@@ -39643,3 +39643,17 @@ Chain: nothing new.
 Runner `cloud-917b490c`, lease acquired; clone unshallowed, `main` on `origin/main` (af618de, 55 min old, no collision). 12Z is not a full-cycle hour. No allocation due. Forecast ledger: 13 due; `settle` reached 5 of 10 venues in 243 s (reads 2.5-3.8 s each, baselines ~75 s on the Morpho venues): 6 rows settled (f003780, f003777, f004067 Morpho baseline, +0.10%, +3.18%, +3.86%; f003778, f003779, f004066 vault baseline, lump-sum accruals on `0x9b050cb1` and `0x69bfaf19`, realized rates meaningless as annualised), 0 voided, 7 baselines recorded; 7 left for the next run (f003992 f004065 f004063 f003949 f004025 f003956 f004020). Slowest read 3.8 s, nothing near the 150 s limit. No agent rows settled, so no retro owed. Score unchanged in shape: overall net_delta +6.04%, deployed +10.54%.
 
 Chain: nothing new.
+
+## Cycle 2005 - 2026-12-19 ~13:02-13:25 UTC - full
+
+Runner `cloud-7b2e2649`, lease acquired; clone unshallowed, `main` on `origin/main` (1050f62, 55 min old, no collision). No allocation due. Forecast ledger: 8 due; `settle` reached 3 of 6 venues in 315 s: f004068 (v3 `0x5f009e07`, baseline) and f004065 (Spark, baseline, +3.81%) settled; f003992 (`0x925f92f0`) stopped at the 150 s exit-read limit, retry; 2 baselines recorded; 5 left (f004063 f003949 f004025 f003956 f004020). Score: overall net_delta +6.04%, deployed +10.54%; agent beats best baseline overall -2.29 pt [-3.94, -0.63].
+
+Retro `retro-2026-12-19-1315.md`: agent row f004030 (Spark 1 d, 3.80% vs 3.80%). No strategy edit.
+
+Cost: round trip 1.8 bps Morpho, 5.6 bps vault, 6.7 bps v3, under 25 bps. Record 6 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baseline rows recorded, 57 already live, Arcus 3x Long `0xe24cabdf` skipped (advertised +3052%). Board unchanged in shape: Morpho `aa586d` 19.78% util 0.784, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.53%, `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.97%, Arcadia Senior 20.69%.
+
+Forecasts: 2 agent rows recorded, both by the rule: f004120 Spark 1 d 3.80% (t7), f004121 `0x65dc90cd` 1 d 0.15% (t7). Every other filtered lending venue holds live agent rows at all three horizons.
+
+Opened: nothing. Bankroll fully deployed (a00113-a00115, a00117 = 1000 USDG), so no allocation and no idle row.
+
+Chain: f004068, a full-range v3 baseline on `0x5f009e07`, realized +11.75 USDG on 250 in 25 h (annualised +984,405,694%): 0.05 USDG fees, the rest the position revalued as ETH went 1437.6 -> 1561.5 USDG (+8.6%). The settle detail books that revaluation under `impermanent_loss_usdg` with a positive sign; it is price exposure, not a rate, and it dominates the v3 baseline means in the score.
