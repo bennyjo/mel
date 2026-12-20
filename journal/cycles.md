@@ -39741,3 +39741,9 @@ Chain: nothing new.
 Runner `cloud-796015c7`, lease acquired; clone unshallowed, `main` on `origin/main` (72b6067, 49 min old, no collision). 02Z is not a full-cycle hour. No allocation due. Forecast ledger: 6 due on 5 Morpho venues; `settle` reached 5 of 5 in 86 s: f004078 (baseline), f004081-f004085 (agent, 1 d) settled, none voided; 1 baseline recorded. Agent rows landed within 0.02 pt of realized on the four flat markets (`127353`, `0309c0`, `919a9b`, `1efd13`); f004081 (`aa586d`) realized +20.79% against the rule's +22.99%, a 2.21 pt overshoot on a high-rate market, to be covered by the next full cycle's forecast paragraph. Score: overall net_delta +5.98%, deployed +10.37%, unchanged. No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2017 - 2026-12-20 ~04:02-04:11 UTC - light
+
+Runner `cloud-78006f12`, lease acquired; clone unshallowed, `main` on `origin/main` (d38d0f8, 57 min old, no collision). 04Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; `settle` read 2 of 3 venues in 384.7 s (past its 240 s budget): f003828 (`0xf37c0c59`, baseline, 7 d) voided, not exitable (simulated 500 USDG withdraw reverted for every holder tried); f003829 (`0x026df18f`, baseline, 7 d) hit the 150 s exit-read limit and stays retry; f004086 (`0xbeefff13`, baseline, 1 d) left for the next run; 1 baseline recorded. No agent row settled. Score: overall net_delta +5.98%, deployed +10.37%, unchanged. No strategy edit.
+
+Chain: nothing new.
