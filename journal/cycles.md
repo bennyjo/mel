@@ -39753,3 +39753,17 @@ Chain: nothing new.
 Runner `cloud-1c1e06fb`, lease acquired; clone unshallowed, `main` on `origin/main` (5e9f2b1, 55 min old, no collision). 06Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; `settle` read 2 of 3 venues in 240 s: f003830 (`0x5f009e07`, baseline, 7 d) settled; f003829 (`0x026df18f`, baseline, 7 d) hit the 150 s exit-read limit again, stays retry (second run running, no void yet); f004086 (`0xbeefff13`, baseline, 1 d) deferred, run out of budget; 1 baseline recorded. No agent row settled. Score: overall net_delta +5.98%, deployed +10.37%, unchanged. No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2019 - 2026-12-20 ~07:02-07:25 UTC - full
+
+Runner `cloud-c6cb4d69`, lease acquired; clone unshallowed, `main` on `origin/main` (2bfd1e0, 55 min old, no collision). 07Z is a full-cycle hour. No allocation due. Forecast ledger: 2 due; batch `settle` read 1 of 2 venues in 240.7 s: f003829 (`0x026df18f`, baseline, 7 d) hit the 150 s exit-read limit again (read 149.9 s, third run), retry; f004086 (`0xbeefff13`, baseline, 1 d) deferred with 90 s left (third run left behind), so per the 2026-12-16 note it got `settle --id`: read 150.0 s, stopped at the limit, retry. No row settled or voided by `settle`; 0 baselines recorded. Slowest line: `0x026df18f read 149.9s`; budget line `240.7s used after 1 of 2 venues, 1 rows left`; no read over 150 s. Score: overall net_delta +5.98%, deployed +10.37%, unchanged.
+
+Retro `retro-2026-12-20-0715.md`: no allocation settled; agent rows f004081-f004085 (settled in cycle 2016). Four flat Morpho markets within 0.02 pt; f004081 (`aa586d`) was an **undershoot** (forecast 18.58%, realized 20.79%), not the overshoot cycle 2016 logged: borrow grew and utilization rose 0.785 -> 0.884, so the rule's x0.93 below-target decay lost to spot. Evidence for the deep retro; no edit (E-2026-12-07-a and E-2026-12-14-a hold `strategy/forecast_rule.py`).
+
+Cost: round trip 1.7 bps Morpho, 5.5 bps vault, 6.6 bps v3 (at 50 USDG), under 25 bps. Record 24 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, Arcus 3x Long `0xe24cabdf` skipped (advertised +3052%). Board: Morpho `aa586d` 22.78% (util 0.851), `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.55% (util 0.878), `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.94%, Arcadia Senior 20.69%.
+
+Forecasts: 5 agent rows recorded at 1 d by the rule, the only free horizons: f004141 `919a9b` 3.86%, f004142 `1efd13` 4.96%, f004143 `0309c0` 3.18%, f004144 `aa586d` 21.19% (spot 22.78% x0.93, util under target), f004145 `127353` 3.65%. Every other filtered venue holds live agent rows at all three horizons.
+
+Allocation: none. Bankroll fully deployed (a00114, a00115, a00117, a00118 = 1000 USDG), no idle row; next maturity a00114 in ~1.5 d.
+
+Chain: nothing new.
