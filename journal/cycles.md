@@ -39747,3 +39747,9 @@ Chain: nothing new.
 Runner `cloud-78006f12`, lease acquired; clone unshallowed, `main` on `origin/main` (d38d0f8, 57 min old, no collision). 04Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; `settle` read 2 of 3 venues in 384.7 s (past its 240 s budget): f003828 (`0xf37c0c59`, baseline, 7 d) voided, not exitable (simulated 500 USDG withdraw reverted for every holder tried); f003829 (`0x026df18f`, baseline, 7 d) hit the 150 s exit-read limit and stays retry; f004086 (`0xbeefff13`, baseline, 1 d) left for the next run; 1 baseline recorded. No agent row settled. Score: overall net_delta +5.98%, deployed +10.37%, unchanged. No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2018 - 2026-12-20 ~06:02-06:09 UTC - light
+
+Runner `cloud-1c1e06fb`, lease acquired; clone unshallowed, `main` on `origin/main` (5e9f2b1, 55 min old, no collision). 06Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due; `settle` read 2 of 3 venues in 240 s: f003830 (`0x5f009e07`, baseline, 7 d) settled; f003829 (`0x026df18f`, baseline, 7 d) hit the 150 s exit-read limit again, stays retry (second run running, no void yet); f004086 (`0xbeefff13`, baseline, 1 d) deferred, run out of budget; 1 baseline recorded. No agent row settled. Score: overall net_delta +5.98%, deployed +10.37%, unchanged. No strategy edit.
+
+Chain: nothing new.
