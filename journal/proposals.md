@@ -49,6 +49,11 @@ supports it. See operator note 2026-11-25.
   Above-target row: `f003508` (1 d) opened at util 0.936 off a 0.99 pin, spot
   111.3%, realized +61.7%, -49.6 pts (t7d 42.7% nearest). Outside
   `E-2026-12-07-a`'s util < 0.90 key; waits on its verdict. (DEEP-2026-12-08)
+  Other sign under the x0.93 rule: `f004007` (3 d) 18.62% vs +20.23%, +1.61
+  pts, and `f004081` (1 d) 18.58% vs +20.79%, +2.21 pts; spot missed by only
+  +0.21 and +0.81. Both entered at util 0.77-0.785 with the rate rising (11.84%
+  at util 0.56 earlier). Candidate: x0.93 only when rate_at_target fell since
+  the prior quote. Rerank after `E-2026-12-07-a` closes 2026-12-21. (DEEP-2026-12-20)
 - Arcadia Senior 0xa5e1e1f9 lumpy-vault 1 d fallback. Row `f002898` (1 d).
   Miss: forecast 42.49%, realized 21.15%, -21.34 pts. Mechanism: with no
   trailing-24h read the rule falls back to t7d, which carries the vault's
