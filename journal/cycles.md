@@ -39721,3 +39721,17 @@ Chain: nothing new.
 Runner `cloud-331d32ce`, lease acquired; clone unshallowed, `main` on `origin/main` (2707e84, 57 min old, no collision). 23Z is not a full-cycle hour. No allocation due. Forecast ledger: 1 due; f004073 (`0x925f92f0`, baseline, 1 d) hit the 150 s exit-read limit again and was voided as inconclusive, past 6 h (read 150.9 s, elapsed 300.3 s); 1 baseline recorded. No agent row settled. Score: overall net_delta +5.98%, deployed +10.37%, unchanged. a00113's retro is still owed to the 01Z full cycle; 250 USDG stays undeployed until then.
 
 Chain: nothing new.
+
+## Cycle 2015 - 2026-12-20 ~01:02-01:20 UTC - full
+
+Runner `cloud-bbfbe403`, lease acquired; clone unshallowed, `main` on `origin/main` (20c5c9c, 115 min old, no collision). 01Z is a full-cycle hour. No allocation due; forecast ledger 0 of 112 open rows due, nothing settled, voided or recorded by `settle` (no `settle budget` line). Score: overall net_delta +5.98%, deployed +10.37%, unchanged.
+
+Retro `retro-2026-12-20-0115.md` for a00113 (settled in light cycle 2012): vault `0xbeeff033` 7 d, ~2.95% gross vs 3.21% forecast, net 2.42% vs 2.65%; a rate miss from deposit dilution, cost right. No agent forecast row settled since the last retro. No strategy edit (experiments E-2026-12-07-a and E-2026-12-14-a still hold `strategy/forecast_rule.py`).
+
+Cost: round trip 1.8 bps Morpho, 5.6 bps vault, 6.7 bps v3 (at 50 USDG), under 25 bps. Record ~18 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, Arcus 3x Long `0xe24cabdf` skipped (advertised +3052%). Board: Morpho `aa586d` 24.49%, `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.49% (util 0.869), `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.95%, Arcadia Senior 20.69%, Arcadia Debt 22.65%.
+
+Forecasts: none recorded; every filtered lending venue already holds live agent rows at all three horizons.
+
+Opened a00118: Spark Savings `0xde770c84`, 250 USDG, 7 d, gross 3.80% by the rule (no trailing-day read, trailing week 3.80%), forecast net 6.04 bps. Morpho is at the 0.5 venue share (a00115, a00117) and Arcadia Senior holds a00114, so Spark was the best vault left; Steakhouse's trailing day (~2.9%) does not clear 5 bps at 7 d. Bankroll fully deployed (a00114, a00115, a00117, a00118 = 1000 USDG), no idle row.
+
+Chain: nothing new.
