@@ -39779,3 +39779,9 @@ Chain: nothing new.
 Runner `cloud-40c32b70`, lease acquired; clone unshallowed, `main` on `origin/main` (f0d89c0, 20 min old, not a `cycle N:` commit, no collision). 09Z is not a full-cycle hour. No allocation due. Forecast ledger: 8 due on 6 venues; `settle` read 3 of 6 venues in 240.0 s: f004095 (`1efd13`, baseline) and f004096 (`127353`, baseline) settled; f004097 (`aba3ac`, baseline) voided, not exitable (free liquidity 84.7 USDG under 2.0 x 250); 3 baselines recorded. f003833 and f004098 deferred (13 s left), f003829, f004091, f004086 left; 5 rows left for the next run. No agent row settled. Retro still owed to the next full cycle (agent rows f004007-f004013 etc.). Score: overall net_delta +5.98%, deployed +10.37%, unchanged. No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2022 - 2026-12-20 ~10:02-10:08 UTC - light
+
+Runner `cloud-e61dfbdc`, lease acquired; clone unshallowed, `main` on `origin/main` (a9d3055, 55 min old, no collision). 10Z is not a full-cycle hour. No allocation due. Forecast ledger: 6 due on 3 venues; `settle` read 1 of 3 venues in 240.2 s: `0x65dc90cd` (f003833 agent 7 d, f003836 baseline 7 d, f004098 baseline 1 d) hit the 150 s exit-read limit (read 150.6 s), all three stay retry; `0x026df18f` (f003829, f004091) deferred, 89 s left; f004086 left. 0 settled, 0 voided, 0 baselines recorded; 3 rows left for the next run. Slowest line: `0x65dc90cd read 150.6s`; no read over 150 s by more than one request. Score: overall net_delta +5.98%, deployed +10.37%, unchanged. No strategy edit.
+
+Chain: nothing new.
