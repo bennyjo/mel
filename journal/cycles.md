@@ -39841,3 +39841,17 @@ Chain: nothing new.
 Runner `cloud-df038250`, lease acquired; clone unshallowed, `main` on `origin/main` (0750a47). 18Z is not a full-cycle hour. No allocation due. Forecast ledger: 8 due; `settle` read 4 of 8 venues in 335.9 s: f004037, f004036 and f003853 (baselines) settled; f004121 (agent, `65dc90`) retried again at the 150 s exit-read limit; 3 baselines recorded; 4 rows left (f004122, f003842, f004091, f004086). Budget overrun from `0xde770c84` baselines (156 s). Score: overall net_delta +5.98%, unchanged. No retro, no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2031 - 2026-12-20 ~19:02-19:40 UTC - full
+
+Runner `cloud-6d94fbcf`, lease acquired; clone unshallowed, `main` on `origin/main` (f32a679, 54 min old, no collision). 19Z is a full-cycle hour. No allocation due. Forecast ledger: 7 due on 6 venues; `settle` read 2 of 6 in 306.6 s: f004130 (baseline, Arcadia Senior 1 d, realized +15.38%) settled; f004121 (agent, `65dc90`) retried again at the 150 s exit-read limit (sixth tick); 1 baseline recorded; 5 rows left (f004122, f003842, f004041, f004091, f004086). Slowest line: `0x65dc90cd read 150.8s baselines -`; largest baselines `0xa5e1e1f9 read 3.6s baselines 151.8s`; budget line `306.6s used after 2 of 6 venues, 5 rows left for the next run`; rpc 458 requests, 0 retries. No read over 150 s by more than one request. Score: overall net_delta +5.98%, deployed +10.37%, unchanged.
+
+Retro `retro-2026-12-20-1915.md`: no allocation settled; f003846 (`aa586d` 7 d) realized 1.37 pt above the x0.93-decayed forecast (rate; util re-tightened), f003845 voided not exitable. No edit: E-2026-12-07-a and E-2026-12-14-a hold `strategy/forecast_rule.py`.
+
+Cost: round trip 1.7 bps Morpho, 5.5 bps vault, 6.6 bps v3 (at 50 USDG), under 25 bps. Record 36 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000` (199 s): 0 baselines recorded, 57 already live, Arcus 3x Long `0xe24cabdf` skipped (advertised +3052%). Board: Morpho `aa586d` 16.25% (util 0.708), `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.55%, `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.93%, Arcadia Senior 20.69%, Arcadia Debt `f37c0c59` 22.60%.
+
+Forecasts: 7 agent rows at the only free horizons: f004184 `aa586d` 7 d 15.11% (spot x0.93, util under target), f004185 `919a9b` 7 d 3.86%, f004186/f004187 Spark 1 d/3 d 3.80%, f004188/f004189 Steakhouse 3 d/7 d 2.87%, f004190 `f37c0c59` 7 d 25.20%. Input slips: I fed the rule t24/t7 from the newest baseline rows, not the live quote. Spark's live t24 read 3.76% (0.04 pt off, small). `f37c0c59` is worse: the baseline row had no t24 so I used t7 25.20%, but the live quote read t24 19.69%, which the rule would have used; the row is 5.5 pt over the rule. Not an override; recorded rows are not revised. Second cycle running with this slip (f004169 in 2025): next cycle work rule inputs from the live quote line, not the baseline record. Skipped `0x65dc90cd` 7 d (t7 0.15%: its exit reads hit the 150 s limit every tick and an agent row there goes first in the settle order), and the vaults with no rate in the quote (`beeff039`, `026df18f`, `d42174d3`, `beefff13`: rule returns None).
+
+Allocation: none. Bankroll fully deployed (a00114, a00115, a00117, a00118 = 1000 USDG), no idle row; next maturity a00114 in ~1.0 d.
+
+Chain: nothing new.
