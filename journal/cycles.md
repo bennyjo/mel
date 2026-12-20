@@ -39829,3 +39829,9 @@ Chain: nothing new.
 Runner `cloud-0c3c0cfa`, lease acquired; clone unshallowed, `main` on `origin/main` (77d1c2a). 16Z is not a full-cycle hour. No allocation due. Forecast ledger: 9 due on 9 venues; `settle` read 3 of 9 in 397.3 s: f004034 (baseline, 3 d, +3.18%) and f004124 (baseline, 1 d, +2.90%) settled; f004121 (agent, `65dc90`) retried again at the 150 s exit-read limit; 2 baselines recorded; 6 rows left (f003854, f003853, f004122, f003842, f004091, f004086). Budget overrun to 397 s from `0xbeeff033` baselines (165.6 s). Score: overall net_delta +5.98%, deployed +10.37%, unchanged. No retro, no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2029 - 2026-12-20 ~17:02-17:12 UTC - light
+
+Runner `cloud-ce1831a0`, lease acquired; clone unshallowed, `main` on `origin/main` (e45ad7c). 17Z is not a full-cycle hour. No allocation due. Forecast ledger: 8 due; `settle` read 2 of 7 venues in 304.7 s: f003854 (baseline, 7 d) and f004126 (baseline, 1 d) voided, not exitable (500 USDG withdraw reverted for every holder, `0xd42174d3`); f004121 (agent, `65dc90`) retried again at the 150 s exit-read limit; 2 baselines recorded; 5 rows left (f003853, f004122, f003842, f004091, f004086). Budget overrun from `0xd42174d3` baselines (148 s). No retro, no strategy edit.
+
+Chain: nothing new.
