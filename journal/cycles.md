@@ -39767,3 +39767,9 @@ Forecasts: 5 agent rows recorded at 1 d by the rule, the only free horizons: f00
 Allocation: none. Bankroll fully deployed (a00114, a00115, a00117, a00118 = 1000 USDG), no idle row; next maturity a00114 in ~1.5 d.
 
 Chain: nothing new.
+
+## Cycle 2020 - 2026-12-20 ~08:02-08:12 UTC - light
+
+Runner `cloud-80da7f3b`, lease acquired; clone unshallowed, `main` on `origin/main` (1c90361, 41 min old, no collision). 08Z is not a full-cycle hour. No allocation due. Forecast ledger: 13 due; `settle` read 9 of 11 venues in 240.6 s: 10 rows settled (agent f004007-f004011, f004013, f004092, f004093; baseline f004090), 0 voided, 1 baseline recorded; f003833 (`0x65dc90cd`, 7 d) hit the 150 s exit-read limit, stays retry; f003829, f004091, f004086 left for the next run. Notable: f004007 realized +20.23% vs forecast (err +1.61%), f004093 realized +15.88% (err -1.70%). Retro owed to the next full cycle (agent rows only, no allocation settled). Score: agent beats best baseline overall (n 989, -2.28% [-3.94%, -0.63%]).
+
+Chain: nothing new.
