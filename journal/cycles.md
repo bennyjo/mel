@@ -40005,3 +40005,19 @@ Chain: nothing new.
 Runner `cloud-a1eb5b2c`, lease acquired; clone unshallowed, `main` on `origin/main` (3aaacee, 54 min old, no collision). 18Z is not a full-cycle hour. No allocation due. Forecast ledger: 2 due on 2 venues; `settle` voided f004178 (baseline, `0xd42174d3` 1 d, simulated withdraw reverted for every holder tried: not exitable at the horizon, mechanical, no capital) with `read 6.9s baselines 167.7s`; f004174 (baseline, `0x65dc90cd` 1 d) deferred again, 65 s left, stays open (now 3 runs). 1 baseline recorded. rpc 339 requests, 0 retries. Score: overall net_delta +5.98%, deployed +10.37%. No retro owed, no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2053 - 2026-12-21 ~19:02-19:35 UTC - full
+
+Runner `cloud-6a6582bb`, lease acquired; clone unshallowed, `main` on `origin/main` (4fe2822, 55 min old, no collision). 19Z is a full-cycle hour.
+
+Settle: nothing due at start; a00114 (Arcadia Senior `0xa5e1e1f9`, 7 d, 250 USDG) came due at ~19:25 and settled after the quote: 168.0 h, gross 0.8449, exit 0.0112, realized **18.58% net vs 6.95% forecast** (rate miss upward: the tranche re-priced from 7.55% to ~20% inside the week). Forecast ledger: f004174 (baseline, `0x65dc90cd` 1 d) had been deferred on three ticks, so per the 2026-12-16 note ran `settle --id f004174`: `read 150.7s baselines - elapsed 150.8s`, retry, inconclusive at the 150 s limit (the read stopped at the limit, not past it by more than one request). Then the batch: f004183 (baseline, Arcadia Senior 1 d, realized +19.45%) and f004076 (baseline, `0xbeeff039` 3 d, +0.00%) settled, mechanical, no capital; slowest venue `0xbeeff039` `read 4.4s baselines 170.6s elapsed 337.7s`; `settle budget: 337.7s used after 2 of 4 venues, 2 rows left for the next run` (f004075, f004174). 2 baselines recorded. rpc 474 requests, 1 retry. Score: overall net_delta +6.03% (was +5.98%), deployed +10.39%.
+
+Retro `retro-2026-12-21-1930.md`: a00114 (rate, upward, unforeseeable re-price) and agent rows f004169, f004168, f003896 (settled in cycle 2048). f004169 Arcadia 1 d was 1.84 pt high, recorded at the 0.20 cap over a 19.73% week. No edit: E-2026-12-14-a holds `strategy/forecast_rule.py`.
+
+Cost: round trip 1.7 bps Morpho, 5.3 bps vault, 6.4 bps v3, under 25 bps. Record 60 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, Arcus 3x Long `0xe24cabdf` skipped (advertised +3052%). Board: Morpho `aa586d` 13.48% (util 0.648, still falling from 0.655 at 13Z), `1efd13` 4.95%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.56% (util 0.882), `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.91%, Arcadia Debt `f37c0c59` 21.41% (blocked); v3 `0x52e65b17` 8.69%, `0x69bfaf19` 16.55%.
+
+Forecasts: 3 agent rows recorded, each the rule's number: f004234 (`c845da` 7 d, 3.56%, advert), f004235 (Arcadia Senior 1 d, 19.53%, trailing week under the 0.20 cap), f004236 (Steakhouse 1 d, 2.95%, trailing day). Every other horizon on the quoted lending venues holds a live agent row; skipped `f37c0c59` (blocked) and the no-rate vaults (rule returns None).
+
+Allocation: opened **a00119**, Arcadia Senior `0xa5e1e1f9`, 250 USDG, 7 d, gross 19.53% (forecast net 18.87%, 33.2 bps), the trailing week per the rule and the playbook's never-above-the-week line; exit simulation passed. Break-even at 7 d is 2.8%. Bankroll fully deployed again (a00115, a00117, a00118, a00119 = 1000 USDG), no idle row. `aa586d` would rule at 12.54% (spot x0.93) but a00117 already holds the 250 USDG market cap there.
+
+Chain: nothing new.
