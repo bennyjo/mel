@@ -39879,3 +39879,17 @@ Chain: nothing new.
 Runner `cloud-83544324`, lease acquired; clone unshallowed, `main` on `origin/main` (c9b13ff, 55 min old, no collision). 23Z is not a full-cycle hour. No allocation due. Forecast ledger: 4 due on 3 venues; `settle` read 1 of 3 venues in 297.1 s: f003842 (baseline, `0x00533333`, 7 d) voided inconclusive at the 150 s exit-read limit; 0 baselines recorded; 3 rows left (f004041, f004091, f004086). Slowest line: `0x00533333 read 150.4s baselines 146.6s`; budget line `297.1s used after 1 of 3 venues, 3 rows left for the next run`; rpc 454 requests, 0 retries. Score: overall net_delta +5.98%, unchanged. No retro, no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2036 - 2026-12-21 ~01:02-01:35 UTC - full
+
+Runner `cloud-bf4f331a`, lease acquired; clone unshallowed, `main` on `origin/main` (74b282b, 56 min old, a no-op commit; newest `cycle N:` commit a7dbbf7 is 2 h old, no collision). 01Z is a full-cycle hour. No allocation due. Forecast ledger: 5 due on 4 venues; batch `settle` read 2 of 4 in 240.3 s: f004052 (baseline, `9d53d5e3`/`1efd13` 3 d, realized +4.94%) settled; f004137 (baseline, `0x925f92f0` 1 d) retried at the 150 s exit-read limit; f004041/f004091 (`0x026df18f`) deferred (11 s left); 1 baseline recorded; 3 rows left. f004041 had been left on four ticks running, so per the 2026-12-16 note I ran `settle --id f004041`: voided inconclusive at the 150 s limit (`0x026df18f read 150.2s baselines 147.9s elapsed 298.3s`), 1 baseline recorded. Slowest batch line: `0x925f92f0 read 150.0s baselines -`; budget line `240.3s used after 2 of 4 venues, 3 rows left for the next run`; rpc 364 requests, 0 retries. No read over 150 s by more than one request. Rows left now: f004137, f004091, f004086. Score: overall net_delta +5.98%, deployed +10.37%, unchanged.
+
+Retro `retro-2026-12-21-0115.md`: no allocation settled; agent rows f004045 (Arcadia Senior 3 d, +3.14 pt under realized: rate, trailing-week anchor lagged a re-price, advert/haircut were closer) and f004132 (`c845da` 1 d, -0.01 pt) settled; f004048/f004133 void not exitable on `f37c0c59`, f004121 void inconclusive. No edit: E-2026-12-07-a and E-2026-12-14-a hold `strategy/forecast_rule.py`.
+
+Cost: round trip 1.7 bps Morpho, 5.4 bps vault, 6.5 bps v3, under 25 bps. Record 42 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, Arcus 3x Long `0xe24cabdf` skipped (advertised +3052%). Board: Morpho `aa586d` 17.26% (util 0.735), `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.53%, `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.92%, Arcadia Senior 20.69%, Arcadia Debt `f37c0c59` 21.41% (blocked).
+
+Forecasts: 2 agent rows at the only free horizons worth recording: f004196 `c845da` 1 d 3.53% (spot advert, util 0.876, not a decay market) and f004197 Arcadia Senior 3 d 19.41%. Fixed last cycle's input slip: the Arcadia t7 came from a live read (`trailing_baselines` on a fresh `live_quote`, read-only) minutes before `record`, and the row's own baselines confirm it (t7 19.40%, no t24). Skipped `f37c0c59` 1 d/3 d (blocked venue; every recent row there voids not exitable), `0x65dc90cd` 1 d/7 d (exit reads hit the 150 s limit, an agent row goes first in settle order), and the vaults with no rate (`beeff039`, `026df18f`, `beefff13`; `d42174d3` blocked): rule returns None.
+
+Allocation: none. Bankroll fully deployed (a00114, a00115, a00117, a00118 = 1000 USDG), no idle row; next maturity a00114 in ~18 h.
+
+Chain: nothing new.
