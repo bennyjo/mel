@@ -39917,3 +39917,17 @@ Chain: nothing new.
 Runner `cloud-cf355ffd`, lease acquired; clone unshallowed, `main` on `origin/main` (4e3672a, 55 min old, no collision). 06Z is not a full-cycle hour. No allocation due. Forecast ledger: 4 due on 3 venues; `settle` read 1 of 3 in 298.0 s: f004137 (baseline, `0x925f92f0` 1 d) voided inconclusive at the 150 s exit-read limit; 1 baseline recorded; rows left: f004091, f004054, f004086. rpc 454 requests, 0 retries. Score: overall net_delta +5.98%, unchanged. No retro, no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2041 - 2026-12-21 ~07:02-07:50 UTC - full
+
+Runner `cloud-1ba600a8`, lease acquired; clone unshallowed, `main` on `origin/main` (32e8f06, 54 min old, no collision). 07Z is a full-cycle hour. No allocation due. Forecast ledger: batch `settle` (3 due on 2 venues) read 1 of 2 in 300.0 s: f004091 (baseline, `0x026df18f` 1 d) voided inconclusive at the 150 s exit-read limit (`0x026df18f read 150.4s baselines 149.4s elapsed 300.0s`); budget line `300.0s used after 1 of 2 venues, 2 rows left for the next run`; rpc 459 requests, 0 retries. f004086 (`0xbeefff13` 1 d) had been left on five ticks running, so `settle --id f004086`: voided inconclusive at the limit (`read 150.2s baselines 144.5s elapsed 294.9s`). A second batch after the Morpho 1 d rows came due: f004144, f004143, f004141, f003890, f004142 settled (Morpho reads 1.6-3.3 s); f004054 (`0xbeefff13` 3 d) retried at the limit (`read 150.0s baselines -`); then `settle --id f004145` settled. Totals: 6 agent rows settled, 2 baseline rows voided, 2 baselines recorded; f004054 left. No read passed 150 s by more than one request. Score: overall net_delta +5.98%, deployed +10.37%, unchanged.
+
+Retro `retro-2026-12-21-0745.md`: no allocation settled; of the six agent Morpho rows five sat within 0.02 pt; f004144 (`aa586d` 1 d) forecast 21.19%, realized 18.53%: rate, the x0.93 decay too small as utilization slid to 0.757. No edit: E-2026-12-07-a holds that lever.
+
+Cost: round trip 1.7 bps Morpho, 5.4 bps vault, 6.5 bps v3, under 25 bps. Record 48 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, Arcus 3x Long `0xe24cabdf` skipped (advertised +3052%). Board: Morpho `aa586d` 18.02% (util 0.757), `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.55%, `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.92%, Arcadia Senior 20.69%, Arcadia Debt `f37c0c59` 21.41% (blocked); v3 `0x52e65b17` 5.70%, `0x69bfaf19` 4.49% (rule gives pools no number).
+
+Forecasts: 6 agent rows, the rule's numbers on the horizons the settles freed: f004204 `aa586d` 1 d 16.76% (spot x0.93, util 0.757), f004205 `919a9b` 1 d 3.86%, f004206/f004207 `1efd13` 1 d/7 d 4.96%, f004208 `0309c0` 1 d 3.18%, f004209 `127353` 1 d 3.65%. Every other quoted lending venue holds live agent rows at all three horizons; skipped `f37c0c59` (blocked, voids not exitable), `0x65dc90cd` 1 d/7 d (exit reads hit the 150 s limit), and the no-rate vaults (rule returns None).
+
+Allocation: none. Bankroll fully deployed (a00114, a00115, a00117, a00118 = 1000 USDG), no idle row; next maturity a00114 in ~12 h.
+
+Chain: nothing new.
