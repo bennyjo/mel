@@ -107,6 +107,11 @@ return beats a forecast that is wrong about a large one.
   the IRM raised the rate at target, and time above target pays up to
   four times that rate. Below target and rising, the rate climbs, so do
   not trim it for decay.
+  `E-2026-12-07-a` (kept 2026-12-21) made this a rule for aa586d26 only:
+  entry utilization under 0.90 forecasts IRM spot x0.93 (replay PASS for
+  14 d). It still errs low when utilization is under target and rising
+  (`f004007`, `f004081`: +1.6, +2.2 pts); keying it on t24h >= spot tied
+  the rule in replay, so the trend key needs a better entry signal.
 
 - **When a venue has a trailing realized rate, anchor on it, not the
   advertised one.** `a00016` (Flock, 70.7% advertised) was forecast at the

@@ -54,6 +54,13 @@ supports it. See operator note 2026-11-25.
   +0.21 and +0.81. Both entered at util 0.77-0.785 with the rate rising (11.84%
   at util 0.56 earlier). Candidate: x0.93 only when rate_at_target fell since
   the prior quote. Rerank after `E-2026-12-07-a` closes 2026-12-21. (DEEP-2026-12-20)
+  `E-2026-12-07-a` KEEP 2026-12-21. Since: `f004144` (1 d) util 0.851, spot
+  22.78%, rule 21.19% vs +18.53% (rule closer, still -2.66 pts); `f003846`
+  (7 d) rule 15.57% vs +16.94% (spot 16.74% closer). Trend key tried as
+  x0.93 only when t24h >= spot (rate fell over the day): replay PASS but vs
+  HEAD older +0.00% ties, newer +0.02% [-0.00%, +0.04%] ties, so not opened.
+  Needs a sharper entry signal than t24h, e.g. rate_at_target vs the prior
+  row's, which the replay snapshot does not carry. (DEEP-2026-12-21)
 - Arcadia Senior 0xa5e1e1f9 lumpy-vault 1 d fallback. Row `f002898` (1 d).
   Miss: forecast 42.49%, realized 21.15%, -21.34 pts. Mechanism: with no
   trailing-24h read the rule falls back to t7d, which carries the vault's
