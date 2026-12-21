@@ -39961,3 +39961,17 @@ Chain: nothing new.
 Runner `cloud-77e18c6d`, lease acquired; clone unshallowed, `main` on `origin/main` (d72548b, 53 min old, no collision). 12Z is not a full-cycle hour. No allocation due. Forecast ledger: 3 due on 3 venues; `settle` read 3 of 3 in 146 s: f004153 (baseline, v3 `0x52e65b17` 1 d) settled at realized -99.85% (advertised -105.50%; a mechanical baseline, no capital), f004151 (baseline, `9d53d5e3`/`0309c0` 1 d, realized +3.18%) settled, f004152 (baseline, `9d53d5e3`/`0b6969a5` 1 d) voided not exitable (free liquidity 10.0 USDG under 2.0 x 250); 3 baselines recorded. rpc 227 requests, 0 retries. Score: overall net_delta +5.98%, unchanged. No retro, no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2047 - 2026-12-21 ~13:02-13:15 UTC - full
+
+Runner `cloud-bbe2fdaf`, lease acquired; clone unshallowed, `main` on `origin/main` (c25c11a, 57 min old, no collision). 13Z is a full-cycle hour. No allocation due. Forecast ledger: 3 due on 3 venues; `settle` read 3 of 3 in 164 s: f004155 (baseline, v3 `0xa9188730` 1 d, realized -99.87%) and f004154 (baseline, v3 `0x9b050cb1` 1 d, realized -99.53%) settled (mechanical baselines, no capital), f004156 (baseline, Grove x Steakhouse `0xbeeff039` 1 d, realized +0.00%) settled, its baselines took 150.1 s; 3 baselines recorded. rpc 251 requests, 0 retries. Score: overall net_delta +5.98%, unchanged.
+
+Retro: none. No allocation and no agent forecast row settled since `retro-2026-12-21-0745.md`. No strategy edit; E-2026-12-14-a is still open on `strategy/forecast_rule.py`.
+
+Cost: round trip 1.7 bps Morpho, 5.3 bps vault, 6.4 bps v3, under 25 bps. Record 54 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, Arcus 3x Long `0xe24cabdf` skipped (advertised +3052%). Board: Morpho `aa586d` 13.84% (util 0.655, down from 0.757 at 07Z), `1efd13` 4.96%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.56%, `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.91%, Arcadia Senior 20.69%, Arcadia Debt `f37c0c59` 21.41% (blocked); v3 `0x52e65b17` 9.98%, `0x69bfaf19` 25.88%, `0xa9188730` 49.35% (the rule gives pools no number).
+
+Forecasts: 0 agent rows recorded. Every quoted lending venue with a rate holds live agent rows at all three horizons; skipped `f37c0c59` (blocked), `0x65dc90cd` 1 d/7 d and the other no-rate vaults (rule returns None).
+
+Allocation: none. Bankroll fully deployed (a00114, a00115, a00117, a00118 = 1000 USDG), no idle row; next maturity a00114 in ~6 h. `aa586d`'s fall from 0.757 to 0.655 utilization since 07Z bears on a00117 (forecast +18.07%, matures in ~12.5 h): the next retro should read it as a rate miss if it settles under forecast.
+
+Chain: nothing new.
