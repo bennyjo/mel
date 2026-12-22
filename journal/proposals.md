@@ -61,6 +61,11 @@ supports it. See operator note 2026-11-25.
   HEAD older +0.00% ties, newer +0.02% [-0.00%, +0.04%] ties, so not opened.
   Needs a sharper entry signal than t24h, e.g. rate_at_target vs the prior
   row's, which the replay snapshot does not carry. (DEEP-2026-12-21)
+  More: `f004204` (1 d) rule 18.02% x0.93 = 16.76% at util 0.757 vs
+  +13.37%, -3.39 pts (haircut x0.90 16.21%, t7d 17.32%). With `f004144`
+  that is two 1 d rows running where x0.93 stays high. Candidate: a factor
+  keyed on depth under target (e.g. x0.90 below util 0.80). n=2; rerank
+  when `E-2026-12-14-a` closes. (DEEP-2026-12-22)
 - Arcadia Senior 0xa5e1e1f9 lumpy-vault 1 d fallback. Row `f002898` (1 d).
   Miss: forecast 42.49%, realized 21.15%, -21.34 pts. Mechanism: with no
   trailing-24h read the rule falls back to t7d, which carries the vault's
