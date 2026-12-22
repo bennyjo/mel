@@ -40045,3 +40045,19 @@ Chain: nothing new.
 Runner `cloud-8b4389d0`, lease acquired; clone unshallowed, `main` on `origin/main` (d978772, 54 min old, no collision). 23Z is not a full-cycle hour. No allocation due. Forecast ledger: 1 due; `settle` settled f004193 (baseline, `0x37788ff0` 1 d, realized +0.00%, mechanical, no capital; `read 4.2s baselines 179.7s elapsed 184.1s`). 1 baseline recorded. rpc 239 requests, 0 retries. Score: overall net_delta +6.03%, deployed +10.39%. No retro (no allocation settled), no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2058 - 2026-12-22 ~01:02-01:45 UTC - full
+
+Runner `cloud-f88b353e`, lease acquired; clone unshallowed, `main` on `origin/main` (e79a967, 2 h old, no collision; the 00Z tick left no commit). 01Z is a full-cycle hour.
+
+Settle: nothing due at start; a00117 (Morpho `aa586d`, 3 d, 250 USDG) came due at ~01:35 and settled after the quote and forecasts: 72.0 h, gross 0.3478, exit 0.0035, realized **17.93% net vs 18.07% forecast** (rule's x0.93 decay held). Forecast ledger: 0 due at start; after the wait 3 due, all settled: f004079 (baseline, `aa586d` 3 d, +18.43%), f004080 (baseline, `127353` 3 d, +3.64%), f004196 (agent, `c845da` 1 d, +3.55%, error +0.02 pt). Slowest venue `aa586d` `read 3.6s baselines 82.3s elapsed 86.1s`; no `settle budget` line (0 rows left). 2 baselines recorded. rpc 237 requests, 0 retries. Score: overall net_delta +5.98% (was +6.03%), deployed +10.23%.
+
+Retro `retro-2026-12-22-0145.md`: a00117 (no material miss), f004186, f004196. No strategy edit (E-2026-12-14-a holds `strategy/forecast_rule.py`).
+
+Cost: round trip 1.7 bps Morpho, 5.3 bps vault, 6.4 bps v3, under 25 bps. Record ~66 h old, no refresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, Arcus 3x Long `0xe24cabdf` skipped (advertised +3052%). Board: Morpho `aa586d` 13.32% (util 0.647, flat since 19Z), `1efd13` 4.95%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.48% (util 0.871), `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.91%, Arcadia Debt `f37c0c59` 21.41% (blocked); v3 `0x52e65b17` 11.74%, `0x69bfaf19` 21.48%, `0xa9188730` 38.94%.
+
+Forecasts: 2 agent rows recorded, each the rule's number: f004243 (Spark 1 d, 3.78%, trailing day from the 15Z baseline), f004244 (`0309c0` 7 d, 3.18%, IRM spot at target). Every other horizon on the quoted lending venues holds a live agent row; no-rate vaults skipped (rule returns None).
+
+Allocation: opened **a00120**, Morpho `aa586d`, 250 USDG, 3 d, gross 12.39% (spot 13.31% live x0.93, util under target; forecast net 11.94%, 9.3 bps), into the cap a00117 freed. Bankroll fully deployed (a00115, a00118, a00119, a00120 = 1000 USDG), no idle row. The cycle waited ~25 min in the foreground for a00117's maturity so its 250 USDG would not sit idle for six hours.
+
+Chain: nothing new.
