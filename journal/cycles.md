@@ -40169,3 +40169,19 @@ Chain: nothing new.
 Runner `cloud-22ab251f`, lease acquired; clone unshallowed, `main` on `origin/main` (90fabfc, 55 min old, no collision). 18Z is not a full-cycle hour. No allocation due. Forecast ledger: 5 due; `settle` settled 1 baseline row (f004230, Morpho `0xbeeff033` 1 d, +3.33%; no capital) and recorded 1 next baseline. The 240 s budget stopped it after venue 1 of 4 (baseline recording took 219 s): f003944 and f004203 deferred, f004202, f004201 left for the next run. Score: overall net_delta +5.98%, deployed +10.23% (unchanged). No retro (no allocation settled), no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2074 - 2026-12-22 ~19:02-19:35 UTC - full
+
+Runner `cloud-bf7570bf`, lease acquired; clone unshallowed, `main` on `origin/main` (afb5941, 55 min old, no collision). 19Z is a full-cycle hour.
+
+Settle: a00115 (Morpho `1efd13` 7 d, 250 USDG) came due at 19:26Z inside this cycle and settled: held 168.0 h, gross 0.2314, exit 0.0035, net 0.2233 USDG, realized 4.77% vs 4.79% forecast. Forecast ledger: 6 due; `settle` settled f003957 (baseline, vault `0x37788ff0` 7 d, +0.00%) and voided f004231 (baseline, Flock `0xd42174d3` 1 d: simulated withdraw of 500 USDG reverted for every holder tried; no capital), recorded 2 next baselines. Slowest venue: `settle venue 2/5 0xd42174d3 read 8.2s baselines 182.2s elapsed 378.8s`; `settle budget: 378.8s used after 2 of 5 venues, 4 rows left for the next run` (f003944, f004203, f004202, f004201). Baseline recording, not the exit read, is what uses the budget (about 182 s a venue, again). rpc 497 requests, 1 retry. Score: overall net_delta +5.92%, deployed +10.08% (114 rows).
+
+Retro: `retro-2026-12-22-1930.md` (a00115, -0.02 pt; f003939 `127353` 7 d, -0.01 pt). No strategy edit: nothing missed, and E-2026-12-14-a holds `strategy/forecast_rule.py`.
+
+Cost: round trip 1.7 bps Morpho, 5.3 bps vault, 6.4 bps v3, under 25 bps. Record fresh (07:10Z). `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, Arcus 3x Long `0xe24cabdf` skipped (advert +3052%). Board unchanged from 13Z except `aa586d` 11.25% at util 0.600 (from 12.10% / 0.622): Morpho `1efd13` 4.95%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.57%, `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.95%, Arcadia Debt 17.84% (blocked); v3 `0x52e65b17` 3.85%, `0x69bfaf19` 19.36%.
+
+Forecasts: 1 agent row recorded, f004281 Morpho `127353` 7 d 3.65% (the rule's number, IRM spot at util 0.903); every other horizon on the quoted Morpho markets and Spark/Steakhouse/Arcadia Senior holds a live agent row. Skipped no-rate vaults (rule returns None) and Arcadia Debt (blocked, voids not exitable).
+
+Allocation: a00121 Morpho `1efd13` 250 USDG 7 d at 4.95% gross, forecast net 8.94 bps (over the 5 bps floor), redeploying a00115's 250 on the same market at the same rate. `aa586d` pays more but a00120 already holds its 250 market cap. Morpho contract now 500 of 1000 (at max_venue_share 0.5). Bankroll fully deployed (a00118, a00119, a00120, a00121), no idle row.
+
+Chain: nothing new.
