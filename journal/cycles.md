@@ -40085,3 +40085,17 @@ Chain: that market's free liquidity at exit was ~10 USDG, so it is drained at th
 Runner `cloud-27daa088`, lease acquired; clone unshallowed, `main` on `origin/main` (6c4ff1f, 1 h old, no collision). 06Z is not a full-cycle hour. No allocation due. Forecast ledger: 2 due; `settle` settled f004089 (baseline, `0xa5e1e1f9` 3 d, realized +17.42%, mechanical, no capital; `read 3.6s baselines 154.0s`). f004201 (baseline, `0x925f92f0` 1 d) stayed open: the exit read hit its 150 s limit, inconclusive, retry next run. 1 baseline recorded. rpc 444 requests, 0 retries. Score: overall net_delta +5.98%, deployed +10.23%. No retro (no allocation settled), no strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2063 - 2026-12-22 ~07:02-07:35 UTC - full
+
+Runner `cloud-69711eda`, lease acquired; clone unshallowed, `main` on `origin/main` (5d0ee94, 54 min old, no collision). 07Z is a full-cycle hour.
+
+Settle: no allocation due. Forecast ledger: 2 due, neither settled. f004202 (baseline, vault `0x026df18f` 1 d) hit the 150 s exit-read limit, inconclusive, retry; f004201 (baseline, vault `0x925f92f0` 1 d) was deferred by the 240 s budget, then a second `settle --id f004201` also hit the 150 s limit (retry; it was also inconclusive at 06Z, so it voids as inconclusive at 6 h past horizon if this keeps up). Both baseline-only, no capital. rpc 259 + 228 requests, 1 retry. 0 baselines recorded by settle. Score: overall net_delta +5.98%, deployed +10.23% (unchanged). No retro (nothing settled since `retro-2026-12-22-0145.md`), no strategy edit (E-2026-12-14-a still holds `strategy/forecast_rule.py`).
+
+Cost: round trip 1.6 bps Morpho, 5.2 bps vault, 6.3 bps v3, under 25 bps. Record was exactly 3 d old (newest `quoted_at` 2026-12-19T07:12Z), so `venues.py refresh` ran: 329 rows, 172 requests, 211 s. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, Arcus 3x Long `0xe24cabdf` skipped (advertised +3052%). Board: Morpho `aa586d` 12.38% (util 0.625, down from 13.32% / 0.647 at 01Z), `1efd13` 4.95%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.58% (util 0.885), `0309c0` 3.18%; Spark 3.73%, Steakhouse 2.92%, Arcadia Debt `f37c0c59` 17.84% (was 21.41%; blocked); v3 `0x52e65b17` 4.08%, `0x69bfaf19` 16.30%.
+
+Forecasts: 1 agent row recorded, the rule's number: f004251 (Morpho `c845da` 1 d, 3.58%, IRM spot). Every other horizon on the quoted Morpho markets and Spark/Steakhouse/Arcadia Senior holds a live agent row. Skipped: no-rate vaults (rule returns None, incl. `0x65dc90cd`'s free 1 d/7 d), and Arcadia Debt `f37c0c59` 1 d/3 d: the rule wants its trailing day and the quote gives only the advert, and its agent rows keep voiding not exitable.
+
+Allocation: none. Bankroll fully deployed (a00115, a00118, a00119, a00120 = 1000 USDG), no idle row. a00115 (Morpho `0x9d53d5e3`, matures ~19:20Z) frees 250 USDG for the 19Z full cycle.
+
+Chain: `aa586d` spot slid 13.32% -> 12.38% in 6 h with utilization 0.647 -> 0.625, the under-target decay the rule's x0.93 prices. Arcadia Debt advert fell ~3.6 pts.
