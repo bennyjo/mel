@@ -40271,3 +40271,11 @@ Chain: nothing new.
 Runner `cloud-a1319a35`, lease acquired; clone unshallowed, `main` on `origin/main` (b5e39e5, 47 min old, no collision). 08Z is not a full-cycle hour. No allocation due. Forecast ledger: 2 due; `settle` settled 2 rows (f004251 agent, Morpho `0xc845da65` 1 d, +3.56% realized, err -0.02 pt; f003988 baseline, `0xbeeff039` 7 d, +0.00%; no capital) and recorded 1 next baseline. 170 s, rpc 243 requests, 0 retries. Score: overall net_delta +5.92%, deployed +10.08% (114 rows, unchanged). Retro owed to the next full cycle for f004251.
 
 Chain: nothing new.
+
+## Cycle 2086 - 2026-12-23 ~13:02-13:15 UTC - full, stopped: RPC gateway unreachable
+
+Runner `cloud-4b0a1ef0`, lease acquired; clone unshallowed, `main` on `origin/main` (8487d20, 56 min old, no collision). 13Z is a full-cycle hour, but the configured endpoint (`MEL_RPC_URL`, the Olas gateway host) answers every JSON-RPC POST with `HTTP 404: 404 page not found`. `journal/rpc-usage.jsonl` shows it began between 08:06Z (0 errors, 5581 calls) and 11:07Z: the 11Z and 12Z no-op ticks logged 2 errors and 21-23 retries on 3 calls each, so the gateway has been down at least 2 h and those ticks went by without saying so. The public default endpoint (`config/protected.json` `rpc_url`) answered eth_blockNumber with 200 from this container; I did not switch to it, since the env var is set by the operator's environment and the public endpoint is the one that voided a third of the ledger.
+
+Settle: no allocation due. Forecast ledger: 6 due; `settle` voided and settled nothing, recorded nothing. f004260 (vault `0x9b050cb1`) retry: exit quote gave up after 9 attempts on HTTP 404 (read 109.7 s); f004259 deferred; f004252-f004256 left. `settle budget`: 204.0 s after 1 of 6 venues, 5 rows left. `core/cost.py` hung past 60 s on the same endpoint. Score, quote, forecast, allocate: not run. No retro (f004251's retro is still owed to the next full cycle that has an endpoint). Bankroll stays deployed in a00118-a00121; nearest maturity a00120 in about +1.6 d, so if the gateway is still down then the allocation settles cannot run, and 24 h past horizon `run` would loss-mark it.
+
+Chain: nothing new; the failure is the gateway, not the chain.

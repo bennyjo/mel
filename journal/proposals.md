@@ -1712,3 +1712,13 @@ Long), `0x65dc90cd` x3 (one of them agent f004094), `0xbeefff13` x2, `0x026df18f
 Ask: for a vault whose exit read has stopped at 150 s on its last N rows, read it with a
 longer limit when no agent row is waiting, or stop recording baselines on it. No
 experiment row: the effect is on baselines, not on either target metric.
+
+## 2026-12-23, cycle 2086: the RPC gateway returns HTTP 404 on every call since ~09-11Z
+
+`MEL_RPC_URL` (Olas gateway) answers JSON-RPC POSTs with `404 page not found`; first seen in
+the 11:07Z rpc-usage line (2 errors, 21 retries, 3 calls), still so at 13:06Z. The public
+default endpoint answers. Cycle 2086 (full) stopped after settle. Ask: fix the gateway URL in the
+'Mel' environment, or say whether the agent should fall back to the public `rpc_url` when the
+gateway errors. Also: a light tick whose only change is an rpc-usage line with errors > 0 is
+currently a silent no-op (11Z, 12Z); a rule that such a tick logs would have surfaced this 2 h
+earlier. a00120 matures in ~1.6 d; past horizon + 24 h it would be loss-marked if unreadable.
