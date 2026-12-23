@@ -40249,3 +40249,19 @@ Chain: nothing new.
 Runner `cloud-d88d4bdd`, lease acquired; clone unshallowed, `main` on `origin/main` (17f77b1, 54 min old, no collision). 06Z is not a full-cycle hour. No allocation due. Forecast ledger: 4 due; `settle` voided 1 baseline row (f004202, vault `0x026df18f`, 1 d: exit read stopped at its 150 s limit, inconclusive; no capital) and recorded 1 next baseline. Budget stopped it after venue 1 of 2 (314 s used); f003969, f004131, f004201 (vault `0x925f92f0`) left for the next run. Score: overall net_delta +5.92%, deployed +10.08% (unchanged).
 
 Chain: nothing new.
+
+## Cycle 2084 - 2026-12-23 ~07:02-07:20 UTC - full
+
+Runner `cloud-f7b92648`, lease acquired; clone unshallowed, `main` on `origin/main` (da0eb74, 54 min old, no collision). 07Z is a full-cycle hour.
+
+Settle: no allocation due. Forecast ledger: 3 due, all vault `0x925f92f0` baselines; `settle` voided all 3 (f003969 7 d, f004131 3 d, f004201 1 d: exit read stopped at its 150 s limit, inconclusive; no capital) and recorded 3 next baselines. 313.5 s, rpc 449 requests, 0 retries. Score: overall net_delta +5.92%, deployed +10.08% (114 rows, unchanged).
+
+Retro: `retro-2026-12-23-0715.md` (f004243 Spark 1 d, err +0.02 pt, rate flat). No strategy edit (E-2026-12-14-a holds `strategy/forecast_rule.py`).
+
+Cost: round trip 1.7 bps Morpho, 5.5 bps vault, 6.5 bps v3 (50 USDG), under 25 bps. Record 24 h old (07:09Z 12-22), fresh. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 already live, Arcus 3x Long `0xe24cabdf` skipped (advert +3052%). Board: Morpho `1efd13` 4.95%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.59%, `0309c0` 3.18%, `aa586d` 11.96% (from 10.46% at 01Z); Spark 3.73%, Steakhouse 2.99%, Arcadia Debt 17.84% (blocked).
+
+Forecasts: 1 agent row recorded: f004296 Spark 1 d 3.80% (t24h from the f004275 baseline read; the live read at record time gave t24h 3.77%, so the rule's live number would have been 0.03 pt lower; I used the earlier read, said so here). Every other horizon on the quoted Morpho markets, Spark, Steakhouse and Arcadia Senior holds a live agent row.
+
+Allocation: none. Bankroll fully deployed (a00118-a00121, 250 each); nothing matured, so no capital to place and no idle row. Nearest maturity a00120 in +1.8 d.
+
+Chain: nothing new.
