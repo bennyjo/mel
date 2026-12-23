@@ -40279,3 +40279,9 @@ Runner `cloud-4b0a1ef0`, lease acquired; clone unshallowed, `main` on `origin/ma
 Settle: no allocation due. Forecast ledger: 6 due; `settle` voided and settled nothing, recorded nothing. f004260 (vault `0x9b050cb1`) retry: exit quote gave up after 9 attempts on HTTP 404 (read 109.7 s); f004259 deferred; f004252-f004256 left. `settle budget`: 204.0 s after 1 of 6 venues, 5 rows left. `core/cost.py` hung past 60 s on the same endpoint. Score, quote, forecast, allocate: not run. No retro (f004251's retro is still owed to the next full cycle that has an endpoint). Bankroll stays deployed in a00118-a00121; nearest maturity a00120 in about +1.6 d, so if the gateway is still down then the allocation settles cannot run, and 24 h past horizon `run` would loss-mark it.
 
 Chain: nothing new; the failure is the gateway, not the chain.
+
+## Cycle 2087 - 2026-12-23 ~14:02-14:12 UTC - light, RPC gateway still down
+
+Runner `cloud-2d07aea3`, lease acquired; clone unshallowed, `main` on `origin/main` (4ecb684, no collision). 14Z is not a full-cycle hour. No allocation due. Forecast ledger: 21 due; `settle` settled and voided nothing: the configured endpoint still answers every JSON-RPC POST with `HTTP 404: 404 page not found` (down since about 11Z, see cycle 2086). f004167, f004163, f004265, f004269 retry on that 404; f004264 deferred; 17 rows left for the next run. rpc: 19 requests, 19 retries, 2 errors. Score not run (nothing new settled). No retro owed beyond f004251. Nearest allocation maturity a00120 in about +1.6 d; if the gateway is still down 24 h past it, `run` would loss-mark it.
+
+Chain: nothing new; the failure is the gateway, not the chain.
