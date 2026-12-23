@@ -56,6 +56,19 @@ class TestTimeLimit(unittest.TestCase):
         self.assertTrue(limit.cut)
         self.assertEqual(end.requests, 5)
 
+    def test_a_default_scan_stays_inside_what_the_public_endpoint_accepts(self):
+        """Wider windows were all refused and halved three times over, and
+        bigger batches drew a 429 on the third (2026-12-23)."""
+        sent = []
+        with mock.patch.object(rpc, "_post", side_effect=lambda body: sent.append(body) or [
+                {"id": i["id"], "result": []} for i in body]):
+            rpc.scan_logs(1, 1_050_000)
+        self.assertEqual([len(body) for body in sent], [10, 1])
+        windows = [(int(i["params"][0]["fromBlock"], 16), int(i["params"][0]["toBlock"], 16))
+                   for body in sent for i in body]
+        self.assertEqual(max(hi - lo + 1 for lo, hi in windows), 100_000)
+        self.assertEqual((windows[0][0], windows[-1][1]), (1, 1_050_000))
+
     def test_a_throttled_request_does_not_back_off_past_the_limit(self):
         with SlowEndpoint(1, throttled=True).serving() as end:
             with self.assertRaises(rpc.TimeUp), rpc.time_limit(10, end.clock):

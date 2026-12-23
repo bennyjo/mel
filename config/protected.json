@@ -3,7 +3,7 @@
 
   "chain_id": 4663,
   "rpc_url": "https://rpc.mainnet.chain.robinhood.com",
-  "_rpc_comment": "The default endpoint: the public Robinhood Chain RPC, so a fork never reads the chain through someone else's gateway. The env var MEL_RPC_URL overrides it. The operator's runs set MEL_RPC_URL to the Olas RPC gateway for Robinhood Chain (the endpoint Pearl configures for Connect services on chain 4663), used since 2026-10-06; the cloud routines get it from their 'Mel' environment. The public endpoint throttled and refused eth_getLogs often enough to void a third of the forecast ledger, so a reliable run needs its own endpoint.",
+  "_rpc_comment": "The default endpoint: the public Robinhood Chain RPC, so a fork never reads the chain through someone else's gateway. The env var MEL_RPC_URL overrides it. The operator's runs set MEL_RPC_URL to the Olas RPC gateway for Robinhood Chain from 2026-10-06 until it began answering HTTP 404 on 2026-12-23. core/rpc.py keeps eth_getLogs inside the public endpoint's limits, so no other endpoint is needed.",
   "quote_asset": "USDG",
   "quote_asset_address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
   "quote_asset_decimals": 6,

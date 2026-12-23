@@ -178,12 +178,13 @@ Before you run `loop.sh`, know what it does:
   allocations, strategy, and journal.
 - Cycles read the chain through the public Robinhood Chain RPC unless you
   set `MEL_RPC_URL`. The public endpoint rate-limits hard and serves only
-  about ten minutes of state. For reliable runs, use your own endpoint. For
-  more information, see [Costs](#costs).
+  about ten minutes of state, and the engine paces its reads to fit those
+  limits. You don't need a paid endpoint. For more information, see
+  [Costs](#costs).
 
 In Mel's own deployment, the hourly cycles run as scheduled cloud routines
-that the operator configures outside this repository, with `MEL_RPC_URL` set
-to the operator's endpoint. `loop.sh` is the runner that ships with it.
+that the operator configures outside this repository. `loop.sh` is the runner
+that ships with it.
 
 ## Configuration
 
@@ -220,11 +221,10 @@ plan or API pricing.
 
 RPC volume ranged from 188,000 to 344,000 calls a day between 2026-10-14
 and 2026-10-22, from `journal/rpc-usage.jsonl`. `core/rpc.py` batches
-calls and backs off when the endpoint throttles, so the public endpoint
-works, but a full cycle on it runs slower. Before the operator moved to a
-dedicated endpoint, throttling and refused `eth_getLogs` queries on the
-public endpoint voided about a third of the forecast ledger. For reliable
-runs, set `MEL_RPC_URL` to an endpoint you pay for.
+calls, keeps log queries inside the public endpoint's limits, and backs off
+when the endpoint throttles. On 2026-12-23, `core/forecast.py settle` read all
+22 due venues on the public endpoint inside its 240-second budget. If you
+have a faster endpoint, set `MEL_RPC_URL` to use it.
 
 ## Results
 

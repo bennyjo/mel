@@ -60,10 +60,9 @@ and yield figures that justified building on them are in
 - **The explorer API is not scriptable.** `robinhoodchain.blockscout.com`
   serves a Cloudflare interstitial to command-line clients. Read chain state
   over RPC. Verified 2026-09-08.
-- **The operator's runs read the chain through the Olas RPC gateway**,
-  the endpoint Pearl configures for Connect services on chain 4663, set
-  through `MEL_RPC_URL`. Verified 2026-10-06: a full cost quote ran with zero
-  throttling, and state 20,000 blocks old was still readable. The default in
+- **The Olas RPC gateway stopped answering on 2026-12-23.** The operator's
+  runs read the chain through it from 2026-10-06, set through `MEL_RPC_URL`;
+  since about 11:00 UTC on 2026-12-23 it returns HTTP `404`. The default in
   `config/protected.json` is the public endpoint, which the facts that
   follow describe.
 - **The public RPC is not an archive node.** State is served for about
@@ -97,6 +96,12 @@ and yield figures that justified building on them are in
 - **`eth_getLogs` caps a query at 10,000 matched logs** and separately times
   out queries that scan too far, both reported as `-32000`. Size a window by
   expected match density, not by block count. Verified 2026-09-08.
+- **The public RPC refuses most `eth_getLogs` queries over 100,000 blocks**,
+  with `-32602: query spans 500000 blocks ... but only 100000 are allowed`. It
+  also counts log queries, not HTTP requests, against the rate limit: the
+  third batch of 25 in a row got a `429`, and 12 batches of 10 didn't.
+  `core/rpc.py` asks for 100,000 blocks at a time, 10 to a batch. Verified
+  2026-12-23.
 - **Real users transact through ERC-4337.** Every recent Morpho supply and
   ERC-4626 vault deposit sampled arrived through EntryPoint v0.7 at
   `0x0000000071727de22e5e9d8baf0edac6f37da032` and cost about 475,000 gas for
