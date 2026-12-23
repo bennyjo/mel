@@ -1700,3 +1700,15 @@ backlog rose 7 -> 13, oldest ~19.5 h past due. f004050 (`0xbeefff13`) held the w
 for 4 ticks before it voided; `0x65dc90cd` reads take ~426 s. Ask unchanged
 (`E-2026-12-15-a`): void or defer a row whose holder search finds 0 candidates, and cap
 the per-venue exit read.
+
+## 2026-12-23, deep retro: the operator's ec94160 read; baseline vaults void at the 150 s exit read
+
+Read as the 2026-12-16 note asked. Rows left past the budget: 2-7 over the last 12
+`settle budget` lines (15 on 2026-12-15), so the backlog fix holds. Graded rows/day 7 d:
+7.14 (7.43 at DEEP-2026-12-15), not up. Agent vault rows void inconclusive: 2, 0, 1, 0 per
+day 12-20..12-23, not rising. Baseline vault rows void inconclusive at 150 s: 2, 4, 6, 3, 5
+per day 12-19..12-23, rising; this window 9 of 13 voids, `0x925f92f0` x3 (Arcus BTC 1x
+Long), `0x65dc90cd` x3 (one of them agent f004094), `0xbeefff13` x2, `0x026df18f` x1.
+Ask: for a vault whose exit read has stopped at 150 s on its last N rows, read it with a
+longer limit when no agent row is waiting, or stop recording baselines on it. No
+experiment row: the effect is on baselines, not on either target metric.
