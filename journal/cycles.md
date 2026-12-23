@@ -40265,3 +40265,9 @@ Forecasts: 1 agent row recorded: f004296 Spark 1 d 3.80% (t24h from the f004275 
 Allocation: none. Bankroll fully deployed (a00118-a00121, 250 each); nothing matured, so no capital to place and no idle row. Nearest maturity a00120 in +1.8 d.
 
 Chain: nothing new.
+
+## Cycle 2085 - 2026-12-23 ~08:02-08:10 UTC - light
+
+Runner `cloud-a1319a35`, lease acquired; clone unshallowed, `main` on `origin/main` (b5e39e5, 47 min old, no collision). 08Z is not a full-cycle hour. No allocation due. Forecast ledger: 2 due; `settle` settled 2 rows (f004251 agent, Morpho `0xc845da65` 1 d, +3.56% realized, err -0.02 pt; f003988 baseline, `0xbeeff039` 7 d, +0.00%; no capital) and recorded 1 next baseline. 170 s, rpc 243 requests, 0 retries. Score: overall net_delta +5.92%, deployed +10.08% (114 rows, unchanged). Retro owed to the next full cycle for f004251.
+
+Chain: nothing new.
