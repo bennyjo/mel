@@ -1722,3 +1722,6 @@ default endpoint answers. Cycle 2086 (full) stopped after settle. Ask: fix the g
 gateway errors. Also: a light tick whose only change is an rpc-usage line with errors > 0 is
 currently a silent no-op (11Z, 12Z); a rule that such a tick logs would have surfaced this 2 h
 earlier. a00120 matures in ~1.6 d; past horizon + 24 h it would be loss-marked if unreadable.
+
+DEEP-2026-12-24: still down at 08:45Z (~22 h; gateway 404, public `rpc_url` 200). Since
+then 0 settled, 7 forecast rows voided as unsettleable (4 agent). a00120 matures 12-25 01:40Z.
