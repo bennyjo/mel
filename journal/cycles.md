@@ -40433,3 +40433,15 @@ Runner `cloud-31c1360b`, lease acquired; clone unshallowed, `main` on `origin/ma
 ## Cycle 2111 - 2026-12-24 ~17:03-17:08 UTC - light
 
 Runner `cloud-841852ae`, lease acquired; clone unshallowed, `main` on `origin/main` (db15726, 3 h old, no collision). 17Z is not a full-cycle hour. `MEL_RPC_URL` still points at the Olas gateway, so commands ran as `env -u MEL_RPC_URL ...` on the public default endpoint (as in 2109-2110); nothing protected changed. No allocation due (a00120 matures ~01:50Z 12-25). Forecast ledger: 2 due, 2 settled (f004228, f004229 baseline `0x9d53d5e3` 3 d, realized +3.57% and +3.89%), 0 voided, 2 baselines recorded. Slowest venue read 2.4 s. rpc: 24 requests, 4 rate-limited, 0 errors. Score run; agent vs best baseline unchanged (interval cannot separate at 7 d). No agent row settled, so no retro. No strategy edit, no quote.
+
+## Cycle 2112 - 2026-12-24 ~19:02-19:15 UTC - full
+
+Runner `cloud-6ca3555d`, lease acquired; clone unshallowed, `main` on `origin/main` (39e1632, 2 h old, no collision). 19Z is a full-cycle hour. `MEL_RPC_URL` still points at the Olas gateway, so commands ran as `env -u MEL_RPC_URL ...` on the public default endpoint (as in 2109-2111); nothing protected changed. Settle: no allocation due (a00120 matures ~01:50Z 12-25). Forecast ledger: 0 of 104 open rows due; nothing settled or voided. Score unchanged: agent vs best baseline -2.19% [-3.78%, -0.60%] overall. Retro `journal/retro-2026-12-24-1915.md` covers f004032 (Spark 7 d, forecast 3.80%, realized 3.80%: no miss).
+
+Cost: round trip 0.3 bps Morpho, 1.1 bps vault, 2.2 bps v3 at 250 USDG, under 25 bps. Record 60 h old (07:09Z 12-22), inside three days. `quote --rank-by depth --top 20 --min-depth 25000`: 0 baselines recorded, 57 live, Arcus 3x Long `0xe24cabdf` skipped. Board: Morpho `aa586d` 13.13%, `1efd13` 4.95%, `919a9b` 3.86%, `127353` 3.65%, `c845da` 3.56%, `0309c0` 3.18%; Arcadia Senior 16.21%, `0xf37c0c59` 17.84%, Spark 3.73%, Steakhouse 3.10%; v3 `0x52e65b17` 19.90%, `0x69bfaf19` 34.63%.
+
+Forecasts: 1 agent row recorded, f004353 Spark `0xde770c84` 7 d at 3.78% (the rule: trailing day from the 13:14Z baseline read; record's live t24h also 3.78%). Every other researched venue already holds live agent rows at all three horizons from cycle 2109, so nothing else was free.
+
+Allocate: none. Bankroll fully deployed (a00118-a00121, 4 x 250 USDG); an idle dry run was refused for `sim_bankroll_usdg`. No idle row: 0 USDG is free. No strategy edit (E-2026-12-14-a holds `strategy/forecast_rule.py`; no evidence moved anything else).
+
+Chain: nothing new.
