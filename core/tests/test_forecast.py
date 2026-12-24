@@ -563,22 +563,39 @@ class TestSettleBudget(Case):
         self.assertEqual(lines[0], f"settle: 2 due rows on 2 venues, 240s budget, "
                                    f"in this order: {order[0]}(1) {order[1]}(1)")
         self.assertRegex(lines[1], rf"^settle venue 1/2 {order[0]} read 300\.0s "
-                                   rf"baselines 0\.0s elapsed 300\.0s: {settled} settled$")
+                                   rf"elapsed 300\.0s: {settled} settled$")
         self.assertEqual(lines[2], "settle budget: 300.0s used after 1 of 2 venues, "
                                    "1 rows left for the next run")
         self.assertTrue(lines[3].startswith("rpc {"))
-        self.assertEqual(len(lines), 4)
+        self.assertEqual(lines[4], "settle baselines: 1 rows on 1 venues in 0.0s, elapsed 300.0s")
+        self.assertEqual(len(lines), 5)
 
-    def test_a_retried_row_reports_its_reason_and_no_baseline_time(self):
+    def test_the_next_baselines_are_read_once_after_every_venue_has_settled(self):
+        """Read venue by venue, the same days of logs took over half the
+        budget on the public endpoint, and 13 of 22 venues went unread
+        (2026-12-23)."""
+        seen = []
+
+        def record(quotes, path, now_ts=None):
+            seen.append(({forecast.venue_key(q) for q in quotes}, self.open_due(),
+                         rpc._limit.seconds))
+            return {"recorded": [], "refused": [], "skipped": [], "already_live": 0}
+
+        with mock.patch.object(forecast, "record_baselines", record):
+            forecast.settle_due(self.path, now_ts=self.now, quoter=self.exits)
+        both = {forecast.venue_key(MORPHO_QUOTE), forecast.venue_key(V3_QUOTE)}
+        self.assertEqual(seen, [(both, [], forecast.BASELINE_READ_SECONDS)])
+
+    def test_a_retried_row_reports_its_reason_and_records_no_baseline(self):
         due = forecast.due(self.rows(), self.now)
         with redirect_stderr(io.StringIO()) as err:
-            forecast.settle_due(self.path, now_ts=self.now, rebaseline=False,
+            forecast.settle_due(self.path, now_ts=self.now,
                                 quoter=lambda targets: ({}, "endpoint timed out"))
         lines = err.getvalue().splitlines()[1:]
         self.assertEqual(len(lines), 2)
         for line, key in zip(lines, forecast.settle_order(due)):
             ids = forecast.settle_order(due)[key]
-            self.assertRegex(line, rf"^settle venue \d/2 {key} read \d+\.\ds baselines - "
+            self.assertRegex(line, rf"^settle venue \d/2 {key} read \d+\.\ds "
                                    rf"elapsed \d+\.\ds: {ids[0]} retry \(the exit quote "
                                    rf"failed: endpoint timed out\)$")
 

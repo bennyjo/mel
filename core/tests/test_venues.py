@@ -361,6 +361,27 @@ class TestAddVaultRates(unittest.TestCase):
             self.assertEqual(late, self.quote(events))
             self.assertEqual(scan.call_args.args[1], 100)
 
+    def test_one_scan_prices_each_vault_as_of_its_own_block(self):
+        """Quotes read at different blocks share a scan. An event after a
+        quote's block had not happened when the quote was made."""
+        early, late = "0x" + "1" * 40, "0x" + "2" * 40
+
+        def log(vault: str, block: int, assets: int) -> dict:
+            return {"address": vault, "blockNumber": hex(block),
+                    "data": "0x" + f"{assets:064x}" + f"{10**12:064x}"}
+        logs = [log(v, b, a) for v in (early, late)
+                for b, a in ((10, 10**12), (100_000, 11 * 10**11), (200_000, 12 * 10**11))]
+        quotes = [dict(self.quote({}), venue=v, block=b, rate_error=venues.RATE_SKIPPED)
+                  for v, b in ((early, 150_000), (late, 250_000))]
+        with mock.patch.object(venues.rpc, "scan_logs", return_value=logs) as scan, \
+                mock.patch.object(venues.rpc, "batch", side_effect=lambda calls: [
+                    {"timestamp": p[0]} for _, p in calls]):
+            venues.add_vault_rates(quotes)
+        scan.assert_called_once()
+        self.assertEqual(scan.call_args.args[1], 250_000)
+        self.assertIn("blocks 10..100000", quotes[0]["rate_source"])
+        self.assertIn("blocks 10..200000", quotes[1]["rate_source"])
+
     def test_a_quote_that_already_has_its_rate_is_not_scanned_again(self):
         done = self.quote({FakeVault.ADDRESS.lower(): self.EVENTS})
         with mock.patch.object(venues, "_vault_event_prices") as scan:

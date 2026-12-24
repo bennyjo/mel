@@ -447,7 +447,7 @@ def recent_depositors(vault: str, head: int, lookback: int = VAULT_RATE_LOOKBACK
     are candidates to simulate a withdraw from, not proven holders: one may
     have redeemed since, which `exit_simulation` checks."""
     topics = [[abi.TOPICS["Deposit(address,address,uint256,uint256)"]]]
-    logs = rpc.scan_logs(max(1, head - lookback), head, [vault], topics, span=500_000)
+    logs = rpc.scan_logs(max(1, head - lookback), head, [vault], topics)
     best: dict[str, int] = {}
     for lg in logs:
         tops = lg.get("topics") or []
@@ -824,6 +824,9 @@ def _vault_event_prices(rows: list[dict], head: int,
     and a vault with no large transfer in the window gets no rate at all rather
     than a made-up one. Settlement is unaffected either way: a realized return
     comes from the share price the position itself moved through.
+
+    A row that carries a `block` is priced as of that block: an event after it
+    is not used, however far past it `head` is.
     """
     if not rows:
         return {}
@@ -832,11 +835,12 @@ def _vault_event_prices(rows: list[dict], head: int,
     addresses = [r["address"] for r in rows]
     floor = VAULT_RATE_MIN_ASSETS_USDG * 10 ** _cfg()["quote_asset_decimals"]
 
-    logs = rpc.scan_logs(max(1, head - lookback), head, addresses, topics, span=500_000)
+    logs = rpc.scan_logs(max(1, head - lookback), head, addresses, topics)
+    as_of = {r["address"].lower(): int(r.get("block", head)) for r in rows}
     samples: dict[str, list[tuple[int, float, int]]] = {}
     for lg in logs:
         data = lg["data"]
-        if len(data) < 2 + 128:
+        if len(data) < 2 + 128 or rpc.to_int(lg["blockNumber"]) > as_of[lg["address"].lower()]:
             continue
         assets, shares = abi.decode_uint(data, 0), abi.decode_uint(data, 1)
         if assets < floor or shares <= 0:
@@ -889,23 +893,24 @@ def _set_vault_rate(q: dict, ev: dict | None) -> None:
 
 
 def add_vault_rates(quotes: list[dict]) -> None:
-    """Scan the rates a `vault_rates=False` quote skipped, as of the block it
-    was read at. Settlement never reads them; only the next baseline rows do,
-    so they are read once a row has closed and not inside the exit read."""
-    by_block: dict[int, list[dict]] = {}
-    for q in quotes:
-        if q.get("rate_error") == RATE_SKIPPED:
-            by_block.setdefault(int(q["block"]), []).append(q)
-    for block, group in by_block.items():
-        try:
-            events = _vault_event_prices([{"address": q["venue"]} for q in group], block)
-        except rpc.RpcError as exc:
-            for q in group:
-                q["rate_error"] = f"vault rate scan throttled: {str(exc)[:120]}"
-            continue
+    """Read the rates a `vault_rates=False` quote skipped, each as of the block
+    its quote was read at, in one scan for all of them. Settlement never reads
+    them; only the next baseline rows do, so they are read once a row has
+    closed and not inside the exit read."""
+    group = [q for q in quotes if q.get("rate_error") == RATE_SKIPPED]
+    if not group:
+        return
+    try:
+        events = _vault_event_prices(
+            [{"address": q["venue"], "block": int(q["block"])} for q in group],
+            max(int(q["block"]) for q in group))
+    except rpc.RpcError as exc:
         for q in group:
-            del q["rate_error"]
-            _set_vault_rate(q, events.get(q["venue"].lower()))
+            q["rate_error"] = f"vault rate scan throttled: {str(exc)[:120]}"
+        return
+    for q in group:
+        del q["rate_error"]
+        _set_vault_rate(q, events.get(q["venue"].lower()))
 
 
 def _quote_vault(row: dict, then: dict, now: dict, block: int, ts: int, dt: int,
@@ -1125,7 +1130,7 @@ def _discover_morpho(existing: list[dict], from_block: int, head: int) -> list[d
     if not instances:
         return []
     topic = abi.TOPICS["CreateMarket(bytes32,(address,address,address,address,uint256))"]
-    logs = rpc.scan_logs(from_block, head, instances, [topic], span=200_000)
+    logs = rpc.scan_logs(from_block, head, instances, [topic])
     out = []
     for lg in logs:
         data = lg["data"]
@@ -1217,7 +1222,7 @@ def _discover_vaults(existing: list[dict], from_block: int, head: int) -> list[d
     usdg = _cfg()["quote_asset_address"].lower()
     topic = abi.TOPICS["Deposit(address,address,uint256,uint256)"]
     known = {r["address"].lower() for r in existing}
-    logs = rpc.scan_logs(from_block, head, None, [topic], span=200_000)
+    logs = rpc.scan_logs(from_block, head, None, [topic])
     candidates = sorted({lg["address"].lower() for lg in logs} - known)
     if not candidates:
         return []

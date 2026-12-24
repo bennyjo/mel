@@ -56,6 +56,13 @@ MAX_BATCH = 50          # calls per HTTP request. The public endpoint refuses a 
                         # of 70 eth_call and accepts 60, and refuses 100 even when every
                         # call is a bare decimals(), so the cap counts calls, not bytes.
                         # Verified 2026-09-08; 50 leaves headroom for a heavier method.
+LOG_SPAN = 100_000      # blocks per `eth_getLogs`. The public endpoint refuses a wider
+                        # query on most calls ("only 100000 are allowed"), and every
+                        # refused window is asked again as two halves.
+LOG_BATCH = 10          # `eth_getLogs` per HTTP request. The endpoint counts log queries,
+                        # not requests: the third batch of 25 is answered with a 429,
+                        # while 12 batches of 10 in a row were not. Both verified
+                        # 2026-12-23; see CHAIN.md.
 MAX_ATTEMPTS = 9        # per HTTP request, before giving up. Seven attempts is
                         # about 50s of backoff, and on 2026-09-09 a wide
                         # eth_getLogs scan followed by an eth_call batch was
@@ -449,15 +456,16 @@ def get_logs(from_block: int, to_block: int, address: str | list[str] | None = N
 
 
 def scan_logs(from_block: int, to_block: int, address: str | list[str] | None = None,
-              topics: list | None = None, span: int = 500_000,
-              max_batch: int = 25, on_progress=None) -> list[dict]:
+              topics: list | None = None, span: int = LOG_SPAN,
+              max_batch: int = LOG_BATCH, on_progress=None) -> list[dict]:
     """`eth_getLogs` over a wide range, batched, subdividing what the endpoint
     refuses.
 
-    The public endpoint enforces two limits that a caller cannot know in
-    advance: a hard cap of 10,000 matched logs per query, and a server-side
-    timeout on queries that scan too many blocks. Both surface as JSON-RPC
-    -32000. So windows are asked for in batches, and any window that comes
+    Windows start at `LOG_SPAN`, the widest the public endpoint accepts. It
+    enforces two more limits that a caller cannot know in advance: a hard cap
+    of 10,000 matched logs per query, and a server-side timeout on queries
+    that scan too many blocks. Both surface as JSON-RPC -32000. So windows
+    are asked for in batches, and any window that comes
     back as an error is split in half and re-asked. A dense topic converges to
     small windows; a rare one is answered in a single pass over the chain.
 

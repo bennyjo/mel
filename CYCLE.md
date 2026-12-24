@@ -148,8 +148,8 @@ python3 core/forecast.py settle
 
 A forecast row is a rate forecast with no capital behind it: yours
 (forecaster `agent`) or a mechanical one core recorded (`baseline`). `settle`
-reads each due venue live, settles its rows against that state, and records
-the next baseline rows from the same read. A row the venue could not have
+reads each due venue live, settles its rows against that state, and, after the
+last venue, records the next baseline rows from the same reads. A row the venue could not have
 paid out at the horizon is voided with the reason; that is the engine being
 honest, not a failure to report. Never edit `journal/forecasts.jsonl`.
 
@@ -160,8 +160,9 @@ cycle has time; otherwise the next tick picks them up.
 
 While it runs, `settle` writes its progress to stderr: the venue order, then
 one `settle venue` line per venue as it finishes, with the seconds spent on
-the exit read and on recording the next baselines, and the `rpc` request
-counts if the budget stops it. A run stopped at the tool limit keeps the
+the exit read, the `rpc` request counts if the budget stops it, and one
+`settle baselines` line. The baselines can take up to 150 seconds past the
+budget, so set the tool timeout to its maximum. A run stopped at the tool limit keeps the
 lines it wrote, and the venue it stopped in is the next one in the order.
 
 ## 2. Score
