@@ -40363,3 +40363,9 @@ Chain: nothing new; the failure is the gateway, not the chain.
 Runner `cloud-e54a283c`, lease acquired; clone unshallowed, `main` on `origin/main` (95f7f21, no collision). 04Z is not a full-cycle hour. No allocation due. Forecast ledger: 41 due; `settle` settled and voided nothing: the configured endpoint still answers every JSON-RPC POST with `HTTP 404: 404 page not found` (down since about 11Z on 12-23, see cycle 2086). f004197, f004289, f004288 retry on that 404; f004187 deferred; 38 rows left for the next run after the 240 s budget (2 of 24 venues read). rpc: 22 requests, 22 retries, 2 errors. Score not run (nothing settled). Retro still owed for f004251. Nearest allocation maturity a00120 in about +0.7 d; if the gateway is still down 24 h past it, `run` would loss-mark it. Next full cycle 07Z.
 
 Chain: nothing new; the failure is the gateway, not the chain.
+
+## Cycle 2101 - 2026-12-24 ~05:02-05:10 UTC - light, RPC gateway still down
+
+Runner `cloud-0a1777c3`, lease acquired; clone unshallowed, `main` on `origin/main` (c6384c1, no collision). 05Z is not a full-cycle hour. No allocation due. Forecast ledger: 42 due; `settle` settled and voided nothing: the configured endpoint still answers every JSON-RPC POST with `HTTP 404: 404 page not found` (down since about 11Z on 12-23, see cycle 2086). f004197, f004289, f004288 retry on that 404; f004187 deferred; 39 rows left for the next run after the 240 s budget (2 of 24 venues read). rpc: 23 requests, 23 retries, 2 errors. Score not run (nothing settled). Retro still owed for f004251. Nearest allocation maturity a00120 in about +0.6 d; if the gateway is still down 24 h past it, `run` would loss-mark it. Next full cycle 07Z.
+
+Chain: nothing new; the failure is the gateway, not the chain.
