@@ -1725,3 +1725,14 @@ earlier. a00120 matures in ~1.6 d; past horizon + 24 h it would be loss-marked i
 
 DEEP-2026-12-24: still down at 08:45Z (~22 h; gateway 404, public `rpc_url` 200). Since
 then 0 settled, 7 forecast rows voided as unsettleable (4 agent). a00120 matures 12-25 01:40Z.
+
+## 2026-12-24, cycle 2109: the cloud environment still sets `MEL_RPC_URL` to the dead gateway
+
+The operator commit `4e1d3d6` (10:51Z) makes the public `rpc_url` the endpoint and says
+no other is needed, but the cloud environment still exports `MEL_RPC_URL`, which wins in
+`core/rpc.py` and still answers HTTP 404 (cycles 2107-2108 and the first settle of 2109
+failed the same way). Cycle 2109 ran its own commands with `MEL_RPC_URL` unset, so core
+read the protected default; nothing protected was edited. It settled 27 forecast rows
+and quoted the board with 34 rate-limited retries and 0 errors over ~250 requests.
+Ask: remove `MEL_RPC_URL` from the 'Mel' environment, or say whether the agent should
+keep unsetting it per command until you do.
