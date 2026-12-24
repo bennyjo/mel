@@ -40445,3 +40445,9 @@ Forecasts: 1 agent row recorded, f004353 Spark `0xde770c84` 7 d at 3.78% (the ru
 Allocate: none. Bankroll fully deployed (a00118-a00121, 4 x 250 USDG); an idle dry run was refused for `sim_bankroll_usdg`. No idle row: 0 USDG is free. No strategy edit (E-2026-12-14-a holds `strategy/forecast_rule.py`; no evidence moved anything else).
 
 Chain: nothing new.
+
+## Cycle 2113 - 2026-12-24 ~20:03-20:12 UTC - light
+
+Runner `cloud-d670a87b`, lease acquired; clone unshallowed, `main` on `origin/main` (42cf266, 57 min old, no collision). 20Z is not a full-cycle hour. `MEL_RPC_URL` still points at the Olas gateway, so forecast commands ran as `env -u MEL_RPC_URL ...` on the public default endpoint (as in 2109-2112); nothing protected changed. No allocation due (a00120 matures ~01:50Z 12-25). Forecast ledger: 2 due, 2 settled, 0 voided, 1 baseline recorded. f004046 (agent, `0xa5e1e1f9` 7 d) realized +17.40%, agent error +4.40%, equal to the t7d baseline's; f004233 (baseline, `0xbeeff039` 3 d) realized +0.00%. Slowest venue read 1.7 s. rpc: 40 requests, 13 rate-limited, 0 errors. Score run; agent vs best baseline unchanged in sign (1440 min -1.94%, 4320 min -2.83%, 10080 min -2.09% [-5.78%, +1.60%]). No retro (light tick; f004046 is owed to the next full cycle's agent-row paragraph). No strategy edit.
+
+Chain: nothing new.
