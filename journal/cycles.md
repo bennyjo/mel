@@ -40579,3 +40579,15 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-e0651fa4`, lease acquired; clone unshallowed, `main` on `origin/main` (a9c92a4, no collision). 18Z is not a full-cycle hour. Used `env -u MEL_RPC_URL`. `settle run`: nothing due, 0 allocation rows settled. Forecast ledger: 1 due (f004277, baseline) voided (not exitable at the horizon, simulated withdraw reverted for every holder), 0 settled, 1 next baseline recorded. Score ran. No retro (light tick), no strategy edit.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2136 - 2026-12-25 ~19:02-19:15 UTC - full
+
+Runner `cloud-043150b9`, lease acquired; clone unshallowed, `main` on `origin/main` (34f5ecf, 59 min old, no collision). 19Z is a full-cycle hour. Every core command ran with `env -u MEL_RPC_URL` (the Olas gateway still 404s per 2132). `settle run`: nothing due. Forecast ledger: 0 of 95 due. Score ran: agent forecast error below the best baseline overall (-2.17% [-3.74%, -0.59%]), Morpho -2.70%, vaults cannot tell.
+
+Retro `retro-2026-12-25-1915.md` covers a00120 (Morpho aa586d 3 d: forecast 11.94% net, realized 11.96% net, settled 805 min late because of the outage) and the 10 agent forecast rows settled since 12-24 19Z, f004046's owed paragraph included. The two misses were both Arcadia Senior lumps, opposite signs; no strategy edit (`forecast_rule.py` is held by E-2026-12-14-a, which is still collecting).
+
+`venues.jsonl` was 3.5 d old, so I refreshed it (329 rows, 16 s). Cost: Morpho round trip 1.8 bps at 50 USDG, under the 25 bps cap. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (57 live), Arcus HOOD 3x skipped as a price venue. Recorded 11 agent rows (f004392-f004402): 1 d for six Morpho markets (aa586d 12.65%, 1efd13 4.95%, 919a9b 3.86%, 127353 3.65%, c845da 3.59%, 0309c0 3.18%), Steakhouse 3.78%, Spark 3.80%, ArcadiaV2 Debt `0xf37c0c59` 21.94%, Arcadia Senior 1 d 14.71% and 7 d 17.19%. Every other horizon already had a live row.
+
+Opened a00122: Morpho aa586d, 250 USDG, 3 d, gross 12.65% (spot 13.60% at util 0.714 x0.93), net forecast 12.17% / 9.4 bps. That uses the last free 250 (bankroll now fully deployed: a00118 Spark, a00119 Arcadia Senior, a00121 Morpho 1efd13, a00122 Morpho aa586d; the Morpho contract is at its 0.5 share cap), so no idle row. Skipped ArcadiaV2 Debt despite the top rate: its f004344 row voided not exitable at 500 USDG today.
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
