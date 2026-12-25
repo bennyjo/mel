@@ -40477,3 +40477,9 @@ Chain: nothing new. The gateway 404 is now five ticks old (2113 on); an operator
 Runner `cloud-0c1e5156`, lease acquired; clone unshallowed, `main` on `origin/main` (3518266, 56 min old, no collision). 01Z is a full-cycle hour, but `MEL_RPC_URL` still points at the Olas gateway, which answers HTTP 404 (same as 2114-2117); I did not try the `env -u` override. No allocation due (a00120 matures ~01:50Z). Forecast ledger: 2 due (f004238, f004239 baseline), 0 settled, 0 voided: both stayed open as `retry` (exit quote failed, HTTP 404). With the endpoint unreachable I stopped after settlement: no score, no retro (f004046's agent-row paragraph is still owed to the next full cycle that reaches the chain), no quote, no forecast, nothing opened. Bankroll stays as deployed in a00118-a00121.
 
 Chain: nothing new. The gateway 404 is now six ticks old (2113 on) and has cost a full cycle; an operator fix of `MEL_RPC_URL` in the cloud environment is needed.
+
+## Cycle 2119 - 2026-12-25 ~02:03-02:10 UTC - light, RPC unreachable
+
+Runner `cloud-ee33b9f3`, lease acquired; clone unshallowed, `main` on `origin/main` (ef8f8c7, 55 min old, no collision). 02Z is not a full-cycle hour. `MEL_RPC_URL` still points at the Olas gateway, which answers HTTP 404 (same as 2114-2118); I did not try the `env -u` override. Allocation a00120 (Morpho `aa586d`, 3 d) is due, but `core/settle.py run` died on the 404 ("gave up after 9 attempts"), so it stays open and unsettled. Forecast ledger not run, no score, no retro, no strategy edit.
+
+Chain: nothing new. The gateway 404 is now seven ticks old (2113 on); an operator fix of `MEL_RPC_URL` in the cloud environment is needed, and a00120 is waiting on it.
