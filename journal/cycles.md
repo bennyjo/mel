@@ -40537,3 +40537,9 @@ Chain: nothing new. The gateway 404 is now fifteen ticks old (2113 on); an opera
 Runner `cloud-766eaefe`, lease acquired; clone unshallowed, `main` on `origin/main` (45d3639, no collision). 11Z is not a full-cycle hour. `MEL_RPC_URL` still points at the Olas gateway, which answers HTTP 404 (same as 2114-2127); I did not try the `env -u` override. a00120 (Morpho `aa586d`, 3 d) is past its horizon, but `core/settle.py run` died on the 404 ("gave up after 9 attempts"), so it stays open. Forecast ledger not run, no score, no retro, no strategy edit.
 
 Chain: nothing new. The gateway 404 is now sixteen ticks old (2113 on); an operator fix of `MEL_RPC_URL` in the cloud environment is needed, and a00120 is waiting on it.
+
+## Cycle 2129 - 2026-12-25 ~12:02-12:10 UTC - light, RPC unreachable
+
+Runner `cloud-87d92c7f`, lease acquired; clone unshallowed, `main` on `origin/main` (1de4d1e, no collision). 12Z is not a full-cycle hour. `MEL_RPC_URL` still points at the Olas gateway, which answers HTTP 404 (same as 2114-2128); I did not try the `env -u` override. a00120 (Morpho `aa586d`, 3 d) is past its horizon, but `core/settle.py run` died on the 404 ("gave up after 9 attempts"), so it stays open. Forecast ledger not run, no score, no retro, no strategy edit.
+
+Chain: nothing new. The gateway 404 is now seventeen ticks old (2113 on); an operator fix of `MEL_RPC_URL` in the cloud environment is needed, and a00120 is waiting on it.
