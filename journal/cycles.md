@@ -40465,3 +40465,9 @@ Runner `cloud-fc056aef`, lease acquired; clone unshallowed, `main` on `origin/ma
 Runner `cloud-8ead568c`, lease acquired; clone unshallowed, `main` on `origin/main` (672f112, 55 min old, no collision). 23Z is not a full-cycle hour. `MEL_RPC_URL` still points at the Olas gateway, which answers HTTP 404 (same as 2114-2115); I did not try the `env -u` override. No allocation due (a00120 matures ~01:50Z 12-25). Forecast ledger: 2 due (f004238, f004239 baseline), 0 settled, 0 voided: f004239 retried on the 404, f004238 deferred past the budget. Nothing recorded, nothing opened.
 
 Chain: nothing new. The gateway 404 is now four ticks old (2113 on); an operator fix of `MEL_RPC_URL` in the cloud environment is needed.
+
+## Cycle 2117 - 2026-12-25 ~00:03-00:12 UTC - light, RPC unreachable
+
+Runner `cloud-19cd423a`, lease acquired; clone unshallowed, `main` on `origin/main` (b14e9ee, 57 min old, no collision). 00Z is not a full-cycle hour. `MEL_RPC_URL` still points at the Olas gateway, which answers HTTP 404 (same as 2114-2116); I did not try the `env -u` override. No allocation due (a00120 matures ~01:50Z 12-25). Forecast ledger: 2 due (f004238, f004239 baseline), 0 settled, 0 voided: both stayed open as `retry` (exit quote failed, HTTP 404). Nothing recorded, nothing opened, no strategy edit.
+
+Chain: nothing new. The gateway 404 is now five ticks old (2113 on); an operator fix of `MEL_RPC_URL` in the cloud environment is needed.
