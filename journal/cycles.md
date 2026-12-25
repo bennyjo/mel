@@ -40555,3 +40555,9 @@ Chain: nothing new. The gateway 404 is now eighteen ticks old (2113 on) and has 
 Runner `cloud-5abc8607`, lease acquired; clone unshallowed, `main` on `origin/main` (ba5e7da, no collision). 14Z is not a full-cycle hour. `MEL_RPC_URL` still points at the Olas gateway, which answers HTTP 404 (same as 2114-2130); I did not try the `env -u` override. a00120 (Morpho `aa586d`, 3 d) is past its horizon, but `core/settle.py run` died on the 404 ("gave up after 9 attempts"), so it stays open. Forecast ledger not run, no score, no retro, no strategy edit.
 
 Chain: nothing new. The gateway 404 is now nineteen ticks old (2113 on); an operator fix of `MEL_RPC_URL` in the cloud environment is needed. a00120 reaches its 24 h loss-mark point around 01:50Z 12-26.
+
+## Cycle 2132 - 2026-12-25 ~15:02-15:15 UTC - light, endpoint recovered with `env -u MEL_RPC_URL`
+
+Runner `cloud-568fcca2`, lease acquired; clone unshallowed, `main` on `origin/main` (0de5939, no collision). 15Z is not a full-cycle hour. With `MEL_RPC_URL` as set, `core/settle.py run` still dies on the Olas gateway's HTTP 404. I ran `env -u MEL_RPC_URL` (core's default endpoint) and it works: settle run read a00120 (Morpho `aa586d`) live, 11 HTTP requests, no errors. After that `settle due` shows 0 of 3 open rows due. The forecast ledger settled on the same endpoint (44 were due; 2 left for the next run past the budget, f004318 f004317). Several vault rows voided as not exitable and one retried inconclusive, as the engine reports. Score ran: agent forecast error is below the best baseline overall (-2.17%, interval excludes zero), morpho -2.70%. No retro (light tick), no strategy edit.
+
+Chain: nothing new. The 404 gateway now has a known workaround: the cloud runner can unset `MEL_RPC_URL` for each command. The operator should still remove `MEL_RPC_URL` from the cloud environment.
