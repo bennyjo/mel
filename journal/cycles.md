@@ -40623,3 +40623,9 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-3ed5a55c`, lease acquired; clone unshallowed, `main` on `origin/main` (9c9fbad, about 1 h old, no collision). 08Z is not a full-cycle hour. `settle run`: nothing due, 0 allocation rows settled. Forecast ledger (run with `env -u MEL_RPC_URL`): 1 due (f004294, baseline) voided, not exitable at the horizon (simulated withdraw of 500 USDG reverted for every holder tried), 0 settled, 1 next baseline recorded. Score ran. No retro (light tick), no strategy edit.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2141 - 2026-12-26 ~11:02-11:08 UTC - light
+
+Runner `cloud-fc747a41`, lease acquired; clone unshallowed, `main` on `origin/main` (605ccb9, about 2 h 20 min old, no collision). 11Z is not a full-cycle hour. `settle run`: nothing due, 0 allocation rows settled. Forecast ledger (run with `env -u MEL_RPC_URL`): 1 due (f004104, baseline, Morpho 1efd13, 7 d) settled at +4.94% realized, 0 voided, 1 next baseline recorded. Score ran. No retro (light tick), no strategy edit.
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
