@@ -66,6 +66,12 @@ supports it. See operator note 2026-11-25.
   that is two 1 d rows running where x0.93 stays high. Candidate: a factor
   keyed on depth under target (e.g. x0.90 below util 0.80). n=2; rerank
   when `E-2026-12-14-a` closes. (DEEP-2026-12-22)
+  More, 3 d: `f004167` (3 d) rule 21.71% vs +13.27%, -8.44 pts; every
+  baseline missed high too (spot 23.35%, haircut 21.01%). The decay is
+  steeper over 3 d than any fixed factor carries; it alone swings Morpho
+  7 d agent-vs-best to +0.0006 (n 30). Later 1 d rows `f004269` (-0.71
+  pts) and `f004334` (-0.53 pts) came in close. n=1 at 3 d; rerank when
+  `E-2026-12-14-a` closes 2026-12-28. (DEEP-2026-12-26)
 - Arcadia Senior 0xa5e1e1f9 lumpy-vault 1 d fallback. Row `f002898` (1 d).
   Miss: forecast 42.49%, realized 21.15%, -21.34 pts. Mechanism: with no
   trailing-24h read the rule falls back to t7d, which carries the vault's
