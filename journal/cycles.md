@@ -40597,3 +40597,13 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-fef18d0f`, lease acquired; clone unshallowed, `main` on `origin/main` (04757f9, 2 h 50 min old, no collision). 22Z is not a full-cycle hour. `settle run`: nothing due, 0 allocation rows settled. Forecast ledger (run with `env -u MEL_RPC_URL`): 1 due (f004284, baseline, realized +0.00%) settled, 0 voided, 1 next baseline recorded. Score ran. No retro (light tick), no strategy edit.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2138 - 2026-12-26 ~01:02-01:12 UTC - full
+
+Runner `cloud-3d2611c9`, lease acquired; clone unshallowed, `main` on `origin/main` (d8e05ce, about 3 h old, no collision). 01Z is a full-cycle hour. Every core command ran with `env -u MEL_RPC_URL`. `settle run`: nothing due, 0 allocation rows settled. Forecast ledger: 0 of 106 due, 0 settled, 0 voided. Score ran: 91/115 forecasts beaten, costs paid 1.86 USDG to date. No retro: nothing has settled since `retro-2026-12-25-1915.md`. No strategy edit.
+
+Cost: Morpho round trip 1.8 bps at 50 USDG, under the 25 bps cap. `venues.jsonl` was refreshed in 2136, so no refresh. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (57 live), Arcus `0xe24cabdf` skipped as a price venue. Morpho aa586d spot 13.59% at util 0.716; the rest of the board looks like 2136. Recorded 0 agent forecasts: every researched venue (six Morpho markets, Steakhouse, Spark, ArcadiaV2 Debt, Arcadia Senior) already has a live row at all three horizons, and a live forecast is never revised.
+
+Opened nothing, and wrote no idle row: the 1000 USDG bankroll is fully deployed (a00118 Spark, a00119 Arcadia Senior, a00121 Morpho 1efd13, a00122 Morpho aa586d). A dry run of a 1 USDG idle row is refused for exceeding `sim_bankroll_usdg`. a00118 matures in about 1.0 d.
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
