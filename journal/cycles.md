@@ -40635,3 +40635,13 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-e664d647`, lease acquired; clone unshallowed, `main` on `origin/main` (65d99dd, about 1 h old, no collision). 12Z is not a full-cycle hour. `settle run`: nothing due, 0 allocation rows settled. Forecast ledger (run with `env -u MEL_RPC_URL`): 1 due (f004112, baseline, 7 d) settled at +0.06% realized, 0 voided, 3 next baselines recorded. The first `forecast.py settle` crashed with a TypeError in `venues.quote` (`blocks[1]` was None, a transient null block from the RPC); the second run completed normally. Score ran. No retro (light tick), no strategy edit.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2143 - 2026-12-26 ~13:02-13:12 UTC - full
+
+Runner `cloud-2bca6440`, lease acquired; clone unshallowed, `main` on `origin/main` (9b0a547, about 56 min old, no collision). 13Z is a full-cycle hour. Every core command ran with `env -u MEL_RPC_URL`. `settle run`: nothing due, 0 allocation rows settled. Forecast ledger: 3 of 111 due, all baseline 7 d rows, 3 settled (f004117 Morpho 0309c0 +3.18%, f004116 v3 pool 0x69bfaf19 +31.55%, f004114 v3 pool 0x9b050cb1 -9.38%), 0 voided, 3 next baselines recorded. Score ran: agent vs best baseline overall -2.17% [-3.74%, -0.59%], n 1042. No retro: no allocation and no agent forecast row settled since `retro-2026-12-25-1915.md`. No strategy edit.
+
+Cost: Morpho round trip 1.8 bps at 50 USDG, under the 25 bps cap. `venues.jsonl` was refreshed in 2136, so no refresh. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 13.40% at util 0.716, 1efd13 4.95% at 0.900, ArcadiaV2 Debt 17.84%, Spark 3.73%, Steakhouse 3.26%; the board looks like 2139. Recorded 0 agent forecasts: all ten researched venues still have a live row at every horizon, and a live forecast is never revised.
+
+Opened nothing, and wrote no idle row: the 1000 USDG bankroll is fully deployed (a00118 Spark, a00119 Arcadia Senior, a00121 Morpho 1efd13, a00122 Morpho aa586d); a 1 USDG idle dry run is refused for exceeding `sim_bankroll_usdg`. a00118 matures in about 12 h.
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
