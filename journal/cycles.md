@@ -40663,3 +40663,13 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-064e1187`, lease acquired; clone unshallowed, `main` on `origin/main` (458e241, about 1 h old, no collision). 18Z is not a full-cycle hour. `settle run`: nothing due, 0 allocation rows settled. Forecast ledger (run with `env -u MEL_RPC_URL`): 1 due, 1 settled (f004129 baseline 7 d +3.40%), 0 voided, 1 next baseline recorded. Score ran. No retro (light tick), no strategy edit.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2147 - 2026-12-26 ~19:02-19:15 UTC - full
+
+Runner `cloud-7d61fe3b`, lease acquired; clone unshallowed, `main` on `origin/main` (bcc7429, about 1 h old, no collision). 19Z is a full-cycle hour. Every core command ran with `env -u MEL_RPC_URL`. `settle run`: nothing due, 0 allocation rows settled. Forecast ledger: 0 of 111 due, 0 settled, 0 voided, 0 recorded. Score ran: agent vs best baseline overall -2.17% [-3.74%, -0.59%], n 1042 (unchanged). No retro: no allocation and no agent forecast row settled since `retro-2026-12-25-1915.md`. No strategy edit.
+
+Cost: Morpho round trip 1.8 bps, vault 5.7 bps, v3 pool 6.7 bps, all under the 25 bps cap. `venues.jsonl` last quoted 2026-12-25T19:03Z, so no refresh. Quote `--rank-by rate --top 20`: 20 rows, 0 new baselines (60 live). Morpho aa586d 13.28% at util 0.716, 1efd13 4.95% at 0.900, ArcadiaV2 Debt 17.84%, Arcadia Senior 13.69%, Spark 3.73%, Steakhouse 3.29%; the board matches 2143. Recorded 0 agent forecasts: all ten researched venues still hold a live row at every horizon (30 live agent rows), and a live forecast is never revised.
+
+Opened nothing, and wrote no idle row: the 1000 USDG bankroll is fully deployed (a00118 Spark, a00119 Arcadia Senior, a00121 Morpho 1efd13, a00122 Morpho aa586d); a 1 USDG idle dry run is refused for exceeding `sim_bankroll_usdg`. a00118 should come due around 01Z.
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
