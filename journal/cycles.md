@@ -40769,3 +40769,15 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-f191f384`, lease acquired; clone unshallowed, `main` on `origin/main` (0df6382, 1 h old, no collision). 17Z is not a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 24 of 101 due; 15 settled (incl. f004438 Arcadia Senior baseline +12.84%, f004439 Spark +3.79%), 4 voided (f004417 free liquidity 10 USDG under 2x250; f004434 and f004436 simulated withdraw of 500 USDG reverted for every holder), 24 next baselines recorded; 3 still due for the next tick. Score ran (overall net_delta +5.82%, n 116, unchanged). No retro on a light tick; 19Z owes one.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2161 - 2026-12-27 ~19:03 UTC - full
+
+Runner `cloud-bcc20af1`, lease acquired; clone unshallowed, `main` on `origin/main` (a5d4bd7, 56 min old, a no-op commit, no collision). 19Z is a full-cycle hour. `MEL_RPC_URL` unset for every core command. `settle run`: nothing due. Forecast ledger: 6 of 101 due; 4 baseline rows settled (f004351 +3.86%, f004352 +3.59%, f004182 Spark 7 d +3.80%, f004442 +0.03%), 2 voided (f004179 Flock 0xd42174d3 and f004441 Arcus 0x925f92f0: simulated withdraw of 500 USDG reverted for every holder), 6 next baselines recorded. Slowest: `settle venue 6/6 0x925f92f0 read 119.6s`, under the 150 s bound; no `settle budget` line (0 rows left). Score ran (overall net_delta +5.82%, n 116, unchanged; 4 open). Retro `retro-2026-12-27-1910.md` covers the ten agent 3 d rows the 14Z tick settled: Morpho/Spark within 0.25 pts, Arcadia Senior f004343 -3.49 pts (t7d fallback carried a lump). No strategy edit; `strategy/forecast_rule.py` is held by open E-2026-12-14-a.
+
+Cost: Morpho 1.8 bps, vault 5.8 bps, v3 pool 6.9 bps; under the 25 bps cap. `venues.jsonl` last quoted 2026-12-25T19:03Z (48 h), no refresh. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 11.42% at util 0.669, 1efd13 4.95% at 0.900, 919a9b 3.86%; ArcadiaV2 Debt 17.84% (blocked), Arcadia Senior 13.12%, Spark 3.73%, Steakhouse 3.36%.
+
+Agent forecasts: 10 rows recorded, all at 3 d (f004501-f004510), the only horizon free on the ten researched venues; each is `strategy/forecast_rule.py`'s number (aa586d 10.62% = spot x0.93; Arcadia Senior 12.80% off its trailing day; Steakhouse 3.65%; Spark 3.80%; Morpho spot elsewhere). 1 d and 7 d rows still live everywhere.
+
+Opened nothing, no idle row: the 1000 USDG bankroll is fully deployed (a00119, a00121, a00122, a00123).
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
