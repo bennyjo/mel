@@ -40685,3 +40685,15 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-d8527ab2`, lease acquired; clone unshallowed, `main` on `origin/main` (f15edce, about 1 h old, no collision). 21Z is not a full-cycle hour. `settle run`: nothing due, 0 allocation rows settled. Forecast ledger (run with `env -u MEL_RPC_URL`): 1 due, 1 settled (f004134 baseline 7 d, realized +16.77%), 0 voided, 1 next baseline recorded. Score ran. No retro (light tick), no strategy edit.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2150 - 2026-12-27 ~01:02-01:20 UTC - full
+
+Runner `cloud-d81d35ec`, lease acquired; clone unshallowed, `main` on `origin/main` (25245d7, about 4 h old, no collision). 01Z is a full-cycle hour. Every core command ran with `MEL_RPC_URL` unset. `settle run`: nothing due, 0 allocation rows settled (a00118 Spark not yet listed due). Forecast ledger: 0 of 101 due, 0 settled, 0 voided. Score ran: agent vs best baseline overall -2.15% [-3.71%, -0.59%], n 1051. Retro `retro-2026-12-27-0115.md` covers the nine agent 1 d rows the 20Z tick settled (cycle 2147 had none to retro): largest misses f004392 Morpho aa586d +0.47 pp (utilization held at 0.715, so the x0.93 decay did not come) and f004400 Arcadia Senior -0.48 pp. No strategy edit: `strategy/forecast_rule.py` is held by open E-2026-12-14-a.
+
+Cost: Morpho round trip 1.8 bps, vault 5.6 bps, v3 pool 6.7 bps, under the 25 bps cap. `venues.jsonl` last quoted 2026-12-25T19:03Z, no refresh. Quote `--rank-by rate --top 20`: 20 rows, 0 new baselines (60 live). Morpho aa586d 13.16% at util 0.715, 1efd13 4.95% at 0.900, ArcadiaV2 Debt 17.84%, Arcadia Senior 13.69%, Spark 3.73%, Steakhouse 3.31%.
+
+Recorded 10 agent forecasts at 1 d (f004445-f004454), the 1 d horizon having freed on all ten researched venues; 3 d and 7 d rows still live. All from `strategy/forecast_rule.py`. One input error to own: for Arcadia Senior f004451 I fed the rule the 21Z baseline read (no trailing day, trailing week 16.79%, so min(t7, 0.20) = 16.79%), but the live record read showed no trailing week either, where the rule gives advert x0.85 = 11.64%. The row stands as recorded; a live forecast is never revised. Next cycle takes the vault trailing inputs from the live read, not the last baseline row.
+
+Opened nothing, no idle row: the 1000 USDG bankroll is fully deployed (a00118 Spark, a00119 Arcadia Senior, a00121 Morpho 1efd13, a00122 Morpho aa586d).
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
