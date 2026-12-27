@@ -40727,3 +40727,9 @@ No agent forecasts recorded: every horizon on all ten researched venues still ha
 Opened a00123, Spark Savings `0xde770c84`, 250 USDG, 7 d, forecast 3.80% gross (rule: trailing week, no trailing day), 6.0 bps net over a ~1.1 bps round trip; 1 d and 3 d lose to cost. This redeploys the 250 USDG a00118 freed. Skipped: Morpho (at the 0.5 venue share with a00121, a00122), Arcadia Senior (a00119 holds its 250 market share), ArcadiaV2 Debt and Flock (blocked), Steakhouse (3.3%, below Spark). No idle row: the 1000 USDG bankroll is fully deployed (a00119, a00121, a00122, a00123).
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2155 - 2026-12-27 ~08:03 UTC - light
+
+Runner `cloud-f4830023`, lease acquired; clone unshallowed, `main` on `origin/main` (0aa7319, 1 h old, no collision). 08Z is not a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 1 of 111 due, 0 settled, 1 voided (f004404, baseline 1 d on 0xe24cabdf, not exitable at the horizon: simulated withdraw of 500 USDG reverted for every holder tried), 1 next baseline recorded. Score ran (overall net_delta +5.82%, 4 open: a00119, a00121, a00122, a00123; bankroll fully deployed). No retro, no strategy edit.
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
