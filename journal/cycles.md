@@ -40739,3 +40739,15 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-26856d5c`, lease acquired; clone unshallowed, `main` on `origin/main` (ff9d73b, 3 h old, no collision). 12Z is not a full-cycle hour. `MEL_RPC_URL` was set in this runner's shell and was unset for every core command. Allocations: nothing due. Forecast ledger: 1 of 111 due, 1 settled (f004409 baseline 1 d on 0x9d53d5e3, realized +0.15%), 0 voided, 1 next baseline recorded. Score ran (overall net_delta +5.82%, n 116, unchanged). No retro, no strategy edit.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2157 - 2026-12-27 ~13:03 UTC - full
+
+Runner `cloud-1a9b440f`, lease acquired; clone unshallowed, `main` on `origin/main` (0f05178, 1 h old, no collision). 13Z is a full-cycle hour. `MEL_RPC_URL` unset for every core command. `settle run`: nothing due. Forecast ledger: 0 of 111 due, nothing settled, voided or recorded. Score ran (overall net_delta +5.82%, n 116, unchanged; 4 open). No retro: nothing settled since `retro-2026-12-27-0710.md`, and no agent forecast row settled. No strategy edit; `strategy/forecast_rule.py` is held by open E-2026-12-14-a.
+
+Cost: Morpho 1.8 bps, vault 5.7 bps, v3 pool 6.8 bps; under the 25 bps cap. `venues.jsonl` last quoted 2026-12-25T19:03Z (42 h), no refresh. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 11.52% at util 0.669 (down from 13.07% / 0.716 at 07Z), 1efd13 4.95% at 0.900, 919a9b 3.86%; ArcadiaV2 Debt 17.84% (blocked), Arcadia Senior 13.69%, Spark 3.73%, Steakhouse 3.34%.
+
+No agent forecasts recorded: every horizon on all ten researched venues still has a live row; the 3 d rows mature 13:27-13:29Z, after this run, so the 19Z cycle can record them once a light tick settles them.
+
+Opened nothing, no idle row: the 1000 USDG bankroll is fully deployed (a00119, a00121, a00122, a00123; next maturities a00119 and a00122 in ~1.3 d).
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
