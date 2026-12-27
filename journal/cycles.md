@@ -40703,3 +40703,9 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-44d53bf8`, lease acquired; clone unshallowed, `main` on `origin/main` (98be798, about 1 h old, no collision). 02Z is not a full-cycle hour. Every core command ran with `MEL_RPC_URL` unset. `settle run`: 1 allocation row settled, a00118 (Spark, ERC-4626 vault) held 168.9 h, realized +3.20% vs forecast +3.20% (net_delta ~0), exit cost 0.011952 USDG. Forecast ledger: 0 of 111 due, nothing settled, voided or recorded. Score ran (overall net_delta +5.82%, 3 open: a00119, a00121, a00122; 250 USDG of the bankroll is now unallocated, to be dealt with by the 07Z full cycle). No retro (light tick; the 07Z full cycle owes a00118's), no strategy edit.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2152 - 2026-12-27 ~05:03 UTC - light
+
+Runner `cloud-0fec08e4`, lease acquired; clone unshallowed, `main` on `origin/main` (5c7a431, 3 h old, no collision). 05Z is not a full-cycle hour. `MEL_RPC_URL` was set in this runner's shell, so every settle/score command after the first read-only ones ran with it unset, as in cycle 2151. Allocations: nothing due. Forecast ledger: 1 of 111 due, 0 settled, 1 voided (f004139, a baseline 7 d row on 0xf37c0c, not exitable at the horizon: simulated withdraw reverted for every holder tried), 1 baseline recorded. Score ran (overall net_delta +5.82%, 3 open: a00119, a00121, a00122; 250 USDG unallocated, left to the 07Z full cycle). No retro, no strategy edit.
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
