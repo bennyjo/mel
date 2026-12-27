@@ -40715,3 +40715,15 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-94ab7258`, lease acquired; clone unshallowed, `main` on `origin/main` (d41b82d, 1 h old, no collision). 06Z is not a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 1 of 111 due, 1 settled (f004140 baseline 7 d, realized +52.09%), 0 voided, 1 next baseline recorded. Score ran (overall net_delta +5.82%, 3 open; 250 USDG unallocated, left to the 07Z full cycle). No retro, no strategy edit.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2154 - 2026-12-27 ~07:02-07:12 UTC - full
+
+Runner `cloud-9a3093af`, lease acquired; clone unshallowed, `main` on `origin/main` (8b0c290, about 1 h old, no collision). 07Z is a full-cycle hour. `MEL_RPC_URL` unset for every core command. `settle run`: nothing due, 0 allocation rows settled. Forecast ledger: 0 of 111 due, nothing settled, voided or recorded. Score ran (overall net_delta +5.82%, n 116; agent vs best baseline unchanged). Retro `retro-2026-12-27-0710.md` covers a00118 (Spark, realized 3.20% net vs 3.20% forecast, no miss). No strategy edit: nothing settled argues for one, and `strategy/forecast_rule.py` is held by open E-2026-12-14-a.
+
+Cost: Morpho round trip 1.8 bps, vault 5.7 bps, v3 pool 6.8 bps at 50 USDG; under the 25 bps cap. `venues.jsonl` last quoted 2026-12-25T19:03Z, no refresh. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 13.07% at util 0.716, 1efd13 4.95% at 0.900, ArcadiaV2 Debt 17.84% (blocked), Arcadia Senior 13.69%, Spark 3.73%, Steakhouse 3.32%.
+
+No agent forecasts recorded: every horizon on all ten researched venues still has a live row (1 d from cycle 2150, 3 d from 12-24 13Z, 7 d from 12-20..12-25), so `record` has nothing free. The 3 d rows free after 13:27Z, the earliest 7 d rows after 19:13Z.
+
+Opened a00123, Spark Savings `0xde770c84`, 250 USDG, 7 d, forecast 3.80% gross (rule: trailing week, no trailing day), 6.0 bps net over a ~1.1 bps round trip; 1 d and 3 d lose to cost. This redeploys the 250 USDG a00118 freed. Skipped: Morpho (at the 0.5 venue share with a00121, a00122), Arcadia Senior (a00119 holds its 250 market share), ArcadiaV2 Debt and Flock (blocked), Steakhouse (3.3%, below Spark). No idle row: the 1000 USDG bankroll is fully deployed (a00119, a00121, a00122, a00123).
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
