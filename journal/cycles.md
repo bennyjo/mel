@@ -40811,3 +40811,15 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-ffcb63a2`, lease acquired; clone unshallowed, `main` on `origin/main` (a34ef81, 2 h old, no collision). 06Z is not a full-cycle hour. `MEL_RPC_URL` is set in this environment and was unset for every core command. Allocations: nothing due. Forecast ledger: 1 of 101 due; 1 settled (f004200 baseline, realized +0.00%), 0 voided, 1 next baseline recorded. Slowest read 2.6 s, no budget line. Score ran: overall net_delta +5.82%, n 116, unchanged. No retro on a light tick; 07Z owes one.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2166 - 2026-12-28 ~07:03 UTC - full
+
+Runner `cloud-102b6657`, lease acquired; clone unshallowed, `main` on `origin/main` (3ddca35, 2165 at 06:03Z, 59 min old, no collision). 07Z is a full-cycle hour. `MEL_RPC_URL` unset for every core command. `settle run`: nothing due. Forecast ledger: 0 of 101 due; 0 settled, 0 voided. No `settle venue` or `settle budget` line (nothing read). Score ran (overall net_delta +5.82%, n 116, unchanged; 4 open). Retro `retro-2026-12-28-0710.md` covers the nine agent 1 d rows the 04Z tick settled: seven within 0.05 pts; Morpho aa586d f004445 -0.63 pts (utilization still sliding); Arcadia Senior f004451 -5.60 pts on the no-trailing-day t7 fallback, the second such row after f004343. That is evidence for the deep retro, not an edit: `strategy/forecast_rule.py` is held by open E-2026-12-14-a.
+
+Cost: Morpho 1.7 bps, vault 5.5 bps, v3 pool 6.6 bps; under the 25 bps cap. `venues.jsonl` last quoted 2026-12-25T19:03Z (60 h), no refresh. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 11.57% at util 0.681 (up from 0.669), 1efd13 4.95% at 0.900, 919a9b 3.86%; ArcadiaV2 Debt 17.84% (blocked), Arcadia Senior 13.12%, Spark 3.73%, Steakhouse 3.40%.
+
+Agent forecasts: 10 rows recorded at 1 d (f004517-f004526), the only horizon free on the ten researched venues. Morpho rows are the rule on the live quote (aa586d 10.76% = spot x0.93). The vault rows use the rule on the latest baseline reads, and three of them differ from the rule on the live read the row captured. Arcadia Senior f004525 12.63% (t24 from the 19Z read); its live read had neither t24 nor t7, so the rule there gives advert x0.85 = 11.16%, 1.47 pts lower. Spark f004524 3.80% (live t24 3.78%). Arcadia Debt f004526 20.57% (live t7 20.24%). Steakhouse f004523 3.65% matches. Next cycle: run the rule on the row's own live snapshot.
+
+Opened nothing, no idle row: the 1000 USDG bankroll is fully deployed (a00119, a00121, a00122, a00123; a00119 and a00122 mature in ~12 h).
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
