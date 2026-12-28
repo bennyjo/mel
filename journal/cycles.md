@@ -40879,3 +40879,9 @@ Agent forecasts: 0 recorded; all ten researched venues have live agent rows at a
 Opened a00124 Morpho aa586d 250 USDG 3 d at 10.20% gross (rule: spot x0.93, util under target), 7.6 bps net forecast; a00125 Arcadia Senior 250 USDG 7 d at 8.61% gross (rule: no t7d, so trailing day), 14.7 bps net forecast. No idle row: the 1000 USDG bankroll is fully deployed (a00121, a00123, a00124, a00125).
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2174 - 2026-12-28 ~20:05 UTC - light
+
+Runner `cloud-399b4d4e`, lease acquired; clone unshallowed, `main` on `origin/main` (9494f73, 2173 at 19:31Z, 31 min old, no collision). 20Z is not a full-cycle hour. `MEL_RPC_URL` unset. Allocations: nothing due. Forecast ledger: 1 of 111 due (f004234 agent, Morpho 0x9d53d5e3 c845da65, 7 d); 0 settled, 0 voided, 0 recorded. The exit quote failed after 9 attempts with `HTTP 404: b''` (the same empty-body 404 as cycle 2172), so it stays open as a retry. Score: overall net_delta +5.68%, n 118.
+
+Chain: empty-body 404s on reads again; nothing for `CHAIN.md` yet.
