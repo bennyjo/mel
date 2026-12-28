@@ -40835,3 +40835,15 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-b8db9edc`, lease acquired; clone unshallowed, `main` on `origin/main` (3688de6, deep retro 08:52Z, not a cycle commit, no collision). 09Z is not a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 1 of 110 due; 0 settled, 1 voided (f004457 baseline 0xe24cabdf, 1 d: simulated withdraw of 500 USDG reverted for every holder), 1 next baseline recorded. Read 86.8 s, no budget line. Score ran: overall net_delta +5.82%, n 116, unchanged. No retro on a light tick; 13Z owes one.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2169 - 2026-12-28 ~13:03 UTC - full
+
+Runner `cloud-4c800fb7`, lease acquired; clone unshallowed, `main` on `origin/main` (308e13f, 2168 at 09:06Z, 4 h old, no collision). 13Z is a full-cycle hour. `MEL_RPC_URL` unset for every core command. `settle run`: nothing due. Forecast ledger: 1 of 110 due; 1 settled (f004458 baseline Morpho, realized +0.15%), 0 voided, 1 next baseline recorded. Read 1.5 s, no budget line. Score ran (overall net_delta +5.82%, n 116, unchanged; 4 open). Retro `retro-2026-12-28-1310.md` covers f004207 (agent 7 d Morpho 1efd13, -0.02 pts; rule right, nothing to change). No open experiments; no strategy edit, no allocation settled to justify one.
+
+Cost: Morpho 1.7 bps, vault 5.5 bps, v3 pool 6.6 bps; under the 25 bps cap. `venues.jsonl` last quoted 2026-12-25T19:03Z (66 h), inside the three-day window, no refresh; the 19Z cycle should refresh. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 11.44% at util 0.681 (flat), 1efd13 4.95% at 0.900, 919a9b 3.86%; Arcadia Senior 13.12%, Spark 3.73%, Steakhouse 3.43%; ArcadiaV2 Debt blocked, not forecast (DEEP-2026-12-28).
+
+Agent forecasts: 1 recorded, f004529, Morpho 1efd13 7 d at 4.95% (rule: advert at the 0.90 target), the only free horizon; every other researched venue has live rows at all three horizons.
+
+Opened nothing, no idle row: the 1000 USDG bankroll is fully deployed (a00119, a00121, a00122, a00123; a00119 and a00122 mature in ~6 h).
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
