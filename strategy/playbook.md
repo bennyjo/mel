@@ -28,6 +28,12 @@ return beats a forecast that is wrong about a large one.
 2. **Filter before ranking.** Apply `strategy/venue-filters.json` to
    `journal/venues.jsonl` before looking at a single rate. Most venues on
    this chain are dust and dust produces the highest advertised numbers.
+   A venue in `blocked_venues` is not researched, so it gets no forecast
+   either: a `--rank-by rate` quote still lists it, and the 49 agent rows
+   recorded on ArcadiaV2 Global Dollar Debt (`0xf37c0c59`, blocked since
+   cycle 51) all voided not exitable (latest `f004190`, `f004345`,
+   `f004454`), each after an exit read that retried inside the settle
+   budget. (DEEP-2026-12-28)
 
 3. **Convert the rate into a hold.** `python3 core/cost.py --apy X --kind K
    --hold-days D` gives the break-even. At 250 USDG on Morpho, break-even is
@@ -157,7 +163,7 @@ return beats a forecast that is wrong about a large one.
   rule missed upward. Forecast an Arcadia tranche at its trailing week. `a00066`
   (7 d, settled cycle 1032) forecast 13.5%, above its 13.9% trailing week's
   low end toward the advert, and realized about 10.6% as the rate decayed
-  to 10%: never forecast a tranche above its trailing week. At 7 d and longer, forecast the trailing week itself: the window always holds one weekly share-price lump, and the trailing day misses it (`a00082`, `a00090`, `a00094`; `E-2026-11-29-a` kept 2026-12-14). A tranche's `idle_assets` reads 0 because its exit is the
+  to 10%: never forecast a tranche above its trailing week. At 7 d and longer, forecast the trailing week itself: the window always holds one weekly share-price lump, and the trailing day misses it (`a00082`, `a00090`, `a00094`; `E-2026-11-29-a` kept 2026-12-14). Under 7 d with no trailing-day read, forecast min(trailing week, 0.20): the week then carries the lump a 1-3 d window usually misses (`f002898`, `f003685`, `f003738`; `E-2026-12-14-a` kept 2026-12-28, replay PASS for 14 d, but it tied the parent over the window because no lump-heavy week arrived, so the cap is a guard, not a measured gain; the capped branch still ran 3.5-5.6 pts high on `f004343`, `f004451` where the 0.85 haircut came within 0.4). A tranche's `idle_assets` reads 0 because its exit is the
   pool's cash, so check the engine's exit simulation, not that field.
 
 - **A credit vault's exit is its idle cash, and it can drain under you.**
