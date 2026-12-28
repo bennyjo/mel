@@ -40865,3 +40865,17 @@ Chain: nothing new.
 Runner `cloud-08360391`, lease acquired; clone unshallowed, `main` on `origin/main` (36b1cfb, 2171 at 17:03Z, 1 h old, no collision). 18Z is not a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 23 of 111+ due, 0 settled, 0 voided, 0 recorded. Two `forecast.py settle` runs both stalled on exit reads: the endpoint returned `HTTP 404: b''` after 9 attempts for 0x5f009e07 (f004484, 109-125 s) and Morpho 0b6969 (f004483, 105 s); both stay open as retry, f004482 deferred. 22 rows left for the next tick, none voided. This looks like the public endpoint degrading, not a venue answer. Score ran: overall net_delta +5.82%, n 116, unchanged. No retro on a light tick; 19Z is a full hour.
 
 Chain: public RPC returned empty-body 404s on reads this hour; nothing for `CHAIN.md` yet.
+
+## Cycle 2173 - 2026-12-28 ~19:03 UTC - full
+
+Runner `cloud-69ab53d3`, lease acquired; clone unshallowed, `main` on `origin/main` (09d4e12, 2172 at 18:10Z, 52 min old, no collision). 19Z is a full-cycle hour. `MEL_RPC_URL` unset for every core command. Forecast ledger: 26 of 111 due, all baseline; 20 settled, 6 voided (f004483, f004474 Morpho 0b6969 free liquidity 10 and 0 USDG under 2x250; f004500 0x925f92f0, f004391 and f004490 Flock 0xd42174d3, f004488 Arcadia Debt 0xf37c0c59: simulated withdraw of 500 USDG reverted for every holder), 26 next baselines recorded, 0 left due. Slowest read 51.1 s, no budget line; the 18Z 404s did not recur (0 errors, 27 rate-limited). Arcus and pool baselines settled near -99.6% (price-moving venues).
+
+Settled two allocations as they matured mid-cycle: a00122 Morpho aa586d 3 d realized 11.62% net vs 12.17% forecast (0.226 USDG); a00119 Arcadia Senior 7 d realized 14.18% net vs 18.87% (0.637 USDG). Both rate misses; retro `retro-2026-12-28-1935.md`. Score before the settles: overall net_delta +5.82%, n 116. No open experiments; no strategy edit (one row each, the Arcadia t7d branch flagged for the deep retro).
+
+Cost: Morpho 0.3 bps, vault 1.1 bps, v3 pool 2.2 bps at 250 USDG (gas 0.020 gwei); under the 25 bps cap. `venues.jsonl` was 72 h old, refreshed (329 rows). Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 10.97% at util 0.668 (falling from 0.681), 1efd13 4.95% at 0.900, 919a9b 3.86%; Arcadia Senior 13.12% advert, trailing day 8.61%, no trailing week; Spark 3.73%, Steakhouse 3.46%.
+
+Agent forecasts: 0 recorded; all ten researched venues have live agent rows at all three horizons.
+
+Opened a00124 Morpho aa586d 250 USDG 3 d at 10.20% gross (rule: spot x0.93, util under target), 7.6 bps net forecast; a00125 Arcadia Senior 250 USDG 7 d at 8.61% gross (rule: no t7d, so trailing day), 14.7 bps net forecast. No idle row: the 1000 USDG bankroll is fully deployed (a00121, a00123, a00124, a00125).
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
