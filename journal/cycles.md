@@ -40859,3 +40859,9 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-496e0ffd`, lease acquired; clone unshallowed, `main` on `origin/main` (7eefd9f, 2170 at 16:05Z, 58 min old, no collision). 17Z is not a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 1 of 111 due; 1 settled (f004471 baseline Morpho aa586d 1 d, realized +11.09%), 0 voided, 1 next baseline recorded. Read 2.0 s, no budget line. Score ran: overall net_delta +5.82%, n 116, unchanged. No retro on a light tick (no agent row or allocation settled); 19Z is a full hour.
 
 Chain: nothing new.
+
+## Cycle 2172 - 2026-12-28 ~18:03 UTC - light
+
+Runner `cloud-08360391`, lease acquired; clone unshallowed, `main` on `origin/main` (36b1cfb, 2171 at 17:03Z, 1 h old, no collision). 18Z is not a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 23 of 111+ due, 0 settled, 0 voided, 0 recorded. Two `forecast.py settle` runs both stalled on exit reads: the endpoint returned `HTTP 404: b''` after 9 attempts for 0x5f009e07 (f004484, 109-125 s) and Morpho 0b6969 (f004483, 105 s); both stay open as retry, f004482 deferred. 22 rows left for the next tick, none voided. This looks like the public endpoint degrading, not a venue answer. Score ran: overall net_delta +5.82%, n 116, unchanged. No retro on a light tick; 19Z is a full hour.
+
+Chain: public RPC returned empty-body 404s on reads this hour; nothing for `CHAIN.md` yet.
