@@ -40921,3 +40921,9 @@ Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud en
 Runner `cloud-b5246ea5`, lease acquired; clone unshallowed, `main` on `origin/main` (a364096, deep-retro 08:42Z; last `cycle N:` commit 2177 at 07Z, no collision). 09Z is not a full-cycle hour. Allocations: nothing due. Forecast ledger: 13 of 111 due; 0 settled, 0 voided, 0 baselines recorded. `settle` hit the 240 s budget after 2 venues: f004526 and f004525 (vault exit reads, 118 s and 103 s) returned retry on `HTTP 404: b''` from the RPC endpoint (the 404s seen in 2172/2174 are back); f004524 deferred; 11 rows left for the next run. Score ran: overall net_delta +5.68%, n 118, unchanged. No retro on a light tick.
 
 Chain: intermittent HTTP 404 on exit reads; nothing else new.
+
+## Cycle 2179 - 2026-12-29 ~10:03 UTC - light
+
+Runner `cloud-bcab294c`, lease acquired; clone unshallowed, `main` on `origin/main` (5631cb8, cycle 2178 at 09:07Z, no collision). 10Z is not a full-cycle hour. Allocations: nothing due. Forecast ledger: 13 of 111 due; 0 settled, 0 voided, 0 baselines recorded. `settle` used 218 s on 1 of 12 venues: f004526 (vault 0xf37c0c) retry on `HTTP 404: b''` after 124 s, f004525 deferred; 12 rows left for the next run. Score ran: overall net_delta +5.68%, n 118, unchanged. No retro on a light tick.
+
+Chain: the intermittent empty-body 404s on vault exit reads persist (second tick running); already in proposals.md.
