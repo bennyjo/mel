@@ -40927,3 +40927,9 @@ Chain: intermittent HTTP 404 on exit reads; nothing else new.
 Runner `cloud-bcab294c`, lease acquired; clone unshallowed, `main` on `origin/main` (5631cb8, cycle 2178 at 09:07Z, no collision). 10Z is not a full-cycle hour. Allocations: nothing due. Forecast ledger: 13 of 111 due; 0 settled, 0 voided, 0 baselines recorded. `settle` used 218 s on 1 of 12 venues: f004526 (vault 0xf37c0c) retry on `HTTP 404: b''` after 124 s, f004525 deferred; 12 rows left for the next run. Score ran: overall net_delta +5.68%, n 118, unchanged. No retro on a light tick.
 
 Chain: the intermittent empty-body 404s on vault exit reads persist (second tick running); already in proposals.md.
+
+## Cycle 2180 - 2026-12-29 ~11:03 UTC - light
+
+Runner `cloud-46d0b0c5`, lease acquired; clone unshallowed, `main` on `origin/main` (e80cc5d, cycle 2179 at 10:06Z; last `cycle N:` commit over 20 min old at start, no collision). 11Z is not a full-cycle hour. Allocations: nothing due. Forecast ledger: 13 of 111 due; 0 settled, 0 voided, 0 baselines recorded. `settle` hit the 240 s budget after 2 venues: f004526 (130 s) and f004525 (109 s) retry on `HTTP 404: b''` from vault exit reads; f004524 deferred; 11 rows left. Score ran: overall net_delta +5.68%, n 118, unchanged. No retro on a light tick.
+
+Chain: the empty-body 404s on vault exit reads persist (third tick running, since 09Z); already in proposals.md. f004525/f004526 are now ~4 h past horizon; void-as-inconclusive comes at 6 h.
