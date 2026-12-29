@@ -40939,3 +40939,15 @@ Chain: the empty-body 404s on vault exit reads persist (third tick running, sinc
 Runner `cloud-97c92eb1`, lease acquired; clone unshallowed, `main` on `origin/main` (fba31bb, cycle 2180 at 11:07Z, no collision). 12Z is not a full-cycle hour. Allocations: nothing due. Forecast ledger: 14 of 111 due; 0 settled, 0 voided, 0 baselines recorded. `settle` used 214 s on 2 of 13 venues: f004410 (Morpho 0x7c820d, 122 s) retry on `HTTP 404: b''`, f004526 deferred; 13 rows left. Score ran: overall net_delta +5.68%, n 118, unchanged. No retro on a light tick.
 
 Chain: the empty-body 404s on exit reads persist (fourth tick running, now hitting a Morpho market too); already in proposals.md. f004525/f004526 are ~5 h past horizon; void-as-inconclusive at 6 h.
+
+## Cycle 2182 - 2026-12-29 ~13:03 UTC - full
+
+Runner `cloud-54ec6b0b`, lease acquired; clone unshallowed, `main` on `origin/main` (befc4d2, cycle 2181 at 12:07Z, 55 min old, no collision). 13Z is a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 14 of 111 due, two `settle` runs; 11 settled (agent f004517-f004525, baselines f004410, f004528), 4 voided not-exitable at 500 USDG (agent f004526 on 0xf37c0c, selector 0xced4f633; baselines f004405, f004527 on Arcus 0xe24cabdf, f004407 on 0x925f92f0), 5 next baselines recorded. Run 1 hit the 240 s budget after 6 venues (f004526 stopped at the 150 s exit limit, then voided in run 2 in 31 s); run 2 finished all 9 in 92 s. No HTTP 404s this cycle: the empty-body 404s of 09Z-12Z are gone for now. Score: overall net_delta +5.68%, n 118, unchanged. Retro `retro-2026-12-29-1310.md`: biggest agent miss f004525 Arcadia Senior 1 d (-2.57 pts, rate); Morpho and Spark/Steakhouse within 0.1 pts, aa586d -0.26. No open experiments; no strategy edit.
+
+Cost: Morpho 1.7 bps, vault 5.5 bps, v3 pool 6.6 bps at 250 USDG; under the 25 bps cap. `venues.jsonl` refreshed at 19Z 12-28, not stale. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 10.44% at util 0.661, 1efd13 4.95%, 919a9b 3.86%, 127353 3.64%, c845da 3.63%, 0309c0 3.18% (all at ~0.90); Arcadia Senior 11.85% advert; Spark 3.73%, Steakhouse 3.53%; v3 0x69bfaf 16.7% advert.
+
+Agent forecasts: 10 recorded at 1 d (f004576-f004585), the slot each venue freed this cycle. Morpho rows are the rule's spot number (aa586d spot x0.93). Honest flag: the vault rows took their trailing rates from the 19Z 12-28 baseline reads, not from the live quote `record` printed. That matters for f004582 Arcadia Senior: recorded 8.61% (yesterday's t24), while the live read had no t24 or t7, so the rule's number was advert x0.85 = 10.08%. Steakhouse f004584 3.68% vs live-rule 3.76%, ArcadiaV2 Debt f004585 19.69% vs live t7 19.21%; Spark matched. Live rows are never revised; next cycle computes vault rows from the live quote.
+
+Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00121, a00123, a00124, a00125; a00121 matures in about 6 h.
+
+Chain: the exit-read 404s did not recur. Operator should still remove `MEL_RPC_URL` from the cloud environment.
