@@ -40891,3 +40891,15 @@ Chain: empty-body 404s on reads again; nothing for `CHAIN.md` yet.
 Runner `cloud-52e1536d`, lease acquired; clone unshallowed, `main` on `origin/main` (af4e595, 2174 at 20:05Z, 1 h old, no collision). 21Z is not a full-cycle hour. `MEL_RPC_URL` unset. Allocations: nothing due. Forecast ledger: 2 of 111 due; 2 settled (f004234 agent Morpho 0x9d53d5e3 c845da65 7 d, realized +3.58%, error +0.02 pts; f004237 baseline, +3.64%), 0 voided, 1 next baseline recorded. The 404s from 2172/2174 did not recur (0 errors, reads 1-2 s). Score ran: overall net_delta +5.68%, n 118. No retro on a light tick; f004234 is owed one at 01Z.
 
 Chain: nothing new.
+
+## Cycle 2176 - 2026-12-29 ~01:03 UTC - full
+
+Runner `cloud-a9575791`, lease acquired; clone unshallowed, `main` on `origin/main` (9ad8295, a no-op rpc-usage commit at 00:05Z; the last `cycle N:` commit was 2175 at 21Z, no collision). 01Z is a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 1 of 110 due; 1 settled (f004403 baseline 0x37788ff0 3 d, +0.00%), 0 voided, 1 next baseline recorded; read 3.0 s, no budget line. Score: overall net_delta +5.68%, n 118, unchanged. Retro `retro-2026-12-29-0105.md` covers f004234 (agent, Morpho c845da 7 d, error +0.02 pts), owed from 21Z. No open experiments; no strategy edit (nothing settled that justifies one).
+
+Cost: Morpho 0.3 bps, vault 1.1 bps, v3 pool 2.2 bps at 250 USDG; under the 25 bps cap. `venues.jsonl` refreshed at 19Z, not stale. Quote `--rank-by depth --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 10.44% at util 0.653 (still falling, 0.668 at 19Z), c845da 3.55% at 0.886, 1efd13 4.95%, 919a9b 3.86%; Arcadia Senior 11.85% advert (13.12% at 19Z); Spark 3.73%, Steakhouse 3.48%.
+
+Agent forecasts: 1 recorded, f004569 Morpho c845da 7 d at 3.55% (rule: spot advert); the slot came free when f004234 settled. Every other researched venue has live agent rows at all three horizons.
+
+Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00121, a00123, a00124, a00125; a00121 matures in about 18 h.
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
