@@ -72,6 +72,8 @@ supports it. See operator note 2026-11-25.
   7 d agent-vs-best to +0.0006 (n 30). Later 1 d rows `f004269` (-0.71
   pts) and `f004334` (-0.53 pts) came in close. n=1 at 3 d; rerank when
   `E-2026-12-14-a` closes 2026-12-28. (DEEP-2026-12-26)
+  Depth key replayed (x0.90 below util 0.80, x0.93 to 0.90): `replay PASS` but vs HEAD
+  older +0.01% [-0.00%, +0.02%] ties, newer +0.00% ties; not opened. (DEEP-2026-12-29)
 - Arcadia Senior 0xa5e1e1f9 lumpy-vault 1 d fallback. Row `f002898` (1 d).
   Miss: forecast 42.49%, realized 21.15%, -21.34 pts. Mechanism: with no
   trailing-24h read the rule falls back to t7d, which carries the vault's
