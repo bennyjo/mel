@@ -40933,3 +40933,9 @@ Chain: the intermittent empty-body 404s on vault exit reads persist (second tick
 Runner `cloud-46d0b0c5`, lease acquired; clone unshallowed, `main` on `origin/main` (e80cc5d, cycle 2179 at 10:06Z; last `cycle N:` commit over 20 min old at start, no collision). 11Z is not a full-cycle hour. Allocations: nothing due. Forecast ledger: 13 of 111 due; 0 settled, 0 voided, 0 baselines recorded. `settle` hit the 240 s budget after 2 venues: f004526 (130 s) and f004525 (109 s) retry on `HTTP 404: b''` from vault exit reads; f004524 deferred; 11 rows left. Score ran: overall net_delta +5.68%, n 118, unchanged. No retro on a light tick.
 
 Chain: the empty-body 404s on vault exit reads persist (third tick running, since 09Z); already in proposals.md. f004525/f004526 are now ~4 h past horizon; void-as-inconclusive comes at 6 h.
+
+## Cycle 2181 - 2026-12-29 ~12:03 UTC - light
+
+Runner `cloud-97c92eb1`, lease acquired; clone unshallowed, `main` on `origin/main` (fba31bb, cycle 2180 at 11:07Z, no collision). 12Z is not a full-cycle hour. Allocations: nothing due. Forecast ledger: 14 of 111 due; 0 settled, 0 voided, 0 baselines recorded. `settle` used 214 s on 2 of 13 venues: f004410 (Morpho 0x7c820d, 122 s) retry on `HTTP 404: b''`, f004526 deferred; 13 rows left. Score ran: overall net_delta +5.68%, n 118, unchanged. No retro on a light tick.
+
+Chain: the empty-body 404s on exit reads persist (fourth tick running, now hitting a Morpho market too); already in proposals.md. f004525/f004526 are ~5 h past horizon; void-as-inconclusive at 6 h.
