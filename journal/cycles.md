@@ -40915,3 +40915,9 @@ Agent forecasts: 1 recorded, f004570 Morpho 0309c0 7 d at 3.18% (rule: IRM spot 
 Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00121, a00123, a00124, a00125; a00121 matures in about 12 h.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2178 - 2026-12-29 ~09:03 UTC - light
+
+Runner `cloud-b5246ea5`, lease acquired; clone unshallowed, `main` on `origin/main` (a364096, deep-retro 08:42Z; last `cycle N:` commit 2177 at 07Z, no collision). 09Z is not a full-cycle hour. Allocations: nothing due. Forecast ledger: 13 of 111 due; 0 settled, 0 voided, 0 baselines recorded. `settle` hit the 240 s budget after 2 venues: f004526 and f004525 (vault exit reads, 118 s and 103 s) returned retry on `HTTP 404: b''` from the RPC endpoint (the 404s seen in 2172/2174 are back); f004524 deferred; 11 rows left for the next run. Score ran: overall net_delta +5.68%, n 118, unchanged. No retro on a light tick.
+
+Chain: intermittent HTTP 404 on exit reads; nothing else new.
