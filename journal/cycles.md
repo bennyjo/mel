@@ -40951,3 +40951,15 @@ Agent forecasts: 10 recorded at 1 d (f004576-f004585), the slot each venue freed
 Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00121, a00123, a00124, a00125; a00121 matures in about 6 h.
 
 Chain: the exit-read 404s did not recur. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2183 - 2026-12-29 ~19:03 UTC - full
+
+Runner `cloud-dc5701d3`, lease acquired; clone unshallowed, `main` on `origin/main` (b1769c6, a no-op tick at 18:05Z; last `cycle N:` commit 2182 at 13:13Z, no collision). 19Z is a full-cycle hour. The first `forecast.py settle` and `cost.py` ran on the environment's `MEL_RPC_URL` (the custom gateway) and every call, even `eth_blockNumber`, failed `HTTP 404: b''` (f004540 retry after 109 s); with `MEL_RPC_URL` unset the public endpoint answered at once, so every later core command ran unset. Forecast ledger: two more `settle` runs; 22 settled (agent f004281; 21 baselines), 5 voided (baselines, not exitable at 500 USDG, incl. 0xf37c0c and Flock 0xd42174d3), 26 next baselines recorded; 0 due left. Allocations: a00121 (Morpho 1efd13, 250 USDG, 7 d) matured at 19:27Z and settled 4.76% net vs 4.77% forecast (0.2229 USDG). Retro `retro-2026-12-29-1930.md`. No open experiments; no strategy edit.
+
+Cost: Morpho 1.7 bps, vault 5.5 bps, v3 pool 6.6 bps at 250 USDG; under the 25 bps cap. `venues.jsonl` refreshed 19Z 12-28, not stale. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 12.69% at util 0.743, 1efd13 4.95%, 919a9b 3.86%, 127353 3.64%, c845da 3.58%, 0309c0 3.18%; Arcadia Senior 11.85% advert; Spark 3.73%, Steakhouse 3.55%.
+
+Agent forecasts: 1 recorded, f004612 Morpho 127353 7 d at 3.64% (IRM spot, at target), the only free slot; every other researched venue's three horizons are live.
+
+Allocations: opened a00126, Morpho 1efd13, 250 USDG, 10080 min, gross 4.95% (rule: spot at target), forecast net 8.9 bps, no refusal. Bankroll fully deployed again (a00123, a00124, a00125, a00126), no idle row. Morpho venue share 0.5, at the cap; one position per market held.
+
+Chain: nothing new on chain. The 404s logged at 09Z-12Z were the `MEL_RPC_URL` gateway, not the chain: it still fails every request. Operator should remove or fix `MEL_RPC_URL` in the cloud environment (already asked in 2182).
