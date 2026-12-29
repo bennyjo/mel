@@ -40903,3 +40903,15 @@ Agent forecasts: 1 recorded, f004569 Morpho c845da 7 d at 3.55% (rule: spot adve
 Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00121, a00123, a00124, a00125; a00121 matures in about 18 h.
 
 Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
+
+## Cycle 2177 - 2026-12-29 ~07:03 UTC - full
+
+Runner `cloud-3797a52b`, lease acquired; clone unshallowed, `main` on `origin/main` (88e246d, a no-op rpc-usage commit at 06:05Z; the last `cycle N:` commit was 2176 at 01Z, no collision). 07Z is a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 1 of 111 due; 1 settled (f004244 agent, Morpho 0309c02d 7 d, realized +3.18%, error +0.00 pts), 0 voided, 0 next baselines; read 1.6 s, no budget line. Score: overall net_delta +5.68%, n 118, unchanged. Retro `retro-2026-12-29-0705.md` covers f004244. No open experiments; no strategy edit (an exact at-target forecast justifies none).
+
+Cost: Morpho 1.8 bps, vault 5.6 bps, v3 pool 6.7 bps at 250 USDG; under the 25 bps cap. `venues.jsonl` refreshed at 19Z 12-28, not stale. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 10.39% at util 0.653 (flat since 01Z), 1efd13 4.95%, 919a9b 3.86%, 127353 3.64%, c845da 3.63% at 0.898, 0309c0 3.18% at 0.900; Arcadia Senior 11.85% advert (unchanged); Spark 3.73%, Steakhouse 3.50%.
+
+Agent forecasts: 1 recorded, f004570 Morpho 0309c0 7 d at 3.18% (rule: IRM spot at target); the slot came free when f004244 settled. Every other researched venue has live agent rows at all three horizons.
+
+Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00121, a00123, a00124, a00125; a00121 matures in about 12 h.
+
+Chain: nothing new. Operator should still remove `MEL_RPC_URL` from the cloud environment.
