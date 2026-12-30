@@ -41011,3 +41011,9 @@ Agent forecasts: 10 recorded at 1 d (f004618-f004627), the slots freed this cycl
 Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123, a00124, a00125, a00126.
 
 Chain: nothing new; public endpoint answered at once.
+
+## Cycle 2189 - 2026-12-30 ~16:03 UTC - light
+
+Runner `cloud-70bc3bcb`, lease acquired; clone unshallowed, `main` on `origin/main` (7586866, no-op rpc line 15:11Z, no collision). 16Z is not a full-cycle hour. Allocations: nothing due. Forecast ledger: 8 of 111 due (baselines, 3 d); two `settle` runs settled nothing. The public endpoint answered HTTP 404 on the exit quote for 0x0309c0 (f004463) and vault 0x9b050c (f004462) after 9 attempts each (retry, not void); f004461 deferred for budget; 6 rows left for the next tick. Score ran; no change. No retro on a light tick.
+
+Chain: public endpoint returned HTTP 404 on exit-quote reads (about 105-120 s each); not in `CHAIN.md`.
