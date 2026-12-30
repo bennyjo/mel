@@ -40999,3 +40999,15 @@ Chain: nothing new; public endpoint answered at once.
 Runner `cloud-2a71c645`, lease acquired; clone unshallowed, `main` on `origin/main` (c154fc4, cycle 2186 at 07:05Z, no collision). 10Z is not a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 2 of 111 due; 1 settled (baseline f004297, Morpho 0xbeeff0, 7 d), 1 voided (baseline f004295, 0x925f92f0, not exitable at 500 USDG: simulated withdraw reverted for every holder), 2 next baselines recorded. Score ran: agent vs best baseline at 7 d -1.99% [-5.49%, +1.50%], not distinguishable. No retro on a light tick.
 
 Chain: nothing new; public endpoint answered at once.
+
+## Cycle 2188 - 2026-12-30 ~13:03 UTC - full
+
+Runner `cloud-130b412d`, lease acquired; clone unshallowed, `main` on `origin/main` (8d326d2, cycle 2187 at 10:07Z, no collision). 13Z is a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: four `settle` runs as the cycle-2182 1 d rows came due around 13:04Z; 10 settled (agent f004576-f004584, baseline f004572), 2 voided not exitable at 500 USDG (baseline f004574 on Arcus 0xe24cabdf, agent f004585 on 0xf37c0c), 2 next baselines recorded. Score: agent vs best baseline -2.07% [-3.57%, -0.57%]. Retro `retro-2026-12-30-1310.md` (agent rows only: aa586d x0.93 erred low again as utilization rose, +2.13 pts). No open experiments; no strategy edit.
+
+Cost: Morpho 1.8 bps, vault 5.6 bps, v3 pool 6.7 bps at 250 USDG; under the 25 bps cap. `venues.jsonl` refreshed 19Z 12-28, not stale. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 11.70% at util 0.718 (down from 0.738), 1efd13 4.95%, 919a9b 3.86%, 127353 3.64%, c845da 3.62%, 0309c0 3.18%; Arcadia Senior 11.31% advert; Spark 3.73%, Steakhouse 3.61%; v3 0x69bfaf 14.0% advert, 0x52e65b 4.3%.
+
+Agent forecasts: 10 recorded at 1 d (f004618-f004627), the slots freed this cycle, each the rule's number from live reads (vault trailing rates read live this time, fixing cycle 2182's stale-read flag): aa586d 10.88% (spot x0.93), other Morpho at spot, Spark 3.80% (t7d), Steakhouse 3.79% (t24), Arcadia Senior 11.89% (t7d, under the 0.20 cap), 0xf37c0c 18.50% (t7d; likely to void again as not exitable).
+
+Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123, a00124, a00125, a00126.
+
+Chain: nothing new; public endpoint answered at once.
