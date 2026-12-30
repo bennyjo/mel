@@ -40969,3 +40969,15 @@ Chain: nothing new on chain. The 404s logged at 09Z-12Z were the `MEL_RPC_URL` g
 Runner `cloud-48727ebb`, lease acquired; clone unshallowed, `main` on `origin/main` (ec01977, cycle 2183 at 19:29Z, no collision). 23Z is not a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 1 of 111 due; 1 settled (baseline f004286, Morpho 0xbeefff, 7 d, realized +3.38%), 0 voided, 1 next baseline recorded. Score ran: overall net_delta +5.63%, n 119. No retro on a light tick.
 
 Chain: nothing new; public endpoint answered at once.
+
+## Cycle 2185 - 2026-12-30 ~01:03 UTC - full
+
+Runner `cloud-dff92e95`, lease acquired; clone unshallowed, `main` on `origin/main` (f2eaf92, cycle 2184 at 23:03Z, no collision). 01Z is a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 0 of 111 due; 0 settled, 0 voided, 0 baselines recorded. Score: overall net_delta +5.63%, n 119, unchanged; agent vs best baseline -2.09% [-3.60%, -0.57%]. Nothing settled since `retro-2026-12-29-1930.md` except baseline f004286, so no retro. No open experiments; no strategy edit.
+
+Cost: Morpho 1.7 bps, vault 5.5 bps, v3 pool 6.6 bps at 250 USDG; under the 25 bps cap. `venues.jsonl` refreshed 19Z 12-28, not stale. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 12.82% at util 0.749 (up from 0.743), 1efd13 4.95%, 919a9b 3.86%, 127353 3.64%, 0309c0 3.64% (was 3.18%), c845da 3.59% at util 0.892; Arcadia Senior 11.85% advert; Spark 3.73%, Steakhouse 3.58%; v3 0x69bfaf 14.5% advert, 0x52e65b 6.5%.
+
+Agent forecasts: 0 recorded. All ten researched venues hold live agent rows at all three horizons; the other quoted rows are blocked (0xf37c0c, Flock), refused (Arcus 3x), have no advertised or trailing rate, or are v3 pools, for which `forecast_rule.py` returns no number.
+
+Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123, a00124, a00125, a00126.
+
+Chain: nothing new; public endpoint answered at once.
