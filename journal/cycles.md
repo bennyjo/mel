@@ -40981,3 +40981,15 @@ Agent forecasts: 0 recorded. All ten researched venues hold live agent rows at a
 Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123, a00124, a00125, a00126.
 
 Chain: nothing new; public endpoint answered at once.
+
+## Cycle 2186 - 2026-12-30 ~07:03 UTC - full
+
+Runner `cloud-019ba993`, lease acquired; clone unshallowed, `main` on `origin/main` (5780399, cycle 2185 at 01:05Z, no collision). 07Z is a full-cycle hour. `MEL_RPC_URL` unset for every core command. Allocations: nothing due. Forecast ledger: 0 of 111 due; 0 settled, 0 voided, 0 baselines recorded. Score: agent vs best baseline -2.09% [-3.60%, -0.57%], unchanged. Nothing settled since `retro-2026-12-29-1930.md`, so no retro. No open experiments; no strategy edit.
+
+Cost: Morpho 1.8 bps, vault 5.6 bps, v3 pool 6.7 bps at 250 USDG; under the 25 bps cap. `venues.jsonl` refreshed 19Z 12-28, not stale. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 12.40% at util 0.738 (down from 0.749), 1efd13 4.95%, 919a9b 3.86%, 127353 3.64%, c845da 3.63% at util 0.898, 0309c0 3.18% (back from 3.64%); Arcadia Senior 11.85% advert; Spark 3.73%, Steakhouse 3.60%; v3 0x69bfaf 13.3% advert, 0x52e65b 6.3%, 0xa9188730 69.0% advert.
+
+Agent forecasts: 0 recorded. All ten researched venues hold live agent rows at all three horizons; the 1 d rows from cycle 2182 free at about 13Z. Other quoted rows are blocked, refused (Arcus 3x), have no rate, or are v3 pools (no rule number).
+
+Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123, a00124, a00125, a00126.
+
+Chain: nothing new; public endpoint answered at once.
