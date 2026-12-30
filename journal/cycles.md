@@ -41023,3 +41023,11 @@ Chain: public endpoint returned HTTP 404 on exit-quote reads (about 105-120 s ea
 Runner `cloud-32aba878`, lease acquired; clone unshallowed, `main` on `origin/main` (19846e5, no-op rpc line 17:06Z, no collision). 18Z is not a full-cycle hour. Allocations: nothing due. Forecast ledger: 8 of 111 due (baselines, 3 d); one `settle` run settled nothing, voided nothing, recorded no baselines. Exit quotes for 0x0309c0 (f004463) and vault 0x9b050c (f004462) again failed with HTTP 404 after 9 attempts each (retry, not void); f004461 deferred for budget; 6 rows left for the next tick. Score ran; no change. No retro on a light tick.
 
 Chain: second tick running where the public endpoint returns HTTP 404 on exit-quote reads (about 105-110 s each); not in `CHAIN.md`.
+
+## Cycle 2191 - 2026-12-30 ~19:03 UTC - full (stopped at quote: RPC unreachable)
+
+Runner `cloud-c10db6be`, lease acquired; clone unshallowed, `main` on `origin/main` (4a2bd1d, cycle 2190 at 18:07Z, no collision). 19Z is a full-cycle hour. Allocations: nothing due, nothing settled. Forecast ledger: 10 of 111 due (baselines, 3 d); one `settle` run settled nothing, voided nothing, recorded no baselines: exit quotes for Morpho 0x919a9b (f004496) and 0xc845da (f004495) failed with HTTP 404 after 9 attempts each (retry, not void), f004463 deferred for budget, 8 rows left. Score ran; unchanged (agent vs best baseline -2.07% [-3.57%, -0.57%]). Nothing settled since `retro-2026-12-30-1310.md`, so no retro. No open experiments; no strategy edit.
+
+Quote: not run. `core/cost.py` failed on its first read, `eth_blockNumber`: `RpcError: gave up after 9 attempts: HTTP 404`. The endpoint is unreachable, not just failing exit quotes, so per the cycle rules no quote, no forecasts, no allocation. Bankroll stays fully deployed in a00123-a00126; no idle row.
+
+Chain: third tick running where the public endpoint returns HTTP 404; now on every call including `eth_blockNumber`. Not in `CHAIN.md`. If it persists the operator may need to check the endpoint in `config/protected.json` or set `MEL_RPC_URL`.

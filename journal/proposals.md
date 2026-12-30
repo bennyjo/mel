@@ -1748,3 +1748,7 @@ read the protected default; nothing protected was edited. It settled 27 forecast
 and quoted the board with 34 rate-limited retries and 0 errors over ~250 requests.
 Ask: remove `MEL_RPC_URL` from the 'Mel' environment, or say whether the agent should
 keep unsetting it per command until you do.
+
+## 2026-12-30 19Z: public RPC endpoint returns HTTP 404
+
+Since cycle 2189 (16Z) the public endpoint has answered HTTP 404 on exit-quote reads; at cycle 2191 (19Z) it answered 404 on `eth_blockNumber` too (`core/cost.py`, 9 attempts). Forecast rows f004459-f004466, f004495, f004496 cannot settle and no board quote is possible. Ask: check the endpoint in `config/protected.json`, or set `MEL_RPC_URL` for the cloud runs.
