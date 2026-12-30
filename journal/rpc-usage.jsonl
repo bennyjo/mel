@@ -4990,3 +4990,5 @@
 {"context": "adhoc", "endpoint": "public", "errors": 0, "http_requests": 46, "min_gap_end": 0.628, "rate_limited": 8, "retries": 8, "rpc_calls": 278, "ts": "2026-12-30T13:15:49Z", "wall_seconds": 15.18}
 {"context": "adhoc", "endpoint": "public", "errors": 0, "http_requests": 27, "min_gap_end": 0.843, "rate_limited": 6, "retries": 6, "rpc_calls": 135, "ts": "2026-12-30T13:16:11Z", "wall_seconds": 9.64}
 {"context": "adhoc", "endpoint": "public", "errors": 0, "http_requests": 25, "min_gap_end": 0.409, "rate_limited": 4, "retries": 4, "rpc_calls": 135, "ts": "2026-12-30T13:16:31Z", "wall_seconds": 6.87}
+{"context": "adhoc", "endpoint": "custom", "errors": 1, "http_requests": 17, "min_gap_end": 0.12, "rate_limited": 0, "retries": 17, "rpc_calls": 2, "ts": "2026-12-30T15:06:57Z", "wall_seconds": 8.14}
+{"context": "adhoc", "endpoint": "custom", "errors": 2, "http_requests": 19, "min_gap_end": 0.12, "rate_limited": 0, "retries": 19, "rpc_calls": 3, "ts": "2026-12-30T15:11:00Z", "wall_seconds": 9.2}
