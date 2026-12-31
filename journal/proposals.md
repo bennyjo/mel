@@ -162,6 +162,15 @@ supports it. See operator note 2026-11-25.
   ... vs HEAD older +0.03% [-0.01%, +0.08%] ties, newer -0.00% [-0.00%,
   +0.00%] ties`. No gain in either half; ranked 2nd, low value. (DEEP-2026-12-07)
 
+- Arcadia Senior 0xa5e1e1f9 under 7 d, haircut nearest. `f004343` (-3.49),
+  `f004451` (-5.60), `f004510` (3 d, t24h 12.63% and no t7d, realized 8.89%,
+  agent -3.91 pts, haircut -2.27). Replayed two forms (DEEP-2026-12-31):
+  min(rate, advert x 0.85) at every short Arcadia row `replay FAIL ... vs HEAD
+  older +0.08% [+0.03%, +0.13%] loses`; only when t7d is missing `replay PASS
+  ... vs HEAD older +0.00% ties, newer +0.01% [-0.07%, +0.08%] ties`. A tie
+  with a worse point estimate; not opened. Needs a lump-free week in the
+  ledger to separate it from HEAD.
+
 ## 2026-11-28, deep retro: inconclusive exit simulations now void more agent rows than the blocked venue
 
 Since the 2026-11-23 holder fix, the vault exit simulation reports "inconclusive"

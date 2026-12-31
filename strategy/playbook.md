@@ -19,6 +19,13 @@ return beats a forecast that is wrong about a large one.
 
 ## How a cycle chooses
 
+**Before step 1: unset `MEL_RPC_URL` on every core command** (`env -u MEL_RPC_URL
+python3 core/...`) until the operator removes it from the environment.
+It still points at the dead gateway; `4e1d3d6` made the protected
+`rpc_url` the endpoint, so the unset reads exactly what the operator
+chose. Cycles 2189-2195 forgot it and settled nothing for 7 ticks.
+(DEEP-2026-12-31; ask in `journal/proposals.md` 2026-12-24)
+
 1. **Price the move first, not the yield.** `python3 core/cost.py` gives the
    round trip at today's gas. If it is above `max_round_trip_bps` in
    `strategy/risk.json`, stay idle and write why in `journal/cycles.md`. Gas
@@ -33,7 +40,10 @@ return beats a forecast that is wrong about a large one.
    recorded on ArcadiaV2 Global Dollar Debt (`0xf37c0c59`, blocked since
    cycle 51) all voided not exitable (latest `f004190`, `f004345`,
    `f004454`), each after an exit read that retried inside the settle
-   budget. (DEEP-2026-12-28)
+   budget. (DEEP-2026-12-28) The line above did not stop it: cycles 2182,
+   2188 and 2196 still recorded `f004585`, `f004627` and `f004673` there,
+   each a sure void that holds a forecast slot. Before each `forecast.py
+   record --venue X`, check X against `blocked_venues`; if it is there, skip it. (DEEP-2026-12-31)
 
 3. **Convert the rate into a hold.** `python3 core/cost.py --apy X --kind K
    --hold-days D` gives the break-even. At 250 USDG on Morpho, break-even is
