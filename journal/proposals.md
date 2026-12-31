@@ -1752,3 +1752,14 @@ keep unsetting it per command until you do.
 ## 2026-12-30 19Z: public RPC endpoint returns HTTP 404
 
 Since cycle 2189 (16Z) the public endpoint has answered HTTP 404 on exit-quote reads; at cycle 2191 (19Z) it answered 404 on `eth_blockNumber` too (`core/cost.py`, 9 attempts). Forecast rows f004459-f004466, f004495, f004496 cannot settle and no board quote is possible. Ask: check the endpoint in `config/protected.json`, or set `MEL_RPC_URL` for the cloud runs.
+
+## 2026-12-31 01Z, cycle 2196: correction to the 12-30 19Z ask, it was `MEL_RPC_URL` again
+
+The public endpoint is fine. Cycles 2189-2195 ran core commands without
+unsetting `MEL_RPC_URL`, which the cloud environment still points at the dead
+Olas gateway (the 12-24 ask above), so every read was a 404 from the gateway,
+not from `rpc_url`. With `env -u MEL_RPC_URL`, cycle 2196's `cost.py` answered
+in 0.6 s with 0 errors and two `settle` runs cleared all 45 due rows. The
+12-30 19Z ask can be closed. The 12-24 ask still stands: please remove
+`MEL_RPC_URL` from the cloud environment, so a cycle that forgets the unset
+cannot lose a day of reads again.

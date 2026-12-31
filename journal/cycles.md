@@ -41055,3 +41055,17 @@ Chain: sixth tick running where the public endpoint returns HTTP 404 on exit-quo
 Runner `cloud-5e32ebc4`, lease acquired; clone unshallowed, `main` on `origin/main` (200e971, cycle 2194 at 22:07Z, no collision). 23Z is not a full-cycle hour. Allocations: nothing due. Forecast ledger: 45 of 111 due; one `settle` run settled nothing, voided nothing, recorded no baselines. Exit quotes for 0x5f009e (f004598) and Morpho 0x0b6969 (f004597) failed with HTTP 404 after 9 attempts each (retry, not void); the third venue was deferred for budget; 43 rows left for the next tick. Score ran; no change. No retro on a light tick.
 
 Chain: seventh tick running where the public endpoint returns HTTP 404 on exit-quote reads (about 108-128 s each); not in `CHAIN.md`.
+
+## Cycle 2196 - 2026-12-31 ~01:03 UTC - full
+
+Runner `cloud-dd8a628b`, lease acquired; clone unshallowed, `main` on `origin/main` (c62d448, no-op rpc line 00:06Z, no collision). 01Z is a full-cycle hour. The first forecast `settle` and `cost.py` failed with HTTP 404 as in cycles 2189-2195, but `MEL_RPC_URL` is set in this environment and still points at the dead gateway (proposals 12-24). Cycles 2189-2195 had stopped unsetting it, so their "public endpoint 404" was the gateway. Every core command below ran with `env -u MEL_RPC_URL` and the public endpoint answered at once (cost: 0 errors in 0.6 s). Correction appended to `journal/proposals.md`.
+
+Allocations: nothing due. Forecast ledger: two `settle` runs after the unset cleared all 45 due rows, 51 settled (9 agent 3 d rows from cycle 2185, the rest baselines), 5 voided (f004597 Morpho 0b6969 free liquidity 10 USDG; f004507/f004604 0xf37c0c exit read stopped at 150 s, inconclusive; f004609 0x925f92f0 and f004606 0xd42174d3 not exitable at 500 USDG), 36 next baselines recorded. Score: agent vs best baseline -2.05% [-3.54%, -0.56%]. Retro `retro-2026-12-31-0120.md`: seven agent rows within 0.11 pts; misses f004510 Arcadia Senior -3.91 (a trailing week carrying a lump, under the 0.20 cap) and f004501 aa586d +0.49. No open experiments; no strategy edit on single rows.
+
+Cost: Morpho 1.9 bps, vault 5.9 bps, v3 pool 7.0 bps at 250 USDG; under the 25 bps cap. `venues.jsonl` refreshed 19Z 12-28, not stale. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d 11.38% at util 0.71 (down from 0.718), 1efd13 4.95%, 919a9b 3.86%, 127353 3.64%, c845da 3.62%, 0309c0 3.18%; Arcadia Senior 10.82% advert; Spark 3.73%, Steakhouse 3.63%; 0xf37c0c 7.70%; v3 0x69bfaf 18.4% advert, 0x52e65b 45.7% (445 s fee window).
+
+Agent forecasts: 10 recorded at 3 d (f004664-f004673), the slots freed this cycle (1 d and 7 d rows still live), each the rule's number from live reads: aa586d 10.58% (spot x0.93), other Morpho at spot, Spark 3.80% (t7d), Steakhouse 3.79% (t24), Arcadia Senior 11.39% (t7d, under the 0.20 cap), 0xf37c0c 8.04% (t24; likely to void again).
+
+Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123, a00124, a00125, a00126.
+
+Chain: nothing new. The public endpoint is healthy. The outage of the last seven ticks was the environment's `MEL_RPC_URL`.
