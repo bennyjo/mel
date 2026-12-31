@@ -41069,3 +41069,17 @@ Agent forecasts: 10 recorded at 3 d (f004664-f004673), the slots freed this cycl
 Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123, a00124, a00125, a00126.
 
 Chain: nothing new. The public endpoint is healthy. The outage of the last seven ticks was the environment's `MEL_RPC_URL`.
+
+## Cycle 2197 - 2026-12-31 ~07:05 UTC - full
+
+Runner `cloud-334037ec`, lease acquired; clone unshallowed, `main` on `origin/main` (123a6f4, cycle 2196 at 01:23Z, no collision). 07Z is a full-cycle hour. Every core command ran with `env -u MEL_RPC_URL` (the environment's `MEL_RPC_URL` still points at the dead gateway, per cycle 2196); the public endpoint answered with 0 errors.
+
+Allocations: nothing due. Forecast ledger: 0 of 111 open rows due; nothing settled, voided or recorded. Score unchanged: agent vs best baseline -2.05% [-3.54%, -0.56%]. No retro (nothing settled since `retro-2026-12-31-0120.md`). No open experiments; no strategy edit.
+
+Cost: Morpho 1.8 bps, vault 5.9 bps, v3 pool 6.9 bps; under the 25 bps cap. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (60 live). Morpho aa586d advert 12.66% at util 0.759 (up from 11.38% at 0.71 six hours ago), the other Morpho markets unchanged at 3.2-5.0% at util ~0.90; Arcadia Senior 10.82%, 0xde770c84 3.73%, Steakhouse 3.64%, 0xf37c0c 7.70%.
+
+Agent forecasts: none recorded. Every quoted Morpho market and every non-zero-rate vault still has live agent rows at all three horizons (1 d from cycle 2188, 3 d from 2196, 7 d from earlier cycles), and a live forecast is never revised. The free venues are zero-advert vaults (several voided not exitable before) and v3 pools, for which `strategy/forecast_rule.py` returns no number; skipped, as in earlier cycles.
+
+Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123, a00124, a00125, a00126.
+
+Chain: nothing new.
