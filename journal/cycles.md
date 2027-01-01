@@ -41149,3 +41149,17 @@ Agent forecasts: none recorded. All 30 agent slots (10 venues x 3 horizons) are 
 Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123, a00125, a00126, a00127.
 
 Chain: nothing new.
+
+## Cycle 2204 - 2027-01-01 ~13:03 UTC - full
+
+Runner `cloud-b9dcf511`, lease acquired; clone unshallowed, session started on a `claude/...` branch and `main` reset to `origin/main` (9a64ac0, deep retro at 08:42Z; last `cycle N:` commit 2203 at 07Z, no collision). 13Z is a full-cycle hour. `MEL_RPC_URL` is set in this container to the dead gateway: `core/cost.py` failed with `HTTP 404` after 9 attempts until re-run with it unset (per cycle 2196); the public endpoint then answered with 0 errors. The settle/forecast `due` checks ran with it set but made 0 RPC calls (nothing due).
+
+Allocations: nothing due. Forecast ledger: 0 of 111 open rows due; nothing settled, voided or recorded. Score: 120 settled allocation rows, net_delta +5.59%, forecast beaten 92/120 (unchanged). No retro owed. Open experiment E-2027-01-01-a is blocked_by_core; no strategy edit.
+
+Cost: Morpho 1.8 bps, vault 5.8 bps, v3 pool 6.9 bps; under the 25 bps cap. `venues.jsonl` refreshed 19Z 12-31, not stale. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (57 live). Morpho aa586d advert 11.85% at util 0.744 (12.26% at 0.755 at 07Z, 13.10% at 0.78 at 01Z: still easing, below open a00127's 12.24% gross), 1efd13 4.95%, 919a9b 3.86%, 127353 3.64%, c845da 3.63%, 0309c0 3.63%; Arcadia Senior 10.82% advert; 0xf37c0c 7.70% (blocked, not forecast); Spark 3.73%, Steakhouse 3.69%; v3 0x69bfaf 7.6%, 0x52e65b 13.2%, 0xa91887 12.7% advert.
+
+Agent forecasts: none recorded. All agent slots are still live; cycle 2200's 1 d slots come free at 19Z.
+
+Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123, a00125, a00126, a00127.
+
+Chain: nothing new.
