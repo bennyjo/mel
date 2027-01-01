@@ -41171,3 +41171,17 @@ Runner `cloud-92138e2c`; `main` on `origin/main` (0189b3a, cycle 2204 at 13:12Z,
 ## Cycle 2206 - 2027-01-01 ~15:03 UTC - light
 
 Runner `cloud-f62d9b06`; `main` on `origin/main` (b1b8a96, cycle 2205 at 14:07Z, no collision); `MEL_RPC_URL` unset. Allocations: nothing due. Forecast ledger: 3 baseline rows due; f004674 settled (+0.14%), f004676 and f004573 void (withdraw reverted for every holder; f004573 is the row the exit read timed out on last tick); 3 next baselines recorded. Score unchanged: 120 settled, net_delta +5.59%. No retro owed. No strategy edit.
+
+## Cycle 2207 - 2027-01-01 ~19:03 UTC - full
+
+Runner `cloud-e370f100`, lease acquired; clone unshallowed, session started on a `claude/...` branch and `main` reset to `origin/main` (dbb18d0, cycle 2206 at 15:04Z, no collision). 19Z is a full-cycle hour. `MEL_RPC_URL` is set to the dead gateway here again; every core command ran with it unset (per cycle 2196).
+
+Allocations: nothing due. Forecast ledger: cycle 2200's ten 1 d rows and f004401 came due at 19:05-19:11; I waited for them. First `settle` hit its 240 s budget after 4 of 10 venues (0xf37c0c's exit read stopped at 150 s, retry); a second run finished the rest in 53 s. 10 agent rows settled (f004687-f004693, f004695, f004696 all within 0.25 pts; f004401 Arcadia Senior 7 d -7.95 pts), f004694 void (0xf37c0c withdraw reverted for every holder), 0 next baselines. My own slip: the first settle, chained behind a foreground `sleep`, ran past the 600 s tool limit and was moved to the background by the harness; I waited on its output files and did not start a second copy. Score: 120 settled allocation rows, net_delta +5.59%, unchanged. Retro `retro-2027-01-01-1930.md`. E-2027-01-01-a still blocked_by_core; no strategy edit.
+
+Cost: Morpho 1.8 bps, vault 5.8 bps, v3 pool 6.9 bps; under the 25 bps cap. `venues.jsonl` quoted 19Z 12-31, not stale. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (57 live). Morpho aa586d advert 10.96% at util 0.713 (11.85% at 0.744 at 13Z: still easing, now below open a00127's 12.24% gross), 1efd13 4.95%, 919a9b 3.86%, 127353 3.64%, c845da 3.61%, 0309c0 3.18%; Arcadia Senior 10.82% advert, live t7d 8.54%, no t24h; 0xf37c0c 7.70% (blocked, not forecast); Spark 3.73%, Steakhouse 3.70%; v3 advert 10.4%, 6.2%, 44.9% (not forecastable kind in the rule).
+
+Agent forecasts: 10 recorded (f004731-f004740) in the freed slots: six Morpho 1 d at the rule (aa586d 10.19% = spot x0.93; others at spot), Spark 1 d 3.78%, Steakhouse 1 d 3.86%, Arcadia Senior 1 d 5.29% (f004737) and 7 d 10.38% (f004738). The two Arcadia rows depart from the rule: the live quote had no t24h and t7d 8.54%, so the rule's number was 8.54% at both; I had worked them from f004693's realized day and the 07Z baseline week. Not a view; they stand. See the retro.
+
+Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123, a00125, a00126, a00127.
+
+Chain: nothing new.
