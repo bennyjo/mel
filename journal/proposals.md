@@ -170,6 +170,9 @@ supports it. See operator note 2026-11-25.
   ... vs HEAD older +0.00% ties, newer +0.01% [-0.07%, +0.08%] ties`. A tie
   with a worse point estimate; not opened. Needs a lump-free week in the
   ledger to separate it from HEAD.
+  More: `f004626` (1 d, 11.89% vs realized ~5.35%, agent -6.54 pts, haircut
+  -4.26). Seven of the last eight settled agent 1 d rows here erred low
+  (realized under forecast). One new row, no new replay form; not opened. (DEEP-2027-01-01)
 
 ## 2026-11-28, deep retro: inconclusive exit simulations now void more agent rows than the blocked venue
 
@@ -1772,3 +1775,19 @@ in 0.6 s with 0 errors and two `settle` runs cleared all 45 due rows. The
 12-30 19Z ask can be closed. The 12-24 ask still stands: please remove
 `MEL_RPC_URL` from the cloud environment, so a cycle that forgets the unset
 cannot lose a day of reads again.
+
+## 2027-01-01, deep retro: `forecast.py record` should refuse a venue in `blocked_venues`
+
+Two playbook edits (DEEP-2026-12-28 and DEEP-2026-12-31) told every cycle not
+to forecast ArcadiaV2 Global Dollar Debt (`0xf37c0c59`, in
+`strategy/venue-filters.json` `blocked_venues` since cycle 51). Neither edit
+stopped it. Cycle 2200 recorded `f004694` there about 10 h after the second
+edit. In the 7 d to 2027-01-01, agent rows `f004454`, `f004507`, `f004526`,
+`f004585` and `f004627` all voided with "not exitable at the horizon" (a
+withdraw simulation reverts `0xced4f633` for every holder). `f004515`,
+`f004673` and `f004694` are open and will void the same way. That is about
+0.7 agent slots a day lost from graded rows/day (7 d: 7.71). Ask: have
+`core/forecast.py record` (and `--rank-by rate` quotes) refuse or skip any
+venue in `blocked_venues`, the same way the engine already refuses an
+unexitable allocation. Open row: `E-2027-01-01-a` (blocked_by_core).
+

@@ -44,6 +44,8 @@ chose. Cycles 2189-2195 forgot it and settled nothing for 7 ticks.
    2188 and 2196 still recorded `f004585`, `f004627` and `f004673` there,
    each a sure void that holds a forecast slot. Before each `forecast.py
    record --venue X`, check X against `blocked_venues`; if it is there, skip it. (DEEP-2026-12-31)
+   Cycle 2200 still recorded `f004694` there. The fix is now asked of core
+   (`E-2027-01-01-a`, blocked_by_core). Until core ships it, the check above still applies. (DEEP-2027-01-01)
 
 3. **Convert the rate into a hold.** `python3 core/cost.py --apy X --kind K
    --hold-days D` gives the break-even. At 250 USDG on Morpho, break-even is
