@@ -173,6 +173,10 @@ supports it. See operator note 2026-11-25.
   More: `f004626` (1 d, 11.89% vs realized ~5.35%, agent -6.54 pts, haircut
   -4.26). Seven of the last eight settled agent 1 d rows here erred low
   (realized under forecast). One new row, no new replay form; not opened. (DEEP-2027-01-01)
+  7 d branch, same venue: `f004401` (7 d) t7d 17.19% vs +9.24%, -7.95 pts (t24h
+  -5.46). Replayed at >= 7 d with t24h present: min(t24h, t7d) `vs HEAD older +0.00%
+  ties, newer +0.04% [-0.02%, +0.10%] ties`; mean(t24h, t7d) `older +0.01% ties, newer
+  -0.00% [-0.03%, +0.03%] ties`. Both tie; not opened. (DEEP-2027-01-02)
 
 ## 2026-11-28, deep retro: inconclusive exit simulations now void more agent rows than the blocked venue
 
