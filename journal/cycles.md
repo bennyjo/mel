@@ -41243,3 +41243,17 @@ Runner `cloud-47af965e`, lease acquired; `main` at 77b917b (cycle 2211, 13:05Z, 
 Allocations: nothing due. Forecast ledger: 2 baseline rows due (f004413 realized -57.60%, f004414 realized -40.65%, both 7 d), both settled, 0 void, 2 next baselines recorded. No agent rows settled, so no retro owed. Score: 120 settled allocation rows, net_delta +5.59%, unchanged. No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2213 - 2027-01-02 ~19:03 UTC - full
+
+Runner `cloud-dfb4d33f`, lease acquired; clone unshallowed, session started on a `claude/...` branch and `main` reset to `origin/main` (9ebcfa5, the 18Z no-op rpc line; newest `cycle N:` commit is 2212 at 14:04Z, no collision). 19Z is a full-cycle hour. My first forecast `settle` ran with the environment's `MEL_RPC_URL` (dead gateway, HTTP 404): f004440 marked retry after 121 s, f004430 deferred; every later core command ran with `env -u MEL_RPC_URL` and the public endpoint answered with 0 errors.
+
+Allocations: nothing due. Forecast ledger: 6 baseline rows due, 5 settled (f004440 +3.61%, f004430 +11.14%, f004422 +3.86%, f004443 +3.78%, all 7 d; f004728 +0.14% 1 d), f004729 void (0xe24cabdf withdraw reverted for every holder), 6 next baselines recorded. Then I waited for cycle 2207's 1 d agent rows (due 19:20-19:23Z): 9 settled, 0 void; f004731 aa586d the one real miss, -1.74 pts. Retro `retro-2027-01-02-1930.md`. Score: 120 settled allocation rows, net_delta +5.59%, forecast beaten 92/120 (unchanged). E-2027-01-01-a still blocked_by_core; no strategy edit.
+
+Cost: Morpho 1.7 bps, vault 5.4 bps, v3 pool 6.5 bps; under the 25 bps cap. `venues.jsonl` quoted 19Z 12-31, not stale (refresh due around 19Z 01-03). Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (57 live; v2 pool 0x8803c1 skipped). Morpho aa586d advert 8.69% at util 0.640 (flat since 07Z; t7d 10.95%), 1efd13 4.95%, 919a9b 3.86%, 127353 3.64%, c845da 3.60%, 0309c0 3.18%; Arcadia Senior 7.95% advert, live t7d 8.07%, no t24h; 0xf37c0c 7.70% (blocked, not forecast); Spark 3.73%, Steakhouse 3.70%; v3 advert 53.1%, 23.3%, 181% (not forecastable in the rule).
+
+Agent forecasts: 9 recorded (f004778-f004786), all 1 d at the rule: aa586d 8.08% (spot x0.93), five Morpho at spot, Spark 3.78%, Steakhouse 3.80%, Arcadia Senior 8.28% (the 08Z t7d; live t7d was 8.07%, see the retro). 3 d and 7 d slots are still live.
+
+Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123 (matures +11 h), a00125 (+2.0 d), a00126 (+3.0 d), a00127 (+1.0 d).
+
+Chain: nothing new.
