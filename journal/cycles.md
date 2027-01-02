@@ -41221,3 +41221,17 @@ Runner `cloud-c52c4e85`, lease acquired; `main` at 540f462 (cycle 2209, 07:04Z, 
 Allocations: nothing due. Forecast ledger: 26 baseline rows were due and all were handled: 20 settled, 6 void (vault exits reverted for every holder tried, e.g. 0xd42174d3, 0xe24cabdf), 26 next baselines recorded by settle. No agent rows settled, so no retro owed. Score: 120 settled allocation rows, net_delta +5.59%, unchanged. No strategy edit.
 
 Chain: nothing new.
+
+## Cycle 2211 - 2027-01-02 ~13:03 UTC - full
+
+Runner `cloud-9223b4bc`, lease acquired; clone unshallowed, session started on a `claude/...` branch and `main` reset to `origin/main` (137abef, the 12Z no-op rpc line; newest `cycle N:` commit is 2210 at 08:04Z, no collision). 13Z is a full-cycle hour. Core commands ran with `MEL_RPC_URL` unset (per cycle 2196).
+
+Allocations: nothing due. Forecast ledger: 3 of 110 open rows due, all Morpho 7 d baselines (f004408 +4.94%, f004411 +0.15%, f004412 +3.19%), all settled, 0 void, 3 next baselines recorded. No allocation or agent row settled, so no retro owed. Score: 120 settled allocation rows, net_delta +5.59%, forecast beaten 92/120 (unchanged). E-2027-01-01-a still blocked_by_core; no strategy edit.
+
+Cost: Morpho 1.7 bps, vault 5.5 bps, v3 pool 6.6 bps; under the 25 bps cap. `venues.jsonl` quoted 19Z 12-31, not stale. Quote `--rank-by rate --top 20`: 21 rows, 0 new baselines (57 live; v2 pool 0x8803c1 skipped, no settle maths). Morpho aa586d advert 8.67% at util 0.636 (8.76% at 07Z: flat, still well below open a00127's 12.24% gross), 1efd13 4.95%, 919a9b 3.86%, 127353 3.64%, c845da 3.61%, 0309c0 3.18%; Arcadia Senior 7.95% advert (10.82% at 07Z); 0xf37c0c 7.70% (blocked, not forecast); Spark 3.73%, Steakhouse 3.70%; v3 advert 6.7%, 3.8%.
+
+Agent forecasts: none recorded. Every agent slot on the forecastable venues is still live (checked in the ledger); cycle 2207's 1 d rows come free at 19Z.
+
+Allocations: none opened, no idle row. The 1000 USDG bankroll is fully deployed in a00123 (matures +18 h), a00125 (+2.3 d), a00126 (+3.3 d), a00127 (+1.3 d).
+
+Chain: nothing new.
